@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rumah Bekam Monggang | Terapi Bekam Sunnah & Steril Medis Bantul</title>
-  <meta name="description" content="Pusat terapi kesehatan Bekam Sunnah (Al-Hijamah) & Bekam Steril Medis khusus laki-laki di Monggang, Pendowoharjo, Sewon, Bantul, Yogyakarta." />
+  <title>Rumah Bekam Monggang | Terapi Bekam Sunnah &amp; Steril Medis Bantul</title>
+  <meta name="description" content="Pusat layanan terapi kesehatan Bekam Sunnah (Al-Hijamah) & Bekam Steril Medis khusus laki-laki di Monggang RT 37, Pendowoharjo, Sewon, Bantul, Yogyakarta." />
 
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1RJkvv-OsdOchFl2L-oimzZpHAOzoPAZr">
-
-  <!-- Tailwind CSS -->
+  
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Lucide Icons -->
+  <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Konfigurasi Tailwind Custom Theme -->
+  <!-- Konfigurasi Tema Tailwind -->
   <script>
     tailwind.config = {
       theme: {
@@ -32,7 +32,6 @@
               primary: '#0d9488', // Hijau Emerald Utama
               light: '#f0fdfa',   // Emerald Tint Lembut
               accent: '#d97706',  // Emas Hangat
-              accentLight: '#fef3c7',
               bg: '#f8fafc',      // Latar Bersih Slate-50
             }
           },
@@ -48,31 +47,33 @@
 <body class="bg-brand-bg text-slate-800 font-sans antialiased selection:bg-brand-primary selection:text-white">
 
   <!-- =====================================================================
-       TOP INFO BAR (OPERASIONAL & KHUSUS LAKI-LAKI)
+       TOP INFO BAR (JADWAL RESMI & KETENTUAN JANJIAN H-1)
   ====================================================================== -->
   <div class="bg-brand-dark text-white text-xs sm:text-sm py-2 px-4">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left">
       <div class="flex items-center justify-center sm:justify-start gap-2">
-        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <span class="font-medium">Buka Selasa – Minggu (09.00 – 17.30 WIB) • <span class="text-amber-300 font-semibold">Senin Libur</span></span>
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+        <span class="font-medium">
+          Sen–Kam &amp; Sab (10.00–16.00) • Jum (13.00–16.00) • <span class="text-amber-300 font-semibold">Minggu Tutup</span>
+        </span>
       </div>
       <div class="hidden md:flex items-center gap-4 text-teal-100">
         <span class="flex items-center gap-1.5">
-          <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
-          Standar Steril Medis • Khusus Pasien Laki-Laki
+          <i data-lucide="calendar-clock" class="w-4 h-4 text-amber-400"></i>
+          Wajib Janjian H-1 (Batas Daftar 15.00 WIB) • Khusus Laki-Laki
         </span>
       </div>
     </div>
   </div>
 
   <!-- =====================================================================
-       STICKY NAVBAR RESPONSIF + MENU MOBILE
+       1. HEADER & NAVIGASI STICKY RESPONSIVE
   ====================================================================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20">
         
-        <!-- Logo & Brand Name -->
+        <!-- Logo & Nama Brand -->
         <a href="#beranda" class="flex items-center gap-3 group">
           <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-brand-dark to-brand-primary flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
             <i data-lucide="heart-pulse" class="w-6 h-6"></i>
@@ -87,25 +88,25 @@
           </div>
         </a>
 
-        <!-- Desktop Navigation (6 Bagian Terintegrasi) -->
+        <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Navigasi Utama">
-          <a href="#beranda" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-dark hover:bg-brand-light transition-colors">Beranda</a>
-          <a href="#tentang" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-dark hover:bg-brand-light transition-colors">Tentang Kami</a>
-          <a href="#promo" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-dark hover:bg-brand-light transition-colors flex items-center gap-1.5">
+          <a href="#beranda" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-dark hover:bg-brand-light transition-colors">Beranda</a>
+          <a href="#tentang" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-dark hover:bg-brand-light transition-colors">Tentang</a>
+          <a href="#promo" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-dark hover:bg-brand-light transition-colors flex items-center gap-1.5">
             Promo
-            <span class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-800 rounded-md">Baru</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-800 rounded-md">Hemat</span>
           </a>
-          <a href="#layanan" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-dark hover:bg-brand-light transition-colors">Layanan</a>
-          <a href="#edukasi" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-dark hover:bg-brand-light transition-colors">Edukasi</a>
+          <a href="#layanan" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-dark hover:bg-brand-light transition-colors">Layanan</a>
+          <a href="#edukasi" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-dark hover:bg-brand-light transition-colors">Edukasi</a>
           <a href="#reservasi" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-dark hover:bg-teal-800 text-white text-sm font-bold shadow-sm hover:shadow transition-all">
             <i data-lucide="calendar-check" class="w-4 h-4"></i>
-            Reservasi Online
+            Daftar
           </a>
         </nav>
 
-        <!-- Mobile Menu Button -->
+        <!-- Mobile CTA + Hamburger Button -->
         <div class="flex items-center gap-2 lg:hidden">
-          <a href="#reservasi" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-dark text-white text-xs font-bold shadow-sm">
+          <a href="#reservasi" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-dark text-white text-xs font-bold shadow-sm">
             <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
             Daftar
           </a>
@@ -122,17 +123,17 @@
     <!-- Mobile Dropdown Navigation -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-1.5 shadow-xl">
       <a href="#beranda" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-light hover:text-brand-dark">Beranda</a>
-      <a href="#tentang" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-light hover:text-brand-dark">Tentang Kami</a>
+      <a href="#tentang" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-light hover:text-brand-dark">Tentang</a>
       <a href="#promo" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-light hover:text-brand-dark">
-        <span>Konten Promosi</span>
-        <span class="px-2 py-0.5 text-xs font-bold bg-amber-100 text-amber-800 rounded-lg">Spesial</span>
+        <span>Promo</span>
+        <span class="px-2 py-0.5 text-xs font-bold bg-amber-100 text-amber-800 rounded-lg">Paket Hemat</span>
       </a>
-      <a href="#layanan" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-light hover:text-brand-dark">Layanan Terapi</a>
-      <a href="#edukasi" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-light hover:text-brand-dark">Edukasi Kesehatan</a>
+      <a href="#layanan" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-light hover:text-brand-dark">Layanan</a>
+      <a href="#edukasi" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-light hover:text-brand-dark">Edukasi</a>
       <div class="pt-2">
         <a href="#reservasi" class="mobile-nav-link flex items-center justify-center gap-2 w-full px-4 py-3.5 rounded-xl bg-brand-dark text-white text-sm font-bold shadow-md">
           <i data-lucide="calendar-check" class="w-4 h-4"></i>
-          Reservasi Jadwal Sekarang
+          Daftar / Reservasi Jadwal (H-1)
         </a>
       </div>
     </div>
@@ -140,99 +141,98 @@
 
   <main>
     <!-- =====================================================================
-         1. BERANDA (HERO SECTION)
+         2. BERANDA / HERO SECTION (#beranda)
     ====================================================================== -->
     <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-brand-light/90 via-white to-brand-bg pt-10 pb-16 sm:pt-16 sm:pb-24">
-      <!-- Dekorasi Latar Halus -->
       <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-96 h-96 bg-teal-200/30 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/4 w-80 h-80 bg-amber-200/25 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
-          <!-- Kolom Kiri: Headline & CTA -->
+          <!-- Kolom Kiri: Headline & Tombol CTA -->
           <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <!-- Badge Utama -->
+            <!-- Badge Standar Sterilisasi -->
             <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-teal-200 shadow-sm">
               <span class="w-2.5 h-2.5 rounded-full bg-brand-primary"></span>
               <span class="text-xs sm:text-sm font-bold text-brand-dark tracking-wide">
-                Bekam Sunnah &amp; Steril Medis • Khusus Laki-Laki
+                1 Pasien 1 Jarum Steril Sekali Pakai
               </span>
             </div>
 
-            <!-- Headline Kuat -->
+            <!-- Headline Utama -->
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.18]">
-              Ikhtiar Sehat Alami dengan <span class="text-brand-dark">Terapi Bekam Steril</span> Sesuai Sunnah &amp; Standar Medis
+              Terapi Bekam Sunnah (Al-Hijamah) &amp; <span class="text-brand-dark">Bekam Steril Medis</span> Khusus Laki-Laki
             </h1>
 
             <!-- Subheadline -->
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              Membantu meredakan keluhan kolesterol tinggi, hipertensi, asam urat, hingga pegal linu dengan titik bekam terukur dan peralatan higienis sekali pakai di Sewon, Bantul.
+              Ikhtiar sehat alami di <strong>Sewon, Bantul, Yogyakarta</strong> untuk membantu keluhan kolesterol, hipertensi, asam urat, serta pegal linu dengan ruang terapi privat satu pasien satu sesi.
             </p>
 
-            <!-- Tombol CTA Utama -->
+            <!-- Tombol CTA -->
             <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
               <a href="#reservasi" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-brand-dark hover:bg-teal-800 text-white font-bold text-base shadow-lg shadow-teal-900/20 hover:-translate-y-0.5 transition-all">
                 <i data-lucide="calendar-check" class="w-5 h-5"></i>
-                Reservasi Sekarang
+                Reservasi Jadwal (H-1)
               </a>
-              <a href="#layanan" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-base border border-slate-200 shadow-sm transition-all">
-                <span>Lihat Layanan</span>
-                <i data-lucide="arrow-down-right" class="w-5 h-5 text-brand-primary"></i>
+              <a href="https://maps.app.goo.gl/QDi7Kf1EfnyjPt9X6?g_st=ipc" target="_blank" rel="noopener noreferrer"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-base border border-slate-200 shadow-sm transition-all">
+                <i data-lucide="map-pin" class="w-5 h-5 text-brand-accent"></i>
+                <span>Lihat Lokasi Google Maps</span>
               </a>
             </div>
           </div>
 
-          <!-- Kolom Kanan: Kartu Info Cepat & Standar -->
+          <!-- Kolom Kanan: Kartu Ringkasan Ketentuan Layanan -->
           <div class="lg:col-span-5">
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-soft space-y-5">
               <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
-                  <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Informasi Praktik</span>
-                  <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">Standar &amp; Jadwal Layanan</h2>
+                  <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Ketentuan Layanan</span>
+                  <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">Info Penting Sebelum Datang</h2>
                 </div>
                 <div class="w-11 h-11 rounded-2xl bg-amber-50 text-brand-accent flex items-center justify-center">
-                  <i data-lucide="award" class="w-6 h-6"></i>
+                  <i data-lucide="shield-check" class="w-6 h-6"></i>
                 </div>
               </div>
 
-              <!-- 3 Info Cepat -->
               <div class="space-y-4">
-                <!-- Info 1: Standar Steril -->
-                <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-brand-light/70 border border-teal-100">
-                  <div class="w-10 h-10 rounded-xl bg-brand-dark text-white flex items-center justify-center shrink-0 mt-0.5">
-                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                <!-- Poin 1: Wajib Janjian H-1 -->
+                <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/70">
+                  <div class="w-10 h-10 rounded-xl bg-brand-accent text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="calendar-clock" class="w-5 h-5"></i>
                   </div>
                   <div>
-                    <h3 class="text-sm font-bold text-slate-900">1 Pasien 1 Jarum Steril Sekali Pakai</h3>
+                    <h3 class="text-sm font-bold text-slate-900">Wajib Janjian H-1 (Tidak Bisa Dadakan)</h3>
                     <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
-                      Menggunakan lancet/jarum baru yang dibuka langsung di depan pasien serta cup tersterilisasi penuh.
+                      Ruangan terapi hanya ada 1 (agar tidak berbarengan dengan pasien lain) dan terapis tidak tinggal di tempat praktik.
                     </p>
                   </div>
                 </div>
 
-                <!-- Info 2: Jadwal -->
-                <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-                  <div class="w-10 h-10 rounded-xl bg-amber-100 text-brand-accent flex items-center justify-center shrink-0 mt-0.5">
+                <!-- Poin 2: Batas Pendaftaran 15.00 WIB -->
+                <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-brand-light/80 border border-teal-100">
+                  <div class="w-10 h-10 rounded-xl bg-brand-dark text-white flex items-center justify-center shrink-0 mt-0.5">
                     <i data-lucide="clock" class="w-5 h-5"></i>
                   </div>
                   <div>
-                    <h3 class="text-sm font-bold text-slate-900">Selasa – Minggu (09.00 – 17.30 WIB)</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-                      Sesi Pagi (09:00–11:30) &amp; Sore (15:30–17:30). <span class="font-semibold text-rose-600">Hari Senin Libur.</span>
+                    <h3 class="text-sm font-bold text-slate-900">Pendaftaran Terakhir Pukul 15.00 WIB</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+                      Jam praktik menyesuaikan janjian pasien pada rentang jam operasional (Minggu tutup).
                     </p>
                   </div>
                 </div>
 
-                <!-- Info 3: Lokasi -->
-                <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                <!-- Poin 3: Khusus Laki-Laki & Homecare -->
+                <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
                   <div class="w-10 h-10 rounded-xl bg-teal-100 text-brand-dark flex items-center justify-center shrink-0 mt-0.5">
-                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    <i data-lucide="user-check" class="w-5 h-5"></i>
                   </div>
                   <div>
-                    <h3 class="text-sm font-bold text-slate-900">Monggang RT 37, Pendowoharjo</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-                      Kecamatan Sewon, Kabupaten Bantul, DIY 55185 (Akses mudah &amp; nyaman).
+                    <h3 class="text-sm font-bold text-slate-900">Khusus Pasien Laki-Laki</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+                      Layanan di tempat praktik khusus laki-laki. Tersedia juga <strong>Layanan Homecare</strong> ke rumah pasien.
                     </p>
                   </div>
                 </div>
@@ -245,153 +245,157 @@
     </section>
 
     <!-- =====================================================================
-         2. TENTANG KAMI (PROFIL, 4 PILAR SOP, SESI & LOKASI)
+         3. TENTANG KAMI & JADWAL PRAKTIK (#tentang)
     ====================================================================== -->
     <section id="tentang" class="py-16 sm:py-24 bg-white border-y border-slate-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <!-- Header Section -->
         <div class="max-w-3xl mx-auto text-center mb-14">
           <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-light text-brand-dark text-xs font-bold uppercase tracking-wider mb-3">
             Tentang Rumah Bekam Monggang
           </span>
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Memadukan Tuntunan Bekam Sunnah dengan Protokol Kebersihan Medis
+            Standar Steril Medis &amp; Pelayanan Privat Satu Pasien Satu Sesi
           </h2>
           <p class="text-slate-600 text-sm sm:text-base mt-4 leading-relaxed">
-            Rumah Bekam Monggang hadir di Bantul sebagai layanan terapi Al-Hijamah profesional khusus laki-laki. Setiap sesi diawali pemeriksaan kondisi dasar agar titik bekam tepat sasaran, aman, dan nyaman.
+            Berlokasi di Monggang RT 37, Pendowoharjo, Kec. Sewon, Kab. Bantul, DIY 55185, kami mengutamakan sterilitas alat serta pengaturan jadwal janjian yang tertib agar setiap pasien memperoleh penanganan maksimal.
           </p>
         </div>
 
-        <!-- 4 Pilar SOP Sterilisasi Medis & Kebersihan -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
-          <!-- Pilar 1 -->
-          <div class="bg-brand-bg rounded-3xl p-6 border border-slate-200/70 hover:border-brand-primary/40 transition-all">
-            <div class="w-12 h-12 rounded-2xl bg-brand-dark text-white flex items-center justify-center font-extrabold text-lg mb-4 shadow-sm">
-              01
+        <!-- 3 Pilar SOP & Sistem Janjian -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+          <div class="bg-brand-bg rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:border-brand-primary/40 transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-brand-dark text-white flex items-center justify-center mb-4 shadow-sm">
+              <i data-lucide="syringe" class="w-6 h-6"></i>
             </div>
-            <h3 class="text-base font-bold text-slate-900 mb-2">Jarum &amp; Kassa Sekali Pakai</h3>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">1 Pasien 1 Jarum Steril Sekali Pakai</h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              Setiap pasien mendapatkan jarum lancet baru tersegel dan kassa steril sekali pakai untuk mencegah risiko infeksi silang.
+              Jarum lancet dan kassa dibuka langsung dari kemasan steril baru di depan pasien, serta kop bekam melewati proses sterilisasi penuh setiap selesai sesi.
             </p>
           </div>
 
-          <!-- Pilar 2 -->
-          <div class="bg-brand-bg rounded-3xl p-6 border border-slate-200/70 hover:border-brand-primary/40 transition-all">
-            <div class="w-12 h-12 rounded-2xl bg-brand-primary text-white flex items-center justify-center font-extrabold text-lg mb-4 shadow-sm">
-              02
+          <div class="bg-brand-bg rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:border-brand-primary/40 transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-brand-primary text-white flex items-center justify-center mb-4 shadow-sm">
+              <i data-lucide="door-closed" class="w-6 h-6"></i>
             </div>
-            <h3 class="text-base font-bold text-slate-900 mb-2">Sterilisasi Cup Bertahap</h3>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">1 Ruangan Terapi Privat</h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              Kop bekam dicuci dengan cairan antiseptik medis dan disterilkan menggunakan alat UV/sterilisator sebelum digunakan kembali.
+              Ruangan terapi hanya tersedia 1 ruang agar privasi pasien terjaga penuh dan jadwal terapi tidak berbarengan dengan pasien lain.
             </p>
           </div>
 
-          <!-- Pilar 3 -->
-          <div class="bg-brand-bg rounded-3xl p-6 border border-slate-200/70 hover:border-brand-primary/40 transition-all">
-            <div class="w-12 h-12 rounded-2xl bg-brand-accent text-white flex items-center justify-center font-extrabold text-lg mb-4 shadow-sm">
-              03
+          <div class="bg-brand-bg rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:border-brand-primary/40 transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-brand-accent text-white flex items-center justify-center mb-4 shadow-sm">
+              <i data-lucide="calendar-check-2" class="w-6 h-6"></i>
             </div>
-            <h3 class="text-base font-bold text-slate-900 mb-2">APD Terapis &amp; Antiseptik</h3>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">Reservasi Wajib H-1 (Tidak Dadakan)</h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              Terapis mengenakan sarung tangan medis (handscoon) baru setiap sesi dan mendisinfeksi area kulit pasien sebelum &amp; sesudah tindakan.
-            </p>
-          </div>
-
-          <!-- Pilar 4 -->
-          <div class="bg-brand-bg rounded-3xl p-6 border border-slate-200/70 hover:border-brand-primary/40 transition-all">
-            <div class="w-12 h-12 rounded-2xl bg-slate-800 text-white flex items-center justify-center font-extrabold text-lg mb-4 shadow-sm">
-              04
-            </div>
-            <h3 class="text-base font-bold text-slate-900 mb-2">Limbah Medis Terkelola</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Seluruh limbah habis pakai ditampung dalam safety box khusus untuk menjaga kebersihan ruang terapi dan lingkungan sekitar.
+              Karena terapis tidak tinggal di tempat praktik dan juga melayani panggilan homecare, konfirmasi jadwal wajib dilakukan minimal 1 hari sebelumnya.
             </p>
           </div>
         </div>
 
-        <!-- Baris Bawah: Jam Sesi & Kartu Lokasi Google Maps -->
+        <!-- Jadwal Praktik & Alamat Praktik -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           
-          <!-- Kartu Jam Sesi Terapi -->
-          <div class="lg:col-span-6 bg-gradient-to-br from-brand-dark to-teal-900 text-white rounded-3xl p-7 sm:p-8 flex flex-col justify-between shadow-soft">
+          <!-- Kartu Tabel Jadwal Praktik Resmi -->
+          <div class="lg:col-span-7 bg-gradient-to-br from-brand-dark to-teal-900 text-white rounded-3xl p-6 sm:p-8 shadow-soft flex flex-col justify-between">
             <div>
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-teal-100 text-xs font-semibold mb-4">
-                <i data-lucide="calendar-clock" class="w-4 h-4 text-amber-300"></i>
-                Pembagian Sesi Terapi
-              </div>
-              <h3 class="text-xl sm:text-2xl font-extrabold mb-2">Jadwal Operasional Teratur</h3>
-              <p class="text-teal-100 text-sm leading-relaxed mb-6">
-                Untuk menjaga kualitas pelayanan dan sterilisasi alat antar pasien, layanan dibagi menjadi dua sesi utama setiap hari Selasa – Minggu:
-              </p>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
-                  <div class="flex items-center gap-2 text-amber-300 font-bold text-sm mb-1">
-                    <i data-lucide="sunrise" class="w-4 h-4"></i>
-                    Sesi Pagi
-                  </div>
-                  <p class="text-xl font-extrabold">09:00 – 11:30</p>
-                  <p class="text-xs text-teal-100 mt-1">Waktu ideal bekam dalam keadaan perut ringan</p>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold mb-2">
+                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                    Jadwal Operasional Resmi
+                  </span>
+                  <h3 class="text-xl sm:text-2xl font-extrabold">Jam Praktik Rumah Bekam Monggang</h3>
                 </div>
+              </div>
 
-                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
-                  <div class="flex items-center gap-2 text-amber-300 font-bold text-sm mb-1">
-                    <i data-lucide="sunset" class="w-4 h-4"></i>
-                    Sesi Sore
-                  </div>
-                  <p class="text-xl font-extrabold">15:30 – 17:30</p>
-                  <p class="text-xs text-teal-100 mt-1">Cocok untuk relaksasi setelah aktivitas kerja</p>
+              <!-- Tabel Jadwal 7 Hari -->
+              <div class="bg-white/10 backdrop-blur-sm rounded-2xl border border-white/15 divide-y divide-white/10 text-sm">
+                <div class="flex items-center justify-between px-4 py-3">
+                  <span class="font-semibold">Senin</span>
+                  <span class="font-bold text-teal-100">10.00 – 16.00 WIB</span>
+                </div>
+                <div class="flex items-center justify-between px-4 py-3">
+                  <span class="font-semibold">Selasa</span>
+                  <span class="font-bold text-teal-100">10.00 – 16.00 WIB</span>
+                </div>
+                <div class="flex items-center justify-between px-4 py-3">
+                  <span class="font-semibold">Rabu</span>
+                  <span class="font-bold text-teal-100">10.00 – 16.00 WIB</span>
+                </div>
+                <div class="flex items-center justify-between px-4 py-3">
+                  <span class="font-semibold">Kamis</span>
+                  <span class="font-bold text-teal-100">10.00 – 16.00 WIB</span>
+                </div>
+                <div class="flex items-center justify-between px-4 py-3 bg-amber-400/15">
+                  <span class="font-bold text-amber-300 flex items-center gap-2">
+                    Jumat
+                    <span class="text-[10px] uppercase px-2 py-0.5 rounded bg-amber-400 text-slate-900 font-extrabold">Buka Siang</span>
+                  </span>
+                  <span class="font-extrabold text-amber-300">13.00 – 16.00 WIB</span>
+                </div>
+                <div class="flex items-center justify-between px-4 py-3">
+                  <span class="font-semibold">Sabtu</span>
+                  <span class="font-bold text-teal-100">10.00 – 16.00 WIB</span>
+                </div>
+                <div class="flex items-center justify-between px-4 py-3 bg-rose-500/20">
+                  <span class="font-bold text-rose-200">Minggu</span>
+                  <span class="font-extrabold text-rose-200">Tutup (Libur)</span>
                 </div>
               </div>
             </div>
 
-            <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs sm:text-sm text-teal-100">
-              <span>Catatan: Setiap hari <strong class="text-amber-300">Senin Libur</strong></span>
-              <span class="font-semibold">Khusus Laki-Laki</span>
+            <!-- Catatan Wajib di Bawah Jadwal -->
+            <div class="mt-5 p-3.5 rounded-2xl bg-amber-400/20 border border-amber-300/40 flex items-start gap-2.5 text-xs sm:text-sm text-amber-100">
+              <i data-lucide="info" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i>
+              <p>
+                <strong class="text-white">Catatan:</strong> Jam praktik menyesuaikan janjian pasien (tidak bisa dadakan karena terapis tidak tinggal di tempat praktik &amp; hanya tersedia 1 ruangan terapi). Pendaftaran pasien bekam terakhir pukul <strong class="text-amber-300">15.00 WIB</strong>.
+              </p>
             </div>
           </div>
 
-          <!-- Kartu Lokasi Monggang RT 37 -->
-          <div class="lg:col-span-6 bg-brand-bg rounded-3xl p-7 sm:p-8 border border-slate-200 flex flex-col justify-between">
+          <!-- Kartu Alamat Praktik & Akses Google Maps -->
+          <div class="lg:col-span-5 bg-brand-bg rounded-3xl p-6 sm:p-8 border border-slate-200 flex flex-col justify-between">
             <div>
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-4">
-                <i data-lucide="navigation" class="w-4 h-4"></i>
-                Alamat &amp; Navigasi
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                Alamat Tempat Praktik
               </div>
-              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">
-                Lokasi Rumah Bekam Monggang
+              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">
+                Monggang, Pendowoharjo, Sewon
               </h3>
-              <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
-                <strong>Monggang RT 37, Pendowoharjo, Kecamatan Sewon, Kabupaten Bantul, Daerah Istimewa Yogyakarta 55185.</strong>
+              <p class="text-slate-700 text-sm sm:text-base font-medium leading-relaxed mb-5">
+                Monggang RT 37, Pendowoharjo, Kec. Sewon, Kab. Bantul, DIY 55185.
               </p>
 
-              <div class="bg-white rounded-2xl p-4 border border-slate-200/80 space-y-2.5 text-sm text-slate-600 mb-6">
-                <div class="flex items-center gap-2.5">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-primary shrink-0"></i>
-                  <span>Lingkungan tenang, bersih, dan nyaman untuk istirahat pasca-bekam</span>
+              <div class="bg-white rounded-2xl p-4 border border-slate-200/80 space-y-3 text-xs sm:text-sm text-slate-600 mb-6">
+                <div class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-primary shrink-0 mt-0.5"></i>
+                  <span>1 ruang terapi privat khusus pasien laki-laki</span>
                 </div>
-                <div class="flex items-center gap-2.5">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-primary shrink-0"></i>
-                  <span>Tersedia area parkir kendaraan roda dua maupun roda empat</span>
+                <div class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-primary shrink-0 mt-0.5"></i>
+                  <span>Akses mudah &amp; tersedia parkir sepeda motor maupun mobil</span>
                 </div>
-                <div class="flex items-center gap-2.5">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-primary shrink-0"></i>
-                  <span>Mudah dijangkau dari Jl. Bantul maupun kawasan Sewon</span>
+                <div class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-primary shrink-0 mt-0.5"></i>
+                  <span>Tersedia juga layanan panggilan ke rumah (Homecare) area Sewon &amp; Bantul</span>
                 </div>
               </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row gap-3">
-              <a href="https://maps.google.com/?q=Rumah+Bekam+Monggang+Pendowoharjo+Sewon+Bantul" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all shadow-sm">
-                <i data-lucide="map" class="w-4 h-4 text-amber-400"></i>
-                Buka di Google Maps
+            <div class="space-y-3">
+              <a href="https://maps.app.goo.gl/QDi7Kf1EfnyjPt9X6?g_st=ipc" target="_blank" rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all shadow-sm">
+                <i data-lucide="navigation" class="w-4 h-4 text-amber-400"></i>
+                Buka Lokasi Google Maps
               </a>
               <a href="#reservasi"
-                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-brand-light hover:bg-teal-100 text-brand-dark font-bold text-sm transition-all">
-                <i data-lucide="calendar" class="w-4 h-4"></i>
-                Booking Sesi Sekarang
+                class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-brand-light hover:bg-teal-100 text-brand-dark font-bold text-sm transition-all">
+                <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                Isi Form Janjian H-1
               </a>
             </div>
           </div>
@@ -401,7 +405,7 @@
     </section>
 
     <!-- =====================================================================
-         3. KONTEN PROMOSI (PAKET SPESIAL & KLAIM OTOMATIS)
+         4. KONTEN PROMOSI (#promo)
     ====================================================================== -->
     <section id="promo" class="py-16 sm:py-24 bg-brand-bg">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -413,124 +417,124 @@
               Penawaran Spesial
             </span>
             <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Promo &amp; Paket Terapi Hemat
+              Paket Promo Terapi Bekam
             </h2>
           </div>
           <p class="text-slate-600 text-sm sm:text-base max-w-md">
-            Klik tombol <strong>"Klaim Promo"</strong> pada paket pilihan Anda untuk mengisi formulir reservasi secara otomatis.
+            Klik tombol <strong>"Klaim Promo"</strong> untuk otomatis memasukkan paket pilihan Anda ke formulir reservasi di bawah.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           
-          <!-- Promo 1: Paket Bekam + Cek Kesehatan -->
-          <div class="bg-white rounded-3xl p-7 border border-slate-200/90 shadow-card flex flex-col justify-between relative overflow-hidden group hover:border-brand-primary transition-all">
+          <!-- Promo 1 -->
+          <div class="bg-white rounded-3xl p-7 border border-slate-200/90 shadow-card flex flex-col justify-between relative overflow-hidden hover:border-brand-primary transition-all">
             <div class="absolute top-0 right-0 bg-brand-dark text-white text-xs font-bold px-4 py-1.5 rounded-bl-2xl">
-              Terlaris
+              Paling Diminati
             </div>
             <div>
               <div class="w-12 h-12 rounded-2xl bg-brand-light text-brand-dark flex items-center justify-center mb-5">
-                <i data-lucide="activity" class="w-6 h-6"></i>
+                <i data-lucide="heart-pulse" class="w-6 h-6"></i>
               </div>
               <h3 class="text-xl font-extrabold text-slate-900 mb-2">
-                Paket Bekam + Cek Kesehatan
+                Paket Bekam Steril Lengkap + Cek Tensi
               </h3>
               <p class="text-sm text-slate-600 leading-relaxed mb-5">
-                Terapi bekam lengkap disertai pengecekan tensi darah serta konsultasi kondisi metabolisme (kolesterol/asam urat) sebelum tindakan.
+                Terapi bekam basah titik sunnah utama dilengkapi pemeriksaan tekanan darah sebelum tindakan untuk menjaga kebugaran dan imunitas tubuh.
               </p>
               <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
                 <li class="flex items-center gap-2">
                   <i data-lucide="check" class="w-4 h-4 text-brand-primary shrink-0"></i>
-                  <span>Cek Tekanan Darah (Tensi)</span>
+                  <span>Pemeriksaan Tekanan Darah (Tensi)</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <i data-lucide="check" class="w-4 h-4 text-brand-primary shrink-0"></i>
-                  <span>Terapi Bekam Basah (9–11 Titik)</span>
+                  <span>Bekam Basah Titik Sunnah Steril</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <i data-lucide="check" class="w-4 h-4 text-brand-primary shrink-0"></i>
-                  <span>Minuman Herbal Hangat Pasca-Terapi</span>
+                  <span>1 Pasien 1 Jarum Lancet Baru</span>
                 </li>
               </ul>
             </div>
 
-            <button type="button" onclick="selectServiceOrPromo('[PROMO] Paket Bekam + Cek Kesehatan')"
+            <button type="button" onclick="selectItemToForm('[PROMO] Paket Bekam Steril Lengkap + Cek Tensi')"
               class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-brand-dark hover:bg-teal-800 text-white font-bold text-sm transition-all shadow-sm cursor-pointer">
               <i data-lucide="ticket" class="w-4 h-4 text-amber-300"></i>
               Klaim Promo
             </button>
           </div>
 
-          <!-- Promo 2: Promo Hari Sunnah 17/19/21 Hijriah -->
+          <!-- Promo 2 -->
           <div class="bg-gradient-to-b from-amber-50/80 to-white rounded-3xl p-7 border-2 border-amber-300/80 shadow-soft flex flex-col justify-between relative overflow-hidden">
             <div class="absolute top-0 right-0 bg-brand-accent text-white text-xs font-bold px-4 py-1.5 rounded-bl-2xl">
-              Momen Sunnah
+              Fokus Keluhan
             </div>
             <div>
               <div class="w-12 h-12 rounded-2xl bg-amber-100 text-brand-accent flex items-center justify-center mb-5">
-                <i data-lucide="moon-star" class="w-6 h-6"></i>
+                <i data-lucide="activity" class="w-6 h-6"></i>
               </div>
               <h3 class="text-xl font-extrabold text-slate-900 mb-2">
-                Promo Hari Sunnah 17, 19, 21 Hijriah
+                Paket Terapi Keluhan Kolesterol, Hipertensi &amp; Asam Urat
               </h3>
               <p class="text-sm text-slate-600 leading-relaxed mb-5">
-                Keutamaan berbekam pada tanggal ganjil pertengahan bulan Hijriah dengan potongan biaya khusus serta prioritas antrean sesi pagi.
+                Penanganan khusus titik meridian untuk membantu meringankan keluhan tengkuk berat, kesemutan, nyeri sendi, serta melancarkan sirkulasi darah.
               </p>
               <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
                 <li class="flex items-center gap-2">
                   <i data-lucide="check" class="w-4 h-4 text-brand-accent shrink-0"></i>
-                  <span>Titik Bekam Sunnah Nabawiyah</span>
+                  <span>Konsultasi Titik Keluhan Spesifik</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <i data-lucide="check" class="w-4 h-4 text-brand-accent shrink-0"></i>
-                  <span>Potongan Spesial Tanggal 17/19/21 H</span>
+                  <span>Bekam Luncur Relaksasi + Bekam Basah</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <i data-lucide="check" class="w-4 h-4 text-brand-accent shrink-0"></i>
-                  <span>Jarum Steril Baru &amp; Minyak Habbatussauda</span>
+                  <span>Panduan Perawatan Pasca-Terapi</span>
                 </li>
               </ul>
             </div>
 
-            <button type="button" onclick="selectServiceOrPromo('[PROMO] Promo Hari Sunnah 17/19/21 Hijriah')"
+            <button type="button" onclick="selectItemToForm('[PROMO] Paket Terapi Keluhan Kolesterol, Hipertensi & Asam Urat')"
               class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-brand-accent hover:bg-amber-700 text-white font-bold text-sm transition-all shadow-sm cursor-pointer">
               <i data-lucide="ticket" class="w-4 h-4"></i>
               Klaim Promo
             </button>
           </div>
 
-          <!-- Promo 3: Paket Ajak Teman / Keluarga -->
+          <!-- Promo 3 -->
           <div class="bg-white rounded-3xl p-7 border border-slate-200/90 shadow-card flex flex-col justify-between relative overflow-hidden hover:border-brand-primary transition-all">
             <div class="absolute top-0 right-0 bg-slate-800 text-white text-xs font-bold px-4 py-1.5 rounded-bl-2xl">
-              Berdua Lebih Hemat
+              Keluarga / Rekan
             </div>
             <div>
               <div class="w-12 h-12 rounded-2xl bg-teal-50 text-brand-primary flex items-center justify-center mb-5">
                 <i data-lucide="users" class="w-6 h-6"></i>
               </div>
               <h3 class="text-xl font-extrabold text-slate-900 mb-2">
-                Paket Ajak Teman / Keluarga
+                Paket Terapi Keluarga / Rekan (Bergantian / Homecare)
               </h3>
               <p class="text-sm text-slate-600 leading-relaxed mb-5">
-                Datang berdua (ayah-anak, saudara, atau rekan kerja sesama laki-laki) dalam satu sesi yang sama dan nikmati harga paket hemat.
+                Penjadwalan hemat untuk terapi bersama keluarga/rekan laki-laki secara bergantian di ruang praktik maupun panggilan Homecare ke rumah.
               </p>
               <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
                 <li class="flex items-center gap-2">
                   <i data-lucide="check" class="w-4 h-4 text-brand-primary shrink-0"></i>
-                  <span>Berlaku untuk 2 Pasien Laki-Laki</span>
+                  <span>Bisa di Tempat Praktik atau Homecare</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <i data-lucide="check" class="w-4 h-4 text-brand-primary shrink-0"></i>
-                  <span>Terapi Bekam Lengkap per Orang</span>
+                  <span>Peralatan Steril Lengkap Masing-Masing Pasien</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <i data-lucide="check" class="w-4 h-4 text-brand-primary shrink-0"></i>
-                  <span>Hemat Biaya &amp; Jadwal Berurutan</span>
+                  <span>Penjadwalan Janjian H-1</span>
                 </li>
               </ul>
             </div>
 
-            <button type="button" onclick="selectServiceOrPromo('[PROMO] Paket Ajak Teman / Keluarga (2 Orang)')"
+            <button type="button" onclick="selectItemToForm('[PROMO] Paket Terapi Keluarga / Rekan')"
               class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-brand-dark hover:bg-teal-800 text-white font-bold text-sm transition-all shadow-sm cursor-pointer">
               <i data-lucide="ticket" class="w-4 h-4 text-amber-300"></i>
               Klaim Promo
@@ -542,7 +546,7 @@
     </section>
 
     <!-- =====================================================================
-         4. LAYANAN TERAPI (6 LAYANAN + AUTO-FILL FORM)
+         5. LAYANAN TERAPI (#layanan)
     ====================================================================== -->
     <section id="layanan" class="py-16 sm:py-24 bg-white border-y border-slate-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -552,38 +556,38 @@
             Layanan Terapi Kami
           </span>
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Pilihan Terapi Bekam Sesuai Keluhan Anda
+            Pilihan Layanan Bekam Steril Medis
           </h2>
           <p class="text-slate-600 text-sm sm:text-base mt-3">
-            Pilih jenis layanan yang paling sesuai dengan kebutuhan kesehatan Anda. Klik <strong>"Pilih Layanan"</strong> untuk langsung menjadwalkan sesi.
+            Klik tombol <strong>"Pilih Layanan"</strong> pada kartu di bawah ini untuk mengisi formulir pendaftaran jadwal H-1 secara otomatis.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           
-          <!-- Layanan 1 -->
-          <div class="bg-brand-bg rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:border-brand-primary hover:shadow-soft transition-all flex flex-col justify-between">
+          <!-- Layanan 1: Bekam Sunnah (Al-Hijamah) -->
+          <div class="bg-brand-bg rounded-3xl p-6 sm:p-8 border border-slate-200/80 hover:border-brand-primary hover:shadow-soft transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-12 h-12 rounded-2xl bg-white text-brand-dark shadow-sm flex items-center justify-center">
                   <i data-lucide="sun" class="w-6 h-6"></i>
                 </div>
-                <span class="text-xs font-bold px-3 py-1 rounded-full bg-teal-100/80 text-brand-dark">45–60 Menit</span>
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-teal-100/80 text-brand-dark">Pemeliharaan Imunitas</span>
               </div>
-              <h3 class="text-lg font-extrabold text-slate-900 mb-2">Bekam Sunnah Titik Nabi</h3>
+              <h3 class="text-xl font-extrabold text-slate-900 mb-2">Bekam Sunnah (Al-Hijamah)</h3>
               <p class="text-sm text-slate-600 leading-relaxed mb-6">
-                Terapi pemeliharaan imunitas dan kebugaran tubuh pada titik-titik sunnah utama (Al-Kahil, Al-Akhda'ain, dan punggung atas) untuk menjaga stamina harian.
+                Terapi bekam pada titik-titik sunnah Nabawiyah (Al-Kahil, Al-Akhda'ain, dan punggung) untuk detoksifikasi alami, menjaga vitalitas, serta memelihara kebugaran tubuh secara berkala.
               </p>
             </div>
-            <button type="button" onclick="selectServiceOrPromo('Layanan: Bekam Sunnah Titik Nabi')"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-brand-dark text-brand-dark hover:text-white border border-brand-dark/20 font-bold text-sm transition-all cursor-pointer">
+            <button type="button" onclick="selectItemToForm('Layanan: Bekam Sunnah (Al-Hijamah)')"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-brand-dark text-brand-dark hover:text-white border border-brand-dark/20 font-bold text-sm transition-all cursor-pointer">
               <span>Pilih Layanan</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
           </div>
 
-          <!-- Layanan 2 -->
-          <div class="bg-brand-bg rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:border-brand-primary hover:shadow-soft transition-all flex flex-col justify-between">
+          <!-- Layanan 2: Terapi Keluhan Kolesterol & Hipertensi -->
+          <div class="bg-brand-bg rounded-3xl p-6 sm:p-8 border border-slate-200/80 hover:border-brand-primary hover:shadow-soft transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-12 h-12 rounded-2xl bg-white text-brand-dark shadow-sm flex items-center justify-center">
@@ -591,97 +595,57 @@
                 </div>
                 <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">Fokus Metabolik</span>
               </div>
-              <h3 class="text-lg font-extrabold text-slate-900 mb-2">Bekam Terapi Kolesterol &amp; Hipertensi</h3>
+              <h3 class="text-xl font-extrabold text-slate-900 mb-2">
+                Terapi Keluhan Kolesterol &amp; Hipertensi
+              </h3>
               <p class="text-sm text-slate-600 leading-relaxed mb-6">
-                Membantu melancarkan sirkulasi mikrovaskular, mengurangi beban oksidan darah statis, dan meredakan rasa berat di tengkuk akibat kolesterol atau tekanan darah tinggi.
+                Terapi terarah pada titik-titik meridian untuk membantu melancarkan peredaran darah mikro, meredakan rasa berat di tengkuk dan bahu, serta membantu menstabilkan tekanan darah.
               </p>
             </div>
-            <button type="button" onclick="selectServiceOrPromo('Layanan: Bekam Terapi Kolesterol & Hipertensi')"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-brand-dark text-brand-dark hover:text-white border border-brand-dark/20 font-bold text-sm transition-all cursor-pointer">
+            <button type="button" onclick="selectItemToForm('Layanan: Terapi Keluhan Kolesterol & Hipertensi')"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-brand-dark text-brand-dark hover:text-white border border-brand-dark/20 font-bold text-sm transition-all cursor-pointer">
               <span>Pilih Layanan</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
           </div>
 
-          <!-- Layanan 3 -->
-          <div class="bg-brand-bg rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:border-brand-primary hover:shadow-soft transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-white text-brand-dark shadow-sm flex items-center justify-center">
-                  <i data-lucide="bone" class="w-6 h-6"></i>
-                </div>
-                <span class="text-xs font-bold px-3 py-1 rounded-full bg-teal-100/80 text-brand-dark">Sendi &amp; Otot</span>
-              </div>
-              <h3 class="text-lg font-extrabold text-slate-900 mb-2">Bekam Asam Urat &amp; Pegal Linu</h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-6">
-                Menyasar titik-titik meridian sekitar pinggang, lutut, betis, dan bahu untuk membantu mengurangi nyeri sendi, kesemutan, dan ketegangan otot setelah bekerja keras.
-              </p>
-            </div>
-            <button type="button" onclick="selectServiceOrPromo('Layanan: Bekam Asam Urat & Pegal Linu')"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-brand-dark text-brand-dark hover:text-white border border-brand-dark/20 font-bold text-sm transition-all cursor-pointer">
-              <span>Pilih Layanan</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-
-          <!-- Layanan 4 -->
-          <div class="bg-brand-bg rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:border-brand-primary hover:shadow-soft transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-white text-brand-dark shadow-sm flex items-center justify-center">
-                  <i data-lucide="brain" class="w-6 h-6"></i>
-                </div>
-                <span class="text-xs font-bold px-3 py-1 rounded-full bg-teal-100/80 text-brand-dark">Area Kepala</span>
-              </div>
-              <h3 class="text-lg font-extrabold text-slate-900 mb-2">Bekam Kepala &amp; Migrain</h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-6">
-                Terapi khusus titik Ummu Mughits (puncak kepala) dan leher belakang untuk meredakan sakit kepala sebelah (migrain), vertigo ringan, susah tidur, dan stres pikiran.
-              </p>
-            </div>
-            <button type="button" onclick="selectServiceOrPromo('Layanan: Bekam Kepala & Migrain')"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-brand-dark text-brand-dark hover:text-white border border-brand-dark/20 font-bold text-sm transition-all cursor-pointer">
-              <span>Pilih Layanan</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-
-          <!-- Layanan 5 -->
-          <div class="bg-brand-bg rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:border-brand-primary hover:shadow-soft transition-all flex flex-col justify-between">
+          <!-- Layanan 3: Terapi Asam Urat & Pegal Linu -->
+          <div class="bg-brand-bg rounded-3xl p-6 sm:p-8 border border-slate-200/80 hover:border-brand-primary hover:shadow-soft transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-12 h-12 rounded-2xl bg-white text-brand-dark shadow-sm flex items-center justify-center">
                   <i data-lucide="sparkles" class="w-6 h-6"></i>
                 </div>
-                <span class="text-xs font-bold px-3 py-1 rounded-full bg-teal-100/80 text-brand-dark">Kebugaran</span>
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-teal-100/80 text-brand-dark">Sendi &amp; Otot</span>
               </div>
-              <h3 class="text-lg font-extrabold text-slate-900 mb-2">Bekam Relaksasi &amp; Detoks</h3>
+              <h3 class="text-xl font-extrabold text-slate-900 mb-2">Terapi Asam Urat &amp; Pegal Linu</h3>
               <p class="text-sm text-slate-600 leading-relaxed mb-6">
-                Kombinasi bekam luncur (pijat kop relaksasi) dengan minyak herbal hangat dan bekam basah ringan untuk mengembalikan kesegaran tubuh yang kelelahan (masuk angin).
+                Kombinasi bekam relaksasi dan bekam basah pada titik keluhan sendi maupun otot punggung untuk meredakan nyeri asam urat, kesemutan, dan kekakuan akibat aktivitas kerja.
               </p>
             </div>
-            <button type="button" onclick="selectServiceOrPromo('Layanan: Bekam Relaksasi & Detoks')"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-brand-dark text-brand-dark hover:text-white border border-brand-dark/20 font-bold text-sm transition-all cursor-pointer">
+            <button type="button" onclick="selectItemToForm('Layanan: Terapi Asam Urat & Pegal Linu')"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-brand-dark text-brand-dark hover:text-white border border-brand-dark/20 font-bold text-sm transition-all cursor-pointer">
               <span>Pilih Layanan</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
           </div>
 
-          <!-- Layanan 6 -->
-          <div class="bg-brand-bg rounded-3xl p-6 sm:p-7 border border-slate-200/80 hover:border-brand-primary hover:shadow-soft transition-all flex flex-col justify-between">
+          <!-- Layanan 4: Layanan Homecare (Panggilan Terapi ke Rumah) -->
+          <div class="bg-brand-bg rounded-3xl p-6 sm:p-8 border border-slate-200/80 hover:border-brand-primary hover:shadow-soft transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-12 h-12 rounded-2xl bg-white text-brand-accent shadow-sm flex items-center justify-center">
                   <i data-lucide="home" class="w-6 h-6"></i>
                 </div>
-                <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">Panggilan Rumah</span>
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">Panggilan ke Rumah</span>
               </div>
-              <h3 class="text-lg font-extrabold text-slate-900 mb-2">Layanan Homecare Sewon &amp; Bantul</h3>
+              <h3 class="text-xl font-extrabold text-slate-900 mb-2">Layanan Homecare (Panggilan Terapi ke Rumah)</h3>
               <p class="text-sm text-slate-600 leading-relaxed mb-6">
-                Terapis datang langsung ke rumah Anda (area Sewon, Kasihan, Banguntapan, dan Kota Bantul) membawa peralatan steril lengkap bagi pasien yang berhalangan keluar rumah.
+                Praktis bagi Anda yang ingin berbekam dari kenyamanan rumah sendiri. Terapis membawa perlengkapan steril medis lengkap (jarum sekali pakai, alat cek tensi, dan peralatan steril).
               </p>
             </div>
-            <button type="button" onclick="selectServiceOrPromo('Layanan: Homecare Area Sewon & Bantul (Mohon cantumkan alamat rumah)')"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-brand-dark text-brand-dark hover:text-white border border-brand-dark/20 font-bold text-sm transition-all cursor-pointer">
+            <button type="button" onclick="selectItemToForm('Layanan: Homecare / Panggilan Terapi ke Rumah (Alamat: ...)')"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-brand-dark text-brand-dark hover:text-white border border-brand-dark/20 font-bold text-sm transition-all cursor-pointer">
               <span>Pilih Layanan</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
@@ -692,77 +656,170 @@
     </section>
 
     <!-- =====================================================================
-         5. EDUKASI KESEHATAN BEKAM (FILTER KATEGORI + MODAL BACA LENGKAP)
+         6. EDUKASI KESEHATAN (#edukasi)
     ====================================================================== -->
     <section id="edukasi" class="py-16 sm:py-24 bg-brand-bg">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="max-w-3xl mx-auto text-center mb-10">
+        <div class="max-w-3xl mx-auto text-center mb-12">
           <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-light text-brand-dark text-xs font-bold uppercase tracking-wider mb-3">
-            Pusat Edukasi Pasien
+            Edukasi Kesehatan Pasien
           </span>
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Wawasan Terapi Bekam Medis &amp; Sunnah
+            Panduan Penting Terapi Bekam Steril Medis
           </h2>
           <p class="text-slate-600 text-sm sm:text-base mt-3">
-            Pahami manfaat medis, standar keamanan, serta persiapan sebelum dan sesudah menjalani terapi bekam.
+            Pelajari persiapan wajib sebelum terapi, manfaat bekam medis bagi sirkulasi darah, serta perawatan setelah bekam agar hasil optimal.
           </p>
         </div>
 
-        <!-- Filter Kategori -->
-        <div id="edu-filters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10">
-          <button type="button" data-filter="all" class="edu-filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-brand-dark text-white shadow-sm transition-all cursor-pointer">
-            Semua Artikel
-          </button>
-          <button type="button" data-filter="steril" class="edu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-teal-50 border border-slate-200 transition-all cursor-pointer">
-            Bekam Steril Medis
-          </button>
-          <button type="button" data-filter="penyakit" class="edu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-teal-50 border border-slate-200 transition-all cursor-pointer">
-            Kolesterol &amp; Hipertensi
-          </button>
-          <button type="button" data-filter="panduan" class="edu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-teal-50 border border-slate-200 transition-all cursor-pointer">
-            Panduan Sebelum &amp; Sesudah
-          </button>
-          <button type="button" data-filter="sunnah" class="edu-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-teal-50 border border-slate-200 transition-all cursor-pointer">
-            Jadwal Bekam Sunnah
-          </button>
-        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+          
+          <!-- Kartu Edukasi 1: Persiapan Wajib Sebelum Bekam -->
+          <article class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-2xl bg-amber-100 text-brand-accent flex items-center justify-center shrink-0">
+                  <i data-lucide="utensils" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Tahap 01 • Pra-Terapi</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900 mb-3">
+                Persiapan Wajib Sebelum Bekam
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Kondisi fisik yang stabil membuat tubuh merespons terapi bekam dengan nyaman tanpa rasa pusing atau lemas.
+              </p>
+              <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-4">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-primary shrink-0 mt-0.5"></i>
+                  <span><strong>Makan ringan 1–2 jam sebelumnya:</strong> Hindari datang dalam kondisi perut kosong atau terlalu kenyang.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-primary shrink-0 mt-0.5"></i>
+                  <span><strong>Cukup minum air putih:</strong> Pastikan tubuh terhidrasi dengan baik dan tidak dalam kondisi kurang tidur.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-primary shrink-0 mt-0.5"></i>
+                  <span><strong>Gunakan pakaian longgar:</strong> Memudahkan akses area punggung maupun titik bekam lainnya.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
 
-        <!-- Grid Kartu Artikel Edukasi (Di-render via JS agar bersih & interaktif) -->
-        <div id="edu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          <!-- Konten diisi oleh JavaScript -->
-        </div>
+          <!-- Kartu Edukasi 2: Manfaat Bekam Medis bagi Sirkulasi Darah -->
+          <article class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-2xl bg-brand-light text-brand-dark flex items-center justify-center shrink-0">
+                  <i data-lucide="activity" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-dark">Tahap 02 • Mekanisme Medis</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900 mb-3">
+                Manfaat Bekam Medis bagi Sirkulasi Darah
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Bekam bekerja melalui vakum terkontrol dan perlukaan mikro superfisial yang bersih untuk menyegarkan mikrosirkulasi.
+              </p>
+              <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-4">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-primary shrink-0 mt-0.5"></i>
+                  <span><strong>Mengangkat sel darah statis:</strong> Membantu mengeluarkan sisa metabolisme dan oksidan yang menumpuk di bawah kulit.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-primary shrink-0 mt-0.5"></i>
+                  <span><strong>Melancarkan aliran mikrovaskular:</strong> Merangsang pelebaran pembuluh darah mikro sehingga otot terasa lebih ringan.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-primary shrink-0 mt-0.5"></i>
+                  <span><strong>Aman bebas kontaminasi:</strong> Standar 1 pasien 1 jarum sekali pakai mencegah risiko infeksi silang.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
 
+          <!-- Kartu Edukasi 3: Perawatan Setelah Bekam -->
+          <article class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-2xl bg-teal-100 text-brand-dark flex items-center justify-center shrink-0">
+                  <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-dark">Tahap 03 • Pasca-Terapi</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900 mb-3">
+                Perawatan Setelah Bekam
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Setelah titik bekam diolesi antiseptik dan minyak herbal, pori-pori kulit membutuhkan waktu beberapa jam untuk menutup sempurna.
+              </p>
+              <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-4">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-primary shrink-0 mt-0.5"></i>
+                  <span><strong>Tunda mandi 2–3 jam:</strong> Hindari langsung mandi air dingin atau terkena angin malam setelah terapi.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-primary shrink-0 mt-0.5"></i>
+                  <span><strong>Perbanyak air hangat:</strong> Minum air putih hangat atau madu untuk membantu proses pemulihan cairan tubuh.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-primary shrink-0 mt-0.5"></i>
+                  <span><strong>Hindari aktivitas berat seketika:</strong> Berikan waktu tubuh beristirahat agar efek relaksasi optimal.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         6. RESERVASI ONLINE (TERINTEGRASI GOOGLE APPS SCRIPT & WHATSAPP)
+         7. FORMULIR RESERVASI ONLINE (#reservasi)
     ====================================================================== -->
     <section id="reservasi" class="py-16 sm:py-24 bg-white border-t border-slate-100">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="text-center max-w-2xl mx-auto mb-10">
           <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-light text-brand-dark text-xs font-bold uppercase tracking-wider mb-3">
             <i data-lucide="calendar-check-2" class="w-4 h-4"></i>
-            Pendaftaran Daring
+            Pendaftaran Jadwal Online
           </span>
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
             Formulir Reservasi Terapi Bekam
           </h2>
           <p class="text-slate-600 text-sm sm:text-base mt-3">
-            Isi data di bawah ini untuk mengamankan jadwal sesi Anda. Data otomatis tercatat di sistem kami dan dapat langsung dikonfirmasi via WhatsApp.
+            Silakan isi formulir di bawah ini minimal <strong>1 hari sebelum terapi (H-1)</strong>. Data otomatis tersimpan ke jadwal praktik kami.
           </p>
         </div>
 
-        <!-- Card Utama Form & Bukti Reservasi -->
         <div class="bg-brand-bg rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-soft">
           
+          <!-- KOTAK PERINGATAN KUNING LEMBUT (TEPAT 3 POIN SESUAI KETENTUAN) -->
+          <div class="mb-8 p-5 sm:p-6 rounded-2xl bg-amber-50 border-2 border-amber-300/80 text-amber-950 space-y-3">
+            <div class="flex items-center gap-2.5 font-extrabold text-sm sm:text-base text-amber-900">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-brand-accent shrink-0"></i>
+              <span>Ketentuan Penting Sebelum Mengisi Reservasi:</span>
+            </div>
+            <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm leading-relaxed text-amber-950/90 pl-1">
+              <li>
+                Layanan di tempat praktik <strong>khusus untuk pasien LAKI-LAKI</strong>.
+              </li>
+              <li>
+                <strong>Wajib janjian / konfirmasi minimal 1 hari sebelumnya (H-1) dan tidak bisa dadakan</strong> karena terapis tidak tinggal di tempat praktik serta ruangan terapi hanya ada 1 (agar tidak berbarengan dengan pasien lain).
+              </li>
+              <li>
+                <strong>Batas pendaftaran pasien bekam terakhir pukul 15.00 WIB.</strong> Pastikan sudah makan ringan 1–2 jam sebelum terapi.
+              </li>
+            </ol>
+          </div>
+
           <!-- FORMULIR RESERVASI -->
           <form id="reservation-form" class="space-y-6" novalidate>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
               
-              <!-- Input: Nama Lengkap -->
+              <!-- Input: Nama Lengkap * -->
               <div>
                 <label for="nama" class="block text-sm font-bold text-slate-800 mb-2">
                   Nama Lengkap <span class="text-rose-600">*</span>
@@ -777,7 +834,7 @@
                 <p id="err-nama" class="hidden text-xs font-semibold text-rose-600 mt-1.5">Mohon isi nama lengkap Anda.</p>
               </div>
 
-              <!-- Input: Nomor WhatsApp -->
+              <!-- Input: Nomor WhatsApp Aktif * -->
               <div>
                 <label for="whatsapp" class="block text-sm font-bold text-slate-800 mb-2">
                   Nomor WhatsApp Aktif <span class="text-rose-600">*</span>
@@ -789,10 +846,10 @@
                   <input type="tel" id="whatsapp" name="whatsapp" required placeholder="Contoh: 081234567890"
                     class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border border-slate-300 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-brand-primary transition-all" />
                 </div>
-                <p id="err-whatsapp" class="hidden text-xs font-semibold text-rose-600 mt-1.5">Masukkan nomor WhatsApp yang valid (minimal 9 digit).</p>
+                <p id="err-whatsapp" class="hidden text-xs font-semibold text-rose-600 mt-1.5">Masukkan nomor WhatsApp aktif yang valid.</p>
               </div>
 
-              <!-- Input: Tanggal Terapi (Validasi Menolak Hari Senin) -->
+              <!-- Input: Tanggal Terapi * -->
               <div>
                 <label for="tanggal" class="block text-sm font-bold text-slate-800 mb-2">
                   Tanggal Terapi <span class="text-rose-600">*</span>
@@ -805,13 +862,16 @@
                     class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border border-slate-300 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-brand-primary transition-all" />
                 </div>
                 <p class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1">
-                  <i data-lucide="info" class="w-3.5 h-3.5 text-brand-accent"></i>
-                  Buka Selasa – Minggu. Hari Senin libur.
+                  <i data-lucide="info" class="w-3.5 h-3.5 text-brand-accent shrink-0"></i>
+                  Disarankan minimal H-1 (besok/lusa). Hari Minggu tutup.
                 </p>
-                <p id="err-tanggal" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+                <!-- Pesan Info Dinamis Hari Jumat / H-1 -->
+                <p id="info-tanggal" class="hidden text-xs font-semibold text-amber-800 bg-amber-100/80 px-3 py-2 rounded-xl mt-2 border border-amber-200"></p>
+                <!-- Pesan Error Hari Minggu / Kosong -->
+                <p id="err-tanggal" class="hidden text-xs font-semibold text-rose-600 mt-1.5"></p>
               </div>
 
-              <!-- Input: Pilihan Jam Sesi -->
+              <!-- Input: Pilihan Sesi Jam * -->
               <div>
                 <label for="jam" class="block text-sm font-bold text-slate-800 mb-2">
                   Pilihan Sesi Jam <span class="text-rose-600">*</span>
@@ -823,35 +883,34 @@
                   <select id="jam" name="jam" required
                     class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-white border border-slate-300 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-brand-primary transition-all appearance-none">
                     <option value="" disabled selected>-- Pilih Sesi Waktu Terapi --</option>
-                    <option value="Sesi Pagi (09:00 - 11:30)">Sesi Pagi (09:00 - 11:30)</option>
-                    <option value="Sesi Sore (15:30 - 17:30)">Sesi Sore (15:30 - 17:30)</option>
+                    <option id="opt-sesi-pagi" value="Sesi Pagi/Siang: 10.00 – 12.00 WIB (Senin–Kamis & Sabtu)">
+                      Sesi Pagi/Siang: 10.00 – 12.00 WIB (Senin–Kamis &amp; Sabtu)
+                    </option>
+                    <option id="opt-sesi-siang" value="Sesi Siang/Sore: 13.00 – 15.00 WIB (Senin–Sabtu, batas daftar 15.00 WIB)">
+                      Sesi Siang/Sore: 13.00 – 15.00 WIB (Senin–Sabtu, batas daftar 15.00 WIB)
+                    </option>
                   </select>
                   <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400">
                     <i data-lucide="chevron-down" class="w-4 h-4"></i>
                   </div>
                 </div>
-                <p id="err-jam" class="hidden text-xs font-semibold text-rose-600 mt-1.5">Silakan pilih sesi pagi atau sesi sore.</p>
+                <p class="text-[11px] text-slate-500 mt-1.5">
+                  Batas pendaftaran terakhir pukul 15.00 WIB. Hari Jumat buka mulai 13.00 WIB.
+                </p>
+                <p id="err-jam" class="hidden text-xs font-semibold text-rose-600 mt-1.5">Silakan pilih sesi jam terapi yang tersedia.</p>
               </div>
 
             </div>
 
-            <!-- Input: Keluhan / Layanan / Paket -->
+            <!-- Input: Keluhan Kesehatan / Pilihan Layanan / Paket Promo * -->
             <div>
               <label for="keluhan" class="block text-sm font-bold text-slate-800 mb-2">
                 Keluhan Kesehatan / Pilihan Layanan / Paket Promo <span class="text-rose-600">*</span>
               </label>
               <textarea id="keluhan" name="keluhan" rows="3" required
-                placeholder="Tuliskan keluhan Anda (misal: pegal punggung, cek kolesterol, tengkuk berat) atau pilih layanan/promo di atas..."
+                placeholder="Tuliskan keluhan Anda (misal: pegal punggung, kolesterol, tengkuk berat) atau pilih layanan/promo di atas..."
                 class="w-full p-4 rounded-2xl bg-white border border-slate-300 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-brand-primary transition-all"></textarea>
-              <p id="err-keluhan" class="hidden text-xs font-semibold text-rose-600 mt-1.5">Mohon tuliskan keluhan atau layanan yang diinginkan.</p>
-            </div>
-
-            <!-- Catatan Khusus Laki-Laki -->
-            <div class="flex items-start gap-3 p-4 rounded-2xl bg-amber-50/90 border border-amber-200/80 text-xs sm:text-sm text-amber-950">
-              <i data-lucide="shield-alert" class="w-5 h-5 text-brand-accent shrink-0 mt-0.5"></i>
-              <p>
-                <strong>Perhatian:</strong> Layanan terapi di Rumah Bekam Monggang dikhususkan bagi <strong>pasien laki-laki</strong>. Pastikan sudah makan ringan minimal 1–2 jam sebelum jadwal terapi.
-              </p>
+              <p id="err-keluhan" class="hidden text-xs font-semibold text-rose-600 mt-1.5">Mohon isi keluhan atau pilihan layanan/promo Anda.</p>
             </div>
 
             <!-- Tombol Submit -->
@@ -865,69 +924,73 @@
           </form>
 
           <!-- ===============================================================
-               KARTU BUKTI RESERVASI (MUNCUL SETELAH BERHASIL SUBMIT)
+               KOTAK KONFIRMASI SUKSES (MUNCUL SETELAH FORM BERHASIL DIKIRIM)
           ================================================================ -->
-          <div id="receipt-card" class="hidden space-y-6">
-            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-brand-primary/30 shadow-md">
+          <div id="success-box" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-brand-primary/35 shadow-md">
               
-              <!-- Header Sukses -->
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
                 <div class="flex items-center gap-3.5">
                   <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
                     <i data-lucide="check-circle-2" class="w-7 h-7"></i>
                   </div>
                   <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Reservasi Tercatat</span>
-                    <h3 class="text-xl font-extrabold text-slate-900">Bukti Pendaftaran Pasien</h3>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Reservasi Berhasil Dicatat</span>
+                    <h3 class="text-xl font-extrabold text-slate-900">Bukti Pengajuan Jadwal Terapi</h3>
                   </div>
                 </div>
                 <div class="bg-brand-light px-4 py-2 rounded-xl border border-teal-200 text-left sm:text-right">
-                  <span class="block text-[11px] font-semibold text-slate-500">ID Reservasi</span>
-                  <span id="resv-id-display" class="text-sm sm:text-base font-extrabold text-brand-dark font-mono">RESV-000000</span>
+                  <span class="block text-[11px] font-semibold text-slate-500">Kode Reservasi</span>
+                  <span id="out-id" class="text-sm sm:text-base font-extrabold text-brand-dark font-mono">RESV-000000</span>
                 </div>
               </div>
 
-              <!-- Detail Ringkasan -->
+              <!-- Ringkasan Data Pasien -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm mb-6">
                 <div class="p-3.5 rounded-2xl bg-slate-50">
-                  <span class="block text-xs text-slate-500 mb-0.5">Nama Pasien</span>
-                  <span id="resv-nama-display" class="font-bold text-slate-900">-</span>
+                  <span class="block text-xs text-slate-500 mb-0.5">Nama Pasien (Laki-Laki)</span>
+                  <span id="out-nama" class="font-bold text-slate-900">-</span>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-slate-50">
                   <span class="block text-xs text-slate-500 mb-0.5">Nomor WhatsApp</span>
-                  <span id="resv-wa-display" class="font-bold text-slate-900">-</span>
+                  <span id="out-wa" class="font-bold text-slate-900">-</span>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-slate-50">
                   <span class="block text-xs text-slate-500 mb-0.5">Tanggal Terapi</span>
-                  <span id="resv-tanggal-display" class="font-bold text-slate-900">-</span>
+                  <span id="out-tanggal" class="font-bold text-slate-900">-</span>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-slate-50">
-                  <span class="block text-xs text-slate-500 mb-0.5">Sesi Waktu</span>
-                  <span id="resv-jam-display" class="font-bold text-brand-dark">-</span>
+                  <span class="block text-xs text-slate-500 mb-0.5">Pilihan Sesi Jam</span>
+                  <span id="out-jam" class="font-bold text-brand-dark">-</span>
                 </div>
                 <div class="sm:col-span-2 p-3.5 rounded-2xl bg-slate-50">
-                  <span class="block text-xs text-slate-500 mb-0.5">Keluhan / Layanan Dipilih</span>
-                  <span id="resv-keluhan-display" class="font-bold text-slate-900">-</span>
+                  <span class="block text-xs text-slate-500 mb-0.5">Keluhan / Layanan / Promo</span>
+                  <span id="out-keluhan" class="font-bold text-slate-900">-</span>
                 </div>
               </div>
 
-              <!-- Status Pengiriman Spreadsheet -->
-              <div id="sync-status-banner" class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200 text-xs sm:text-sm text-teal-900 flex items-center gap-2.5 mb-6">
-                <i data-lucide="database" class="w-4 h-4 text-brand-dark shrink-0"></i>
-                <span id="sync-status-text">Data pendaftaran telah disiapkan &amp; dikirim ke sistem jadwal Rumah Bekam Monggang.</span>
+              <!-- Langkah Selanjutnya -->
+              <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200 text-xs sm:text-sm text-teal-950 space-y-1.5 mb-6">
+                <p class="font-bold flex items-center gap-2 text-brand-dark">
+                  <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
+                  <span>Langkah Selanjutnya:</span>
+                </p>
+                <p>
+                  Data pengajuan jadwal Anda telah terkirim ke sistem kami. Silakan klik tombol di bawah untuk mengonfirmasi jadwal ruang terapi privat Anda ke WhatsApp Admin.
+                </p>
               </div>
 
-              <!-- Tombol Aksi Bukti Reservasi (Aman untuk iOS Safari & Android) -->
+              <!-- Tombol Aksi -->
               <div class="flex flex-col sm:flex-row gap-3">
-                <a id="btn-confirm-wa" href="#" target="_blank" rel="noopener noreferrer"
+                <a id="btn-wa-confirm" href="https://wa.me/62859148395363" target="_blank" rel="noopener noreferrer"
                   class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-md transition-all">
                   <i data-lucide="message-circle" class="w-5 h-5"></i>
-                  Konfirmasi Langsung via WhatsApp
+                  Konfirmasi via WhatsApp Sekarang
                 </a>
-                <button type="button" onclick="resetReservationForm()"
+                <button type="button" onclick="resetFormState()"
                   class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer">
                   <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                  Buat Reservasi Baru
+                  Buat Reservasi Lain
                 </button>
               </div>
 
@@ -940,13 +1003,13 @@
   </main>
 
   <!-- =====================================================================
-       FOOTER LENGKAP
+       8. FOOTER (#0f172a — TANPA TEKS/LINK GITHUB PAGES)
   ====================================================================== -->
-  <footer class="bg-slate-900 text-slate-300 pt-14 pb-24 sm:pb-14">
+  <footer class="bg-[#0f172a] text-slate-300 pt-14 pb-24 sm:pb-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-slate-800">
         
-        <!-- Kolom 1: Brand -->
+        <!-- Kolom 1: Brand Rumah Bekam Monggang -->
         <div class="lg:col-span-5 space-y-4">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-2xl bg-brand-primary flex items-center justify-center text-white">
@@ -957,7 +1020,7 @@
             </span>
           </div>
           <p class="text-sm text-slate-400 leading-relaxed max-w-md">
-            Pusat layanan terapi kesehatan Bekam Sunnah (Al-Hijamah) dan Bekam Steril Medis khusus laki-laki di Bantul. Mengutamakan kebersihan alat, kenyamanan pasien, dan ketepatan titik terapi.
+            Pusat layanan terapi kesehatan Bekam Sunnah (Al-Hijamah) dan Bekam Steril Medis khusus laki-laki di Bantul. Mengutamakan kebersihan alat, privasi 1 ruang terapi, dan pelayanan berbasis janjian.
           </p>
           <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-xs font-semibold text-amber-300">
             <i data-lucide="shield-check" class="w-4 h-4"></i>
@@ -965,7 +1028,7 @@
           </div>
         </div>
 
-        <!-- Kolom 2: Navigasi Cepat -->
+        <!-- Kolom 2: Menu Utama -->
         <div class="lg:col-span-3 space-y-3">
           <h3 class="text-sm font-extrabold text-white uppercase tracking-wider">Menu Utama</h3>
           <ul class="space-y-2.5 text-sm">
@@ -978,26 +1041,44 @@
           </ul>
         </div>
 
-        <!-- Kolom 3: Kontak & Alamat -->
+        <!-- Kolom 3: Lokasi, Jam Praktik & Kontak WhatsApp -->
         <div class="lg:col-span-4 space-y-3">
           <h3 class="text-sm font-extrabold text-white uppercase tracking-wider">Lokasi &amp; Jam Praktik</h3>
           <ul class="space-y-3 text-sm text-slate-400">
             <li class="flex items-start gap-2.5">
               <i data-lucide="map-pin" class="w-4 h-4 text-teal-400 shrink-0 mt-1"></i>
-              <span>Monggang RT 37, Pendowoharjo, Kec. Sewon, Kab. Bantul, DIY 55185</span>
+              <div>
+                <span>Monggang RT 37, Pendowoharjo, Kec. Sewon, Kab. Bantul, DIY 55185</span>
+                <a href="https://maps.app.goo.gl/QDi7Kf1EfnyjPt9X6?g_st=ipc" target="_blank" rel="noopener noreferrer"
+                  class="mt-1.5 inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300 underline underline-offset-4">
+                  <span>Lihat di Google Maps</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
             </li>
             <li class="flex items-start gap-2.5">
               <i data-lucide="clock" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
-              <span>Selasa – Minggu: 09.00 – 17.30 WIB<br/><span class="text-rose-400 font-semibold">Hari Senin Libur</span></span>
+              <div class="space-y-1 text-xs sm:text-sm">
+                <p>Senin – Kamis &amp; Sabtu: <strong class="text-slate-200">10.00 – 16.00 WIB</strong></p>
+                <p>Jumat: <strong class="text-slate-200">13.00 – 16.00 WIB</strong></p>
+                <p class="text-rose-400 font-semibold">Minggu: Tutup (Libur)</p>
+                <p class="text-amber-300/90 text-xs pt-0.5">Pendaftaran terakhir pukul 15.00 WIB (Wajib Janjian H-1)</p>
+              </div>
+            </li>
+            <li class="flex items-center gap-2.5 pt-1">
+              <i data-lucide="phone" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <a href="https://wa.me/62859148395363" target="_blank" rel="noopener noreferrer"
+                class="font-bold text-emerald-400 hover:text-emerald-300 transition-colors">
+                WhatsApp: 0859-1483-95363
+              </a>
             </li>
           </ul>
         </div>
 
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-        <p>&copy; <span id="year-now"></span> Rumah Bekam Monggang Bantul. Hak Cipta Dilindungi.</p>
-        <p>Terapi Bekam Sunnah &amp; Steril Medis • Khusus Laki-Laki</p>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 text-center sm:text-left">
+        <p>&copy; 2026 Rumah Bekam Monggang Bantul. Terapi Bekam Sunnah &amp; Steril Medis &bull; Khusus Laki-Laki.</p>
       </div>
     </div>
   </footer>
@@ -1005,199 +1086,54 @@
   <!-- =====================================================================
        FLOATING WHATSAPP BUTTON (POJOK KANAN BAWAH)
   ====================================================================== -->
-  <a id="floating-wa-btn" href="https://wa.me/6285156553224?text=Assalamu'alaikum%20Admin%20Rumah%20Bekam%20Monggang,%20saya%20ingin%20bertanya%20seputar%20jadwal%20terapi%20bekam."
+  <a href="https://wa.me/62859148395363?text=Assalamu'alaikum%20Admin%20Rumah%20Bekam%20Monggang,%20saya%20ingin%20konfirmasi%20janjian%20terapi%20bekam%20(H-1)."
     target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Rumah Bekam Monggang"
     class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-xl shadow-emerald-950/30 hover:scale-105 transition-all">
     <i data-lucide="message-circle" class="w-6 h-6"></i>
-    <span class="hidden sm:inline">Tanya Admin WA</span>
+    <span class="hidden sm:inline">Chat Admin WA</span>
   </a>
 
   <!-- =====================================================================
-       MODAL BACA ARTIKEL EDUKASI LENGKAP
-  ====================================================================== -->
-  <div id="edu-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
-      
-      <!-- Modal Header -->
-      <div class="px-6 py-5 bg-brand-light border-b border-teal-100 flex items-start justify-between gap-4">
-        <div>
-          <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-brand-dark text-white text-[11px] font-bold uppercase tracking-wider mb-2">
-            Kategori
-          </span>
-          <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
-            Judul Artikel
-          </h3>
-        </div>
-        <button type="button" onclick="closeEduModal()" aria-label="Tutup Artikel"
-          class="p-2 rounded-xl bg-white text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0 cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <!-- Modal Body -->
-      <div id="modal-body" class="p-6 sm:p-7 overflow-y-auto space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
-        <!-- Isi Artikel Lengkap -->
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <span class="text-xs text-slate-500 font-medium">Konsultasikan keluhan Anda bersama terapis kami.</span>
-        <div class="flex items-center gap-2.5 w-full sm:w-auto">
-          <button type="button" onclick="closeEduModal()"
-            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-xs sm:text-sm hover:bg-slate-100 transition-colors cursor-pointer">
-            Tutup
-          </button>
-          <button type="button" id="modal-cta-book"
-            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-brand-dark hover:bg-teal-800 text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer">
-            <i data-lucide="calendar-check" class="w-4 h-4"></i>
-            Reservasi Sekarang
-          </button>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       TOAST NOTIFICATION (PENGGANTI ALERT() YANG MODERN)
+       TOAST NOTIFICATION
   ====================================================================== -->
   <div id="toast-box" class="fixed top-20 right-4 z-50 hidden max-w-sm bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
-    <i data-lucide="check-circle" class="w-5 h-5 text-teal-400 shrink-0"></i>
+    <i data-lucide="info" class="w-5 h-5 text-amber-400 shrink-0"></i>
     <span id="toast-message">Pesan notifikasi</span>
   </div>
 
   <!-- =====================================================================
-       JAVASCRIPT LOGIKA APLIKASI, VALIDASI & INTEGRASI GAS + WHATSAPP
+       JAVASCRIPT: NAVIGASI, AUTO-FILL, VALIDASI JADWAL & GOOGLE APPS SCRIPT
   ====================================================================== -->
   <script>
     /**
-     * KONFIGURASI BACKEND GOOGLE APPS SCRIPT & WHATSAPP ADMIN
-     * Catatan: Ganti GAS_WEB_APP_URL dengan URL Web App hasil deploy Google Apps Script Anda
-     * yang terhubung ke Spreadsheet: 1KbCjQ6jezzKMBQ_pbwrZE14mTp_DW_3OK1AdiHiL77M
+     * KONFIGURASI TEKNIS & INTEGRASI BACKEND
      */
-    const CONFIG = {
-      GAS_WEB_APP_URL: "https://script.google.com/macros/s/AKfycbz0UPb8fuwA8PqaqFgpjOjgsyDbCsFO_TGci1pILKwYcndfxRZLIIOyqu4HqnHdSVqe7w/exec",
-      ADMIN_WA_NUMBER: "62859148395363", // Format internasional tanpa tanda +
-      NAMA_KLINIK: "Rumah Bekam Monggang"
-    };
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz0UPb8fuwA8PqaqFgpjOjgsyDbCsFO_TGci1pILKwYcndfxRZLIIOyqu4HqnHdSVqe7w/exec";
+    const ADMIN_WA_NUMBER = "62859148395363";
 
-    /**
-     * DATA ARTIKEL EDUKASI KESEHATAN BEKAM
-     */
-    const EDU_ARTICLES = [
-      {
-        id: "art-1",
-        category: "steril",
-        categoryLabel: "Bekam Steril Medis",
-        readTime: "3 Menit Baca",
-        title: "Mengapa Standar 1 Pasien 1 Jarum Steril Mutlak dalam Terapi Bekam?",
-        excerpt: "Prosedur sterilisasi medis memastikan terapi Al-Hijamah aman dari penularan penyakit melalui darah dan memberikan rasa tenang bagi pasien.",
-        content: `
-          <p>Dalam praktik bekam modern berbasis keselamatan pasien (<em>patient safety</em>), kebersihan alat adalah faktor utama yang tidak dapat ditawar. Proses perlukaan ringan (<em>scarification</em>) pada kulit membuka jalur kapiler mikro yang menuntut kondisi aseptik.</p>
-          <h4 class="font-bold text-slate-900 text-base pt-2">Standar Kebersihan di Rumah Bekam Monggang:</h4>
-          <ul class="list-disc pl-5 space-y-2">
-            <li><strong>Jarum Lancet Sekali Pakai:</strong> Jarum dibuka langsung dari kemasan steril tersegel di hadapan pasien, dan langsung dibuang ke <em>safety box</em> limbah medis begitu sesi selesai.</li>
-            <li><strong>Sterilisasi Cup Bertingkat:</strong> Seluruh kop bekam melewati perendaman cairan desinfektan tingkat tinggi, pencucian bersih, dan pengeringan dalam sterilisator sebelum digunakan kembali.</li>
-            <li><strong>Antiseptik Sebelum &amp; Sesudah:</strong> Kulit pasien dibersihkan dengan alkohol swab / antiseptik medis sebelum pemasangan kop, lalu diolesi minyak habbatussauda/herbal steril setelah selesai untuk mempercepat pemulihan pori-pori kulit.</li>
-          </ul>
-        `
-      },
-      {
-        id: "art-2",
-        category: "penyakit",
-        categoryLabel: "Kolesterol & Hipertensi",
-        readTime: "4 Menit Baca",
-        title: "Peran Terapi Bekam dalam Membantu Keluhan Kolesterol, Hipertensi & Asam Urat",
-        excerpt: "Bagaimana mekanisme pengeluaran darah statis di bawah lapisan epidermis membantu melancarkan mikrosirkulasi dan meringankan beban metabolik tubuh.",
-        content: `
-          <p>Penumpukan kolesterol berlebih, kekakuan pembuluh darah (hipertensi), serta penimbunan kristal asam urat sering menimbulkan keluhan seperti tengkuk terasa berat, kesemutan, mudah mengantuk, hingga nyeri sendi.</p>
-          <h4 class="font-bold text-slate-900 text-base pt-2">Mekanisme Kerja Terapi Bekam:</h4>
-          <ul class="list-disc pl-5 space-y-2">
-            <li><strong>Detoksifikasi Mikrosirkulasi:</strong> Tekanan negatif dari kop bekam menarik sel darah merah yang sudah tua/rusak serta zat sisa metabolisme yang mengendap di jaringan interstisial bawah kulit.</li>
-            <li><strong>Relaksasi Pembuluh Darah:</strong> Rangsangan titik bekam merangsang pelepasan <em>Nitric Oxide</em> (NO) alami tubuh yang membantu melebarkan pembuluh darah sehingga aliran darah lebih lancar.</li>
-            <li><strong>Pendamping Pola Hidup Sehat:</strong> Terapi bekam bekerja optimal bila diiringi pengaturan pola makan rendah lemak jenuh/purin, hidrasi cukup, serta rutin memantau tekanan darah.</li>
-          </ul>
-        `
-      },
-      {
-        id: "art-3",
-        category: "panduan",
-        categoryLabel: "Panduan Sebelum & Sesudah",
-        readTime: "3 Menit Baca",
-        title: "Persiapan Penting Sebelum dan Perawatan Sesudah Terapi Bekam",
-        excerpt: "Panduan praktis agar tubuh berada dalam kondisi prima saat dibekam dan proses pemulihan pasca-terapi berlangsung optimal.",
-        content: `
-          <p>Agar sesi bekam berjalan nyaman tanpa rasa lemas atau pusing, pasien dianjurkan memperhatikan beberapa hal sederhana sebelum dan sesudah terapi:</p>
-          <h4 class="font-bold text-slate-900 text-base pt-2">Sebelum Datang Terapi:</h4>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li>Makan makanan ringan yang bergizi sekitar <strong>1,5 hingga 2 jam sebelum bekam</strong> (hindari kondisi perut terlalu kosong atau terlalu kenyang).</li>
-            <li>Minum air putih yang cukup agar sirkulasi cairan tubuh terjaga baik.</li>
-            <li>Istirahat cukup malam sebelumnya dan gunakan pakaian yang longgar serta nyaman.</li>
-          </ul>
-          <h4 class="font-bold text-slate-900 text-base pt-2">Sesudah Terapi Bekam:</h4>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li>Tunda mandi air dingin selama <strong>2–3 jam</strong> setelah bekam agar pori-pori kulit menutup sempurna.</li>
-            <li>Perbanyak minum air hangat atau madu hangat untuk mengganti cairan tubuh.</li>
-            <li>Hindari aktivitas fisik berat atau begadang pada hari yang sama.</li>
-          </ul>
-        `
-      },
-      {
-        id: "art-4",
-        category: "sunnah",
-        categoryLabel: "Jadwal Bekam Sunnah",
-        readTime: "3 Menit Baca",
-        title: "Keutamaan Jadwal Bekam Sunnah Tanggal 17, 19, dan 21 Hijriah",
-        excerpt: "Mengenal landasan sunnah pemilihan waktu berbekam pada paruh kedua bulan Qamariyah serta perbedaannya dengan bekam darurat/keluhan.",
-        content: `
-          <p>Dalam tradisi pengobatan Nabawi, Rasulullah ﷺ menganjurkan umatnya untuk berbekam sebagai salah satu ikhtiar pengobatan terbaik, khususnya pada tanggal-tanggal ganjil di pertengahan bulan Hijriah.</p>
-          <h4 class="font-bold text-slate-900 text-base pt-2">Dua Kategori Waktu Bekam:</h4>
-          <ul class="list-disc pl-5 space-y-2">
-            <li><strong>Bekam Preventif (Sunnah):</strong> Dilakukan secara rutin untuk menjaga kebugaran pada tanggal <strong>17, 19, atau 21 Hijriah</strong> pada pagi hingga siang hari. Secara alami, pada fase bulan purnama menuju surut, dinamika cairan tubuh berada pada titik optimal untuk dibersihkan.</li>
-            <li><strong>Bekam Kuratif (Keluhan Mendadak):</strong> Apabila pasien mengalami sakit kepala berat, pegal akut, atau tekanan darah naik, terapi bekam <strong>boleh dilakukan kapan saja</strong> (hari Selasa–Minggu di Rumah Bekam Monggang) tanpa harus menunggu tanggal Hijriah tertentu.</li>
-          </ul>
-        `
-      }
-    ];
-
-    // Inisialisasi saat DOM siap
     document.addEventListener("DOMContentLoaded", () => {
-      // Render Lucide Icons
       if (window.lucide) {
         lucide.createIcons();
       }
 
-      // Set Tahun Dinamis di Footer
-      const yearEl = document.getElementById("year-now");
-      if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-      // Setup Navigasi Mobile
-      setupMobileNavigation();
-
-      // Render Artikel Edukasi & Filter
-      renderEduArticles("all");
-      setupEduFilters();
-
-      // Setup Validasi Tanggal (Blokir Tanggal Lampau & Hari Senin)
-      setupDateValidation();
-
-      // Setup Form Submission
-      setupReservationForm();
+      setupMobileMenu();
+      setupDateAndSessionValidation();
+      setupReservationSubmission();
     });
 
     /**
-     * 1. LOGIKA MENU MOBILE
+     * 1. MENU HAMBURGER MOBILE
      */
-    function setupMobileNavigation() {
+    function setupMobileMenu() {
       const btn = document.getElementById("mobile-menu-btn");
       const menu = document.getElementById("mobile-menu");
       const iconOpen = document.getElementById("menu-icon-open");
       const iconClose = document.getElementById("menu-icon-close");
-      const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+      const links = document.querySelectorAll(".mobile-nav-link");
 
       if (!btn || !menu) return;
 
-      const toggleMenu = (forceClose = false) => {
+      const toggle = (forceClose = false) => {
         const isHidden = menu.classList.contains("hidden");
         if (forceClose || !isHidden) {
           menu.classList.add("hidden");
@@ -1212,359 +1148,283 @@
         }
       };
 
-      btn.addEventListener("click", () => toggleMenu());
-      mobileLinks.forEach(link => {
-        link.addEventListener("click", () => toggleMenu(true));
-      });
+      btn.addEventListener("click", () => toggle());
+      links.forEach(link => link.addEventListener("click", () => toggle(true)));
     }
 
     /**
-     * 2. FUNGSI AUTO-FILL LAYANAN / PROMO KE FORM RESERVASI
+     * 2. AUTO-FILL PROMO / LAYANAN KE TEXTAREA RESERVASI & SMOOTH SCROLL
      */
-    function selectServiceOrPromo(textValue) {
-      // Pastikan form terlihat (jika user baru saja mengirim reservasi sebelumnya)
+    function selectItemToForm(selectedText) {
       const formEl = document.getElementById("reservation-form");
-      const receiptEl = document.getElementById("receipt-card");
-      if (formEl && receiptEl) {
-        receiptEl.classList.add("hidden");
+      const successEl = document.getElementById("success-box");
+      if (formEl && successEl) {
+        successEl.classList.add("hidden");
         formEl.classList.remove("hidden");
       }
 
-      const keluhanInput = document.getElementById("keluhan");
-      if (keluhanInput) {
-        keluhanInput.value = textValue + " - ";
-        // Hilangkan error state jika sebelumnya sempat merah
+      const keluhanEl = document.getElementById("keluhan");
+      if (keluhanEl) {
+        keluhanEl.value = selectedText + " - ";
         document.getElementById("err-keluhan")?.classList.add("hidden");
       }
 
-      // Scroll halus menuju bagian reservasi
       const reservasiSection = document.getElementById("reservasi");
       if (reservasiSection) {
         reservasiSection.scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
-      // Tampilkan notifikasi toast & fokus ke input nama jika masih kosong
-      showToast("Pilihan layanan berhasil ditambahkan ke formulir reservasi.");
+      showToast("Pilihan berhasil dimasukkan ke formulir reservasi.");
       setTimeout(() => {
-        const namaInput = document.getElementById("nama");
-        if (namaInput && !namaInput.value.trim()) {
-          namaInput.focus();
-        } else if (keluhanInput) {
-          keluhanInput.focus();
+        const namaEl = document.getElementById("nama");
+        if (namaEl && !namaEl.value.trim()) {
+          namaEl.focus();
+        } else if (keluhanEl) {
+          keluhanEl.focus();
         }
       }, 650);
     }
 
     /**
-     * 3. RENDER & FILTER ARTIKEL EDUKASI + MODAL BACA LENGKAP
+     * 3. VALIDASI TANGGAL TERAPI (TOLAK MINGGU & PENYESUAIAN HARI JUMAT)
      */
-    function renderEduArticles(filterCategory) {
-      const grid = document.getElementById("edu-grid");
-      if (!grid) return;
-
-      const filtered = filterCategory === "all"
-        ? EDU_ARTICLES
-        : EDU_ARTICLES.filter(item => item.category === filterCategory);
-
-      grid.innerHTML = filtered.map(article => `
-        <article class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card hover:border-brand-primary/50 transition-all flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-full bg-brand-light text-brand-dark text-xs font-bold">
-                ${article.categoryLabel}
-              </span>
-              <span class="text-xs text-slate-400 font-medium flex items-center gap-1">
-                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
-                ${article.readTime}
-              </span>
-            </div>
-            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-3 leading-snug">
-              ${article.title}
-            </h3>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
-              ${article.excerpt}
-            </p>
-          </div>
-          <div>
-            <button type="button" onclick="openEduModal('${article.id}')"
-              class="inline-flex items-center gap-2 text-sm font-bold text-brand-dark hover:text-teal-800 group cursor-pointer">
-              <span>Baca Artikel Lengkap</span>
-              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
-            </button>
-          </div>
-        </article>
-      `).join("");
-
-      if (window.lucide) {
-        lucide.createIcons();
-      }
-    }
-
-    function setupEduFilters() {
-      const buttons = document.querySelectorAll(".edu-filter-btn");
-      buttons.forEach(btn => {
-        btn.addEventListener("click", () => {
-          buttons.forEach(b => {
-            b.classList.remove("bg-brand-dark", "text-white", "shadow-sm");
-            b.classList.add("bg-white", "text-slate-600", "border", "border-slate-200");
-          });
-          btn.classList.remove("bg-white", "text-slate-600", "border", "border-slate-200");
-          btn.classList.add("bg-brand-dark", "text-white", "shadow-sm");
-
-          const filter = btn.getAttribute("data-filter");
-          renderEduArticles(filter);
-        });
-      });
-    }
-
-    function openEduModal(articleId) {
-      const article = EDU_ARTICLES.find(a => a.id === articleId);
-      if (!article) return;
-
-      document.getElementById("modal-category").textContent = article.categoryLabel;
-      document.getElementById("modal-title").textContent = article.title;
-      document.getElementById("modal-body").innerHTML = article.content;
-
-      const ctaBtn = document.getElementById("modal-cta-book");
-      ctaBtn.onclick = () => {
-        closeEduModal();
-        selectServiceOrPromo(`Konsultasi & Terapi (${article.categoryLabel})`);
-      };
-
-      const modal = document.getElementById("edu-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      document.body.classList.add("overflow-hidden");
-    }
-
-    function closeEduModal() {
-      const modal = document.getElementById("edu-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      document.body.classList.remove("overflow-hidden");
-    }
-
-    // Tutup modal saat klik area luar atau tombol ESC
-    document.getElementById("edu-modal")?.addEventListener("click", (e) => {
-      if (e.target.id === "edu-modal") closeEduModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeEduModal();
-    });
-
-    /**
-     * 4. VALIDASI TANGGAL TERAPI (MENOLAK HARI SENIN & TANGGAL LAMPAU)
-     */
-    function setupDateValidation() {
+    function setupDateAndSessionValidation() {
       const dateInput = document.getElementById("tanggal");
-      const errDate = document.getElementById("err-tanggal");
       if (!dateInput) return;
 
-      // Set minimal tanggal hari ini (format YYYY-MM-DD lokal)
       const today = new Date();
-      const yyyy = today.getFullYear();
-      const mm = String(today.getMonth() + 1).padStart(2, "0");
-      const dd = String(today.getDate()).padStart(2, "0");
-      dateInput.min = `${yyyy}-${mm}-${dd}`;
+      dateInput.min = formatDateToInput(today);
+
+      // Default sarankan tanggal H-1 (besok; jika besok Minggu maka Senin)
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+      if (tomorrow.getDay() === 0) {
+        tomorrow.setDate(tomorrow.getDate() + 1);
+      }
+      dateInput.value = formatDateToInput(tomorrow);
+      validateDateAndAdjustSessions();
 
       dateInput.addEventListener("change", () => {
-        validateSelectedDate();
+        validateDateAndAdjustSessions();
       });
     }
 
-    function validateSelectedDate() {
+    function validateDateAndAdjustSessions() {
       const dateInput = document.getElementById("tanggal");
-      const errDate = document.getElementById("err-tanggal");
+      const errTanggal = document.getElementById("err-tanggal");
+      const infoTanggal = document.getElementById("info-tanggal");
+      const jamSelect = document.getElementById("jam");
+      const optSesiPagi = document.getElementById("opt-sesi-pagi");
+
       const val = dateInput.value;
+      errTanggal.classList.add("hidden");
+      infoTanggal.classList.add("hidden");
+
+      if (optSesiPagi) {
+        optSesiPagi.disabled = false;
+        optSesiPagi.textContent = "Sesi Pagi/Siang: 10.00 – 12.00 WIB (Senin–Kamis & Sabtu)";
+      }
 
       if (!val) {
-        errDate.textContent = "Silakan pilih tanggal terapi.";
-        errDate.classList.remove("hidden");
+        errTanggal.textContent = "Silakan pilih tanggal terapi terlebih dahulu.";
+        errTanggal.classList.remove("hidden");
         return false;
       }
 
-      // Parsing aman berbasis komponen tahun-bulan-hari (menghindari pergeseran timezone UTC)
       const [year, month, day] = val.split("-").map(Number);
       const selectedDate = new Date(year, month - 1, day);
-      const dayOfWeek = selectedDate.getDay(); // 0 = Minggu, 1 = Senin, ..., 6 = Sabtu
+      const dayOfWeek = selectedDate.getDay(); // 0 = Minggu, 5 = Jumat
 
-      if (dayOfWeek === 1) {
-        errDate.textContent = "Maaf, hari Senin Rumah Bekam Monggang LIBUR. Silakan pilih hari Selasa – Minggu.";
-        errDate.classList.remove("hidden");
+      // Tolak hari Minggu karena jadwal Tutup
+      if (dayOfWeek === 0) {
+        errTanggal.textContent = "Maaf, hari Minggu Rumah Bekam Monggang TUTUP (Libur). Silakan pilih hari Senin – Sabtu.";
+        errTanggal.classList.remove("hidden");
         dateInput.value = "";
-        showToast("Hari Senin libur praktik. Silakan pilih hari Selasa–Minggu.");
+        showToast("Hari Minggu praktik tutup. Silakan pilih hari Senin – Sabtu.");
         return false;
       }
 
-      errDate.classList.add("hidden");
+      const now = new Date();
+      const todayOnly = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const infoNotes = [];
+
+      if (selectedDate.getTime() === todayOnly.getTime()) {
+        infoNotes.push("Catatan: Anda memilih tanggal hari ini. Reservasi disarankan minimal H-1 (tidak bisa dadakan).");
+      }
+
+      // Info khusus jika memilih hari Jumat (buka mulai 13.00 WIB)
+      if (dayOfWeek === 5) {
+        if (optSesiPagi) {
+          optSesiPagi.disabled = true;
+          optSesiPagi.textContent = "Sesi Pagi/Siang: 10.00 – 12.00 WIB (Tidak tersedia hari Jumat)";
+          if (jamSelect.value === optSesiPagi.value) {
+            jamSelect.value = "";
+          }
+        }
+        infoNotes.push("Info Hari Jumat: Praktik buka mulai pukul 13.00 WIB. Silakan pilih Sesi Siang/Sore (13.00 – 15.00 WIB).");
+      }
+
+      if (infoNotes.length > 0) {
+        infoTanggal.textContent = infoNotes.join(" ");
+        infoTanggal.classList.remove("hidden");
+      }
+
       return true;
     }
 
     /**
-     * 5. FORM RESERVASI, EKSEKUSI KE GOOGLE APPS SCRIPT & WHATSAPP
+     * 4. PENGIRIMAN DATA FORM KE GOOGLE APPS SCRIPT & KONFIRMASI WHATSAPP
      */
-    function setupReservationForm() {
+    function setupReservationSubmission() {
       const form = document.getElementById("reservation-form");
       if (!form) return;
 
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
 
-        // Ambil nilai input
         const nama = document.getElementById("nama").value.trim();
-        const whatsappRaw = document.getElementById("whatsapp").value.trim();
+        const whatsapp = document.getElementById("whatsapp").value.trim();
         const tanggal = document.getElementById("tanggal").value;
         const jam = document.getElementById("jam").value;
         const keluhan = document.getElementById("keluhan").value.trim();
 
-        // Reset error labels
         ["err-nama", "err-whatsapp", "err-tanggal", "err-jam", "err-keluhan"].forEach(id => {
           document.getElementById(id)?.classList.add("hidden");
         });
 
-        let isValid = true;
+        let valid = true;
 
         if (nama.length < 2) {
           document.getElementById("err-nama").classList.remove("hidden");
-          isValid = false;
+          valid = false;
         }
 
-        const waDigits = whatsappRaw.replace(/\D/g, "");
-        if (waDigits.length < 9) {
+        if (whatsapp.replace(/\D/g, "").length < 9) {
           document.getElementById("err-whatsapp").classList.remove("hidden");
-          isValid = false;
+          valid = false;
         }
 
-        if (!validateSelectedDate()) {
-          isValid = false;
+        if (!validateDateAndAdjustSessions()) {
+          valid = false;
         }
 
         if (!jam) {
           document.getElementById("err-jam").classList.remove("hidden");
-          isValid = false;
+          valid = false;
         }
 
         if (keluhan.length < 3) {
           document.getElementById("err-keluhan").classList.remove("hidden");
-          isValid = false;
+          valid = false;
         }
 
-        if (!isValid) {
-          showToast("Mohon lengkapi seluruh kolom formulir dengan benar.");
+        if (!valid) {
+          showToast("Mohon lengkapi semua kolom wajib dengan benar.");
           return;
         }
 
-        // Ubah state tombol menjadi loading
         const btnSubmit = document.getElementById("btn-submit");
         const btnText = document.getElementById("btn-submit-text");
         btnSubmit.disabled = true;
-        btnText.textContent = "Memproses Reservasi...";
+        btnText.textContent = "Mengirim Data Reservasi...";
 
-        // Generasi ID Reservasi unik: RESV-<timestamp>
         const idReservasi = `RESV-${Date.now()}`;
-        const formattedTanggal = formatTanggalIndonesia(tanggal);
+        const tanggalFormatted = formatTanggalIndonesia(tanggal);
 
-        // Siapkan payload data untuk Google Sheets via Apps Script
+        // Payload lengkap yang kompatibel dengan Google Apps Script doPost(e)
         const payload = {
           ID_Reservasi: idReservasi,
           Timestamp: new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }),
           Nama: nama,
-          WhatsApp: whatsappRaw,
+          nama: nama,
+          WhatsApp: whatsapp,
+          nomorWhatsApp: whatsapp,
           Tanggal_Terapi: tanggal,
-          Tanggal_Formatted: formattedTanggal,
+          tanggalTerapi: tanggal,
+          Tanggal_Formatted: tanggalFormatted,
           Sesi_Jam: jam,
+          sesiJam: jam,
           Keluhan_Layanan: keluhan,
+          keluhanLayanan: keluhan,
           Status: "Menunggu Konfirmasi"
         };
 
-        let isSentToGAS = false;
-
         try {
-          // Eksekusi pengiriman ke Google Apps Script jika URL sudah dikonfigurasi
-          if (CONFIG.GAS_WEB_APP_URL && !CONFIG.GAS_WEB_APP_URL.includes("GANTI_DENGAN_ID")) {
-            await fetch(CONFIG.GAS_WEB_APP_URL, {
-              method: "POST",
-              mode: "no-cors", // Aman terhadap kebijakan CORS Google Apps Script Web App
-              headers: {
-                "Content-Type": "text/plain;charset=utf-8"
-              },
-              body: JSON.stringify(payload)
-            });
-            isSentToGAS = true;
-          } else {
-            // Simulasi jeda jaringan jika URL GAS masih template
-            await new Promise(resolve => setTimeout(resolve, 650));
-          }
-        } catch (error) {
-          console.error("Kesalahan pengiriman ke GAS:", error);
+          await fetch(GAS_WEB_APP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          console.error("Gagal mengirim ke Google Apps Script:", err);
         } finally {
           btnSubmit.disabled = false;
           btnText.textContent = "Kirim Reservasi Sekarang";
         }
 
-        // Tampilkan Kartu Bukti Reservasi
-        displayReceiptCard(payload, isSentToGAS);
+        renderSuccessConfirmation(payload);
       });
     }
 
-    function displayReceiptCard(data, isSentToGAS) {
-      document.getElementById("resv-id-display").textContent = data.ID_Reservasi;
-      document.getElementById("resv-nama-display").textContent = data.Nama;
-      document.getElementById("resv-wa-display").textContent = data.WhatsApp;
-      document.getElementById("resv-tanggal-display").textContent = data.Tanggal_Formatted;
-      document.getElementById("resv-jam-display").textContent = data.Sesi_Jam;
-      document.getElementById("resv-keluhan-display").textContent = data.Keluhan_Layanan;
+    function renderSuccessConfirmation(data) {
+      document.getElementById("out-id").textContent = data.ID_Reservasi;
+      document.getElementById("out-nama").textContent = data.Nama;
+      document.getElementById("out-wa").textContent = data.WhatsApp;
+      document.getElementById("out-tanggal").textContent = data.Tanggal_Formatted;
+      document.getElementById("out-jam").textContent = data.Sesi_Jam;
+      document.getElementById("out-keluhan").textContent = data.Keluhan_Layanan;
 
-      const statusTextEl = document.getElementById("sync-status-text");
-      if (isSentToGAS) {
-        statusTextEl.textContent = "Data berhasil dikirim otomatis ke Google Sheets Rumah Bekam Monggang. Silakan klik tombol WhatsApp di bawah untuk konfirmasi cepat.";
-      } else {
-        statusTextEl.textContent = "Bukti reservasi siap! Silakan klik tombol WhatsApp di bawah ini untuk mengirim rincian pendaftaran langsung ke Admin.";
-      }
-
-      // Susun pesan WhatsApp terstruktur & aman untuk iOS Safari serta Android
-      const waMessage = [
-        `Assalamu'alaikum Admin *${CONFIG.NAMA_KLINIK}*,`,
-        `Saya ingin konfirmasi reservasi terapi bekam:`,
+      const waText = [
+        `Assalamu'alaikum Admin *Rumah Bekam Monggang*,`,
+        `Saya ingin konfirmasi janjian terapi bekam (H-1):`,
         ``,
-        `• *ID Reservasi:* ${data.ID_Reservasi}`,
-        `• *Nama:* ${data.Nama}`,
+        `• *Kode Reservasi:* ${data.ID_Reservasi}`,
+        `• *Nama (Laki-Laki):* ${data.Nama}`,
         `• *No. WA:* ${data.WhatsApp}`,
         `• *Tanggal:* ${data.Tanggal_Formatted}`,
         `• *Sesi Jam:* ${data.Sesi_Jam}`,
         `• *Keluhan/Layanan:* ${data.Keluhan_Layanan}`,
         ``,
-        `Mohon konfirmasi ketersediaan jadwalnya. Terima kasih.`
+        `Mohon konfirmasi jadwal ruang terapinya. Matursuwon.`
       ].join("\n");
 
-      const waUrl = `https://wa.me/${CONFIG.ADMIN_WA_NUMBER}?text=${encodeURIComponent(waMessage)}`;
-      const btnWa = document.getElementById("btn-confirm-wa");
-      btnWa.setAttribute("href", waUrl);
+      const btnWa = document.getElementById("btn-wa-confirm");
+      btnWa.setAttribute("href", `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(waText)}`);
 
-      // Sembunyikan form, tampilkan bukti reservasi
       document.getElementById("reservation-form").classList.add("hidden");
-      document.getElementById("receipt-card").classList.remove("hidden");
+      document.getElementById("success-box").classList.remove("hidden");
 
       if (window.lucide) {
         lucide.createIcons();
       }
 
       document.getElementById("reservasi").scrollIntoView({ behavior: "smooth", block: "start" });
-      showToast("Bukti reservasi berhasil dibuat!");
+      showToast("Reservasi berhasil dikirim! Silakan konfirmasi via WhatsApp.");
     }
 
-    function resetReservationForm() {
+    function resetFormState() {
       document.getElementById("reservation-form").reset();
-      document.getElementById("receipt-card").classList.add("hidden");
+      setupDateAndSessionValidation();
+      document.getElementById("success-box").classList.add("hidden");
       document.getElementById("reservation-form").classList.remove("hidden");
     }
 
     /**
-     * HELPER: FORMAT TANGGAL INDONESIA (Contoh: Selasa, 8 Desember 2026)
+     * HELPER TANGGAL & TOAST
      */
+    function formatDateToInput(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
     function formatTanggalIndonesia(dateStr) {
-      const [year, month, day] = dateStr.split("-").map(Number);
-      const dateObj = new Date(year, month - 1, day);
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dateObj = new Date(y, m - 1, d);
       return dateObj.toLocaleDateString("id-ID", {
         weekday: "long",
         day: "numeric",
@@ -1573,22 +1433,18 @@
       });
     }
 
-    /**
-     * HELPER: TOAST NOTIFICATION
-     */
-    let toastTimer;
-    function showToast(message) {
-      const toastBox = document.getElementById("toast-box");
-      const toastMsg = document.getElementById("toast-message");
-      if (!toastBox || !toastMsg) return;
+    let toastTimeout;
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      const text = document.getElementById("toast-message");
+      if (!box || !text) return;
 
-      toastMsg.textContent = message;
-      toastBox.classList.remove("hidden");
-
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastBox.classList.add("hidden");
-      }, 3800);
+      text.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 4000);
     }
   </script>
 </body>
