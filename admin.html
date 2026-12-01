@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Admin Full CRUD - Rumah Bekam Monggang</title>
+  <title>Dashboard Admin - Rumah Bekam Monggang</title>
 
   <!-- Favicon & Apple Touch Icon Resmi -->
   <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1RJkvv-OsdOchFl2L-oimzZpHAOzoPAZr" />
@@ -54,7 +54,7 @@
   <header id="navbarAdmin" class="hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
-        
+
         <!-- Logo & Identitas Klinik -->
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
@@ -78,7 +78,7 @@
               </span>
             </div>
             <span id="adminNameSubtitle" class="block text-[11px] sm:text-xs font-medium text-slate-500 mt-1 truncate">
-              Panel Kontrol Full CRUD &bull; Sewon, Bantul
+              Dashboard Full CRUD &bull; Sewon, Bantul
             </span>
           </div>
         </div>
@@ -93,7 +93,7 @@
           <button type="button" onclick="refreshActiveTabData()"
             class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-brand-light hover:bg-teal-100 text-brand-dark border border-teal-200 text-xs sm:text-sm font-bold transition-all cursor-pointer">
             <i id="navRefreshIcon" data-lucide="refresh-cw" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">Refresh Data</span>
+            <span class="hidden sm:inline">Refresh</span>
           </button>
 
           <button type="button" onclick="logout()"
@@ -112,7 +112,7 @@
   ====================================================================== -->
   <main id="login-section" class="flex-1 flex items-center justify-center px-4 py-10 bg-gradient-to-b from-brand-light/90 via-white to-brand-bg">
     <div class="w-full max-w-md bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/90 shadow-soft">
-      
+
       <div class="text-center mb-7">
         <div class="w-16 h-16 rounded-2xl bg-white border border-slate-200/80 shadow-sm mx-auto mb-4 overflow-hidden flex items-center justify-center">
           <img
@@ -131,7 +131,7 @@
         </span>
         <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Login Admin</h1>
         <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
-          Masuk untuk mengelola reservasi pasien, artikel edukasi, dan stok perlengkapan klinik.
+          Masuk untuk mengelola antrean reservasi, artikel edukasi, dan stok perlengkapan klinik.
         </p>
       </div>
 
@@ -220,13 +220,13 @@
     </div>
 
     <!-- ===================================================================
-         TAB 1: RESERVASI PASIEN (CRUD LENGKAP)
+         TAB 1: ANTREAN & RESERVASI PASIEN (CRUD LENGKAP)
     ==================================================================== -->
     <section id="panel-reservasi" class="space-y-6">
-      
-      <!-- 4 Kartu Ringkasan: Total Pasien, Pending, Diterima, Selesai -->
+
+      <!-- 4 Kartu Ringkasan: Total, Pending, Diterima, Selesai -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-        <!-- Total Pasien -->
+        <!-- Total -->
         <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/80 shadow-card">
           <div class="flex items-center justify-between mb-2">
             <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Total Pasien</span>
@@ -235,10 +235,10 @@
             </div>
           </div>
           <div id="countTotal" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
-          <p class="text-[11px] text-slate-400 mt-1">Seluruh data terdaftar</p>
+          <p class="text-[11px] text-slate-400 mt-1">Seluruh antrean terdaftar</p>
         </div>
 
-        <!-- Pending (Kuning/Oranye) -->
+        <!-- Pending -->
         <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-amber-200/90 shadow-card">
           <div class="flex items-center justify-between mb-2">
             <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-800">Pending</span>
@@ -247,10 +247,10 @@
             </div>
           </div>
           <div id="countPending" class="text-2xl sm:text-3xl font-extrabold text-brand-accent">0</div>
-          <p class="text-[11px] text-amber-700/80 mt-1">Menunggu persetujuan</p>
+          <p class="text-[11px] text-amber-700/80 mt-1">Menunggu konfirmasi</p>
         </div>
 
-        <!-- Diterima (Biru/Teal) -->
+        <!-- Diterima -->
         <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-teal-200/90 shadow-card">
           <div class="flex items-center justify-between mb-2">
             <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-brand-dark">Diterima</span>
@@ -259,10 +259,10 @@
             </div>
           </div>
           <div id="countDiterima" class="text-2xl sm:text-3xl font-extrabold text-brand-primary">0</div>
-          <p class="text-[11px] text-teal-700/80 mt-1">Jadwal dikonfirmasi</p>
+          <p class="text-[11px] text-teal-700/80 mt-1">Jadwal disetujui</p>
         </div>
 
-        <!-- Selesai (Hijau) -->
+        <!-- Selesai -->
         <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-emerald-200/90 shadow-card">
           <div class="flex items-center justify-between mb-2">
             <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-700">Selesai</span>
@@ -275,11 +275,11 @@
         </div>
       </div>
 
-      <!-- Toolbar: Pencarian, Filter Status, Filter Waktu, Refresh & + Tambah Reservasi -->
+      <!-- Toolbar: Pencarian Nama/Keluhan, Filter Status, Refresh & + Tambah Reservasi -->
       <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-card space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div class="flex items-center gap-2">
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Daftar Antrean Reservasi</h2>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Antrean &amp; Reservasi Pasien</h2>
             <span id="filteredBadgeCount" class="px-2.5 py-0.5 rounded-full bg-brand-light text-brand-dark text-xs font-bold border border-teal-200">0</span>
           </div>
           <div class="flex items-center gap-2">
@@ -297,7 +297,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-          <!-- Pencarian Nama / WA / Keluhan -->
+          <!-- Pencarian Nama / Keluhan / No WA -->
           <div class="md:col-span-6 relative">
             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
               <i data-lucide="search" class="w-4 h-4"></i>
@@ -365,14 +365,14 @@
     </section>
 
     <!-- ===================================================================
-         TAB 2: ARTIKEL EDUKASI (CRUD LENGKAP)
+         TAB 2: KELOLA ARTIKEL EDUKASI (CRUD LENGKAP)
     ==================================================================== -->
     <section id="panel-artikel" class="hidden space-y-5">
-      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-card">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-card space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
           <div>
-            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Kelola Artikel Edukasi Kesehatan</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Artikel yang ditambahkan atau diubah di sini langsung tampil di halaman utama website.</p>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Kelola Artikel Edukasi</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Tambah, edit, atau hapus artikel edukasi kesehatan yang tampil di halaman utama website.</p>
           </div>
           <div class="flex items-center gap-2">
             <button type="button" onclick="fetchDataArtikel(true)"
@@ -383,26 +383,35 @@
             <button type="button" onclick="openArtikelModal('add')"
               class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-dark hover:bg-teal-800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition-all cursor-pointer">
               <i data-lucide="pen-square" class="w-4 h-4"></i>
-              <span>+ Tulis Artikel Baru</span>
+              <span>Tambah Artikel Baru</span>
             </button>
           </div>
         </div>
 
-        <div id="artikelContent" class="mt-5">
+        <!-- Pencarian Artikel -->
+        <div class="relative max-w-md">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </div>
+          <input type="text" id="searchArtikelInput" oninput="applyArtikelFilter()" placeholder="Cari judul, kategori, atau isi artikel..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-300 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-primary transition-all" />
+        </div>
+
+        <div id="artikelContent">
           <p class="text-sm text-slate-500 py-10 text-center">Memuat daftar artikel edukasi...</p>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         TAB 3: STOK PERLENGKAPAN (CRUD LENGKAP)
+         TAB 3: STOK PERLENGKAPAN BEKAM (CRUD LENGKAP)
     ==================================================================== -->
     <section id="panel-stok" class="hidden space-y-5">
-      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-card">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-card space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
           <div>
-            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Manajemen Stok Perlengkapan Medis</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Kelola stok jarum lancet, sarung tangan, alkohol medis, dan perlengkapan bekam lainnya.</p>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Stok Perlengkapan Bekam</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Pantau dan perbarui stok jarum steril, kop bekam, alkohol swab, kassa, sarung tangan, dan perlengkapan lainnya.</p>
           </div>
           <div class="flex items-center gap-2">
             <button type="button" onclick="fetchDataStok(true)"
@@ -413,12 +422,12 @@
             <button type="button" onclick="openStokModal('add')"
               class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-dark hover:bg-teal-800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition-all cursor-pointer">
               <i data-lucide="package-plus" class="w-4 h-4"></i>
-              <span>+ Tambah Stok Barang</span>
+              <span>+ Tambah Barang</span>
             </button>
           </div>
         </div>
 
-        <div id="stokContent" class="mt-5">
+        <div id="stokContent">
           <p class="text-sm text-slate-500 py-10 text-center">Memuat data stok perlengkapan...</p>
         </div>
       </div>
@@ -445,7 +454,7 @@
       <form id="formReservasiCrud" class="p-6 overflow-y-auto space-y-4 text-sm">
         <input type="hidden" id="resvMode" value="add" />
         <input type="hidden" id="resvId" value="" />
-        <input type="hidden" id="resvRow" value="" />
+        <input type="hidden" id="resvRowNumber" value="" />
 
         <div>
           <label for="resvNama" class="block font-bold text-slate-700 mb-1">Nama Pasien <span class="text-rose-600">*</span></label>
@@ -477,7 +486,7 @@
           </div>
         </div>
 
-        <div id="resvStatusWrapper">
+        <div>
           <label for="resvStatus" class="block font-bold text-slate-700 mb-1">Status Reservasi</label>
           <select id="resvStatus"
             class="w-full px-4 py-3 rounded-xl bg-slate-50 focus:bg-white border border-slate-300 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-primary">
@@ -510,14 +519,14 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 2: TULIS / EDIT ARTIKEL EDUKASI
+       MODAL 2: TAMBAH / EDIT ARTIKEL EDUKASI
   ====================================================================== -->
   <div id="modalArtikel" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-100 bg-brand-light/70 flex items-center justify-between">
         <div>
           <span id="modalArtSubtitle" class="text-[11px] font-extrabold uppercase tracking-wider text-brand-dark">Edukasi Kesehatan</span>
-          <h3 id="modalArtTitle" class="text-lg font-extrabold text-slate-900">Tulis Artikel Baru</h3>
+          <h3 id="modalArtTitle" class="text-lg font-extrabold text-slate-900">Tambah Artikel Baru</h3>
         </div>
         <button type="button" onclick="closeModal('modalArtikel')" aria-label="Tutup"
           class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors cursor-pointer">
@@ -528,7 +537,7 @@
       <form id="formArtikelCrud" class="p-6 overflow-y-auto space-y-4 text-sm">
         <input type="hidden" id="artMode" value="add" />
         <input type="hidden" id="artId" value="" />
-        <input type="hidden" id="artRow" value="" />
+        <input type="hidden" id="artRowNumber" value="" />
 
         <div>
           <label for="artJudul" class="block font-bold text-slate-700 mb-1">Judul Artikel <span class="text-rose-600">*</span></label>
@@ -539,13 +548,14 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label for="artKategori" class="block font-bold text-slate-700 mb-1">Kategori <span class="text-rose-600">*</span></label>
-            <select id="artKategori" required
-              class="w-full px-4 py-3 rounded-xl bg-slate-50 focus:bg-white border border-slate-300 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-primary">
-              <option value="Bekam Sunnah">Bekam Sunnah</option>
-              <option value="Panduan Pasca-Terapi">Panduan Pasca-Terapi</option>
-              <option value="Edukasi Terapi">Edukasi Terapi</option>
-              <option value="Info Kesehatan">Info Kesehatan</option>
-            </select>
+            <input type="text" id="artKategori" list="kategoriArtikelList" required placeholder="Pilih atau ketik kategori..."
+              class="w-full px-4 py-3 rounded-xl bg-slate-50 focus:bg-white border border-slate-300 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-primary" />
+            <datalist id="kategoriArtikelList">
+              <option value="Bekam Sunnah"></option>
+              <option value="Panduan Pasca-Terapi"></option>
+              <option value="Edukasi Terapi"></option>
+              <option value="Info Kesehatan"></option>
+            </datalist>
           </div>
           <div>
             <label for="artTanggal" class="block font-bold text-slate-700 mb-1">Tanggal Publikasi <span class="text-rose-600">*</span></label>
@@ -589,7 +599,7 @@
       <div class="px-6 py-4 border-b border-slate-100 bg-brand-light/70 flex items-center justify-between">
         <div>
           <span id="modalStokSubtitle" class="text-[11px] font-extrabold uppercase tracking-wider text-brand-dark">Inventaris Klinik</span>
-          <h3 id="modalStokTitle" class="text-lg font-extrabold text-slate-900">Tambah Stok Barang</h3>
+          <h3 id="modalStokTitle" class="text-lg font-extrabold text-slate-900">Tambah Barang Baru</h3>
         </div>
         <button type="button" onclick="closeModal('modalStok')" aria-label="Tutup"
           class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors cursor-pointer">
@@ -600,7 +610,7 @@
       <form id="formStokCrud" class="p-6 overflow-y-auto space-y-4 text-sm">
         <input type="hidden" id="stokMode" value="add" />
         <input type="hidden" id="stokId" value="" />
-        <input type="hidden" id="stokRow" value="" />
+        <input type="hidden" id="stokRowNumber" value="" />
 
         <div>
           <label for="stokNama" class="block font-bold text-slate-700 mb-1">Nama Barang <span class="text-rose-600">*</span></label>
@@ -614,9 +624,10 @@
             class="w-full px-4 py-3 rounded-xl bg-slate-50 focus:bg-white border border-slate-300 text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-brand-primary" />
           <datalist id="stokKategoriList">
             <option value="Alat Steril Sekali Pakai"></option>
-            <option value="Cairan Disinfektan & Antiseptik"></option>
-            <option value="Herbal & Minyak Terapi"></option>
+            <option value="Cairan Antiseptik & Alkohol Swab"></option>
+            <option value="Kassa & Sarung Tangan Medis"></option>
             <option value="Kop Bekam & Perlengkapan"></option>
+            <option value="Herbal & Minyak Terapi"></option>
           </datalist>
         </div>
 
@@ -628,14 +639,15 @@
           </div>
           <div>
             <label for="stokSatuan" class="block font-bold text-slate-700 mb-1">Satuan <span class="text-rose-600">*</span></label>
-            <select id="stokSatuan" required
-              class="w-full px-4 py-3 rounded-xl bg-slate-50 focus:bg-white border border-slate-300 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-primary">
-              <option value="Box">Box</option>
-              <option value="Pcs">Pcs</option>
-              <option value="Botol">Botol</option>
-              <option value="Pack">Pack</option>
-              <option value="Set">Set</option>
-            </select>
+            <input type="text" id="stokSatuan" list="stokSatuanList" required placeholder="Box / Pcs / Botol"
+              class="w-full px-4 py-3 rounded-xl bg-slate-50 focus:bg-white border border-slate-300 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-primary" />
+            <datalist id="stokSatuanList">
+              <option value="Box"></option>
+              <option value="Pcs"></option>
+              <option value="Botol"></option>
+              <option value="Pack"></option>
+              <option value="Set"></option>
+            </datalist>
           </div>
         </div>
 
@@ -661,7 +673,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 4: KONFIRMASI HAPUS DATA (PENGGANTI confirm() NATIVE)
+       MODAL 4: KONFIRMASI HAPUS DATA (PENGGANTI confirm() BAWAAN BROWSER)
   ====================================================================== -->
   <div id="modalConfirmDelete" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5">
@@ -700,22 +712,23 @@
   </div>
 
   <!-- =====================================================================
-       JAVASCRIPT: LOGIKA FULL CRUD & KONEKSI ANTI-CORS KE GOOGLE APPS SCRIPT
+       JAVASCRIPT: FULL CRUD SINKRON 100% DENGAN CODE.GS TERBARU
   ====================================================================== -->
   <script>
     /**
-     * KONFIGURASI API BACKEND & KONTAK
+     * KONFIGURASI BACKEND & KONTAK
      */
     const BASE_URL = 'https://script.google.com/macros/s/AKfycbz0UPb8fuwA8PqaqFgpjOjgsyDbCsFO_TGci1pILKwYcndfxRZLIIOyqu4HqnHdSVqe7w/exec';
     const API_TOKEN = 'aji';
     const GMAPS_URL = 'https://maps.app.goo.gl/QDi7Kf1EfnyjPt9X6?g_st=ipc';
-    const SESSION_KEY = 'rbm_admin_session_crud_v1';
+    const SESSION_KEY = 'rbm_admin_session_v2';
 
     // State Global
     let activeTab = 'reservasi';
     let allReservations = [];
     let filteredReservations = [];
     let allArticles = [];
+    let filteredArticles = [];
     let allStok = [];
     let pendingDeleteCallback = null;
 
@@ -755,7 +768,9 @@
     });
 
     /**
-     * HELPER FETCH ANTI-CORS KE GOOGLE APPS SCRIPT
+     * =====================================================================
+     * HELPER FETCH ANTI-CORS & CACHE-BUSTER
+     * =====================================================================
      */
     async function gasPostRequest(payload) {
       const response = await fetch(BASE_URL, {
@@ -771,12 +786,12 @@
       try {
         return JSON.parse(rawText);
       } catch (err) {
-        throw new Error('Respons server tidak valid. Pastikan Code.gs sudah di-deploy ke versi terbaru dengan akses "Siapa saja (Anyone)".');
+        throw new Error('Respons server tidak valid. Pastikan Code.gs sudah di-deploy ke Versi baru dengan akses "Siapa saja (Anyone)".');
       }
     }
 
     async function gasGetRequest(actionName) {
-      const url = `${BASE_URL}?action=${encodeURIComponent(actionName)}&token=${encodeURIComponent(API_TOKEN)}`;
+      const url = `${BASE_URL}?action=${encodeURIComponent(actionName)}&token=${encodeURIComponent(API_TOKEN)}&_t=${Date.now()}`;
       const response = await fetch(url, {
         method: 'GET',
         redirect: 'follow'
@@ -791,7 +806,111 @@
     }
 
     /**
+     * =====================================================================
+     * HELPER NORMALISASI TANGGAL KE YYYY-MM-DD UNTUK <input type="date">
+     * =====================================================================
+     */
+    function normalizeDateForInput(val) {
+      if (!val) return '';
+      const str = String(val).trim();
+      if (!str || str === '-') return '';
+
+      // 1. Format sudah YYYY-MM-DD
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+        return str;
+      }
+
+      // 2. Format ISO String (contoh: 2026-12-01T17:00:00.000Z)
+      if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
+        const dObj = new Date(str);
+        if (!isNaN(dObj.getTime())) {
+          const y = dObj.getFullYear();
+          const m = String(dObj.getMonth() + 1).padStart(2, '0');
+          const d = String(dObj.getDate()).padStart(2, '0');
+          return `${y}-${m}-${d}`;
+        }
+      }
+
+      // 3. Format DD/MM/YYYY atau DD-MM-YYYY
+      const dmyMatch = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (dmyMatch) {
+        const day = String(dmyMatch[1]).padStart(2, '0');
+        const month = String(dmyMatch[2]).padStart(2, '0');
+        const year = dmyMatch[3];
+        return `${year}-${month}-${day}`;
+      }
+
+      // 4. Format teks tanggal Indonesia (contoh: "1 Des 2026" atau "01 Desember 2026")
+      const bulanMap = {
+        jan: '01', januari: '01',
+        feb: '02', februari: '02',
+        mar: '03', maret: '03',
+        apr: '04', april: '04',
+        mei: '05', may: '05',
+        jun: '06', juni: '06',
+        jul: '07', juli: '07',
+        agu: '08', agustus: '08', aug: '08',
+        sep: '09', september: '09',
+        okt: '10', oktober: '10', oct: '10',
+        nov: '11', november: '11',
+        des: '12', desember: '12', dec: '12'
+      };
+      const indoMatch = str.toLowerCase().match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);
+      if (indoMatch && bulanMap[indoMatch[2]]) {
+        const day = String(indoMatch[1]).padStart(2, '0');
+        const month = bulanMap[indoMatch[2]];
+        const year = indoMatch[3];
+        return `${year}-${month}-${day}`;
+      }
+
+      // 5. Fallback Date parser bawaan JS
+      const parsed = new Date(str);
+      if (!isNaN(parsed.getTime())) {
+        const y = parsed.getFullYear();
+        const m = String(parsed.getMonth() + 1).padStart(2, '0');
+        const d = String(parsed.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      return '';
+    }
+
+    function parseDateInfo(rawVal) {
+      const iso = normalizeDateForInput(rawVal);
+      if (!iso) {
+        return {
+          iso: '',
+          display: rawVal ? String(rawVal).trim() : '-',
+          dayTag: null
+        };
+      }
+
+      const [year, month, day] = iso.split('-').map(Number);
+      const localDate = new Date(year, month - 1, day);
+      const display = localDate.toLocaleDateString('id-ID', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+
+      const now = new Date();
+      const todayLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const tomorrowLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+
+      let dayTag = null;
+      if (localDate.getTime() === todayLocal.getTime()) dayTag = 'TODAY';
+      else if (localDate.getTime() === tomorrowLocal.getTime()) dayTag = 'TOMORROW';
+      else if (localDate.getTime() > tomorrowLocal.getTime()) dayTag = 'UPCOMING';
+      else dayTag = 'PAST';
+
+      return { iso, display, dayTag };
+    }
+
+    /**
+     * =====================================================================
      * 1. AUTENTIKASI & SESI (SESSIONSTORAGE)
+     * =====================================================================
      */
     function restoreAdminSession() {
       try {
@@ -885,7 +1004,7 @@
       const roleAdmin = userData.role || 'Admin';
 
       document.getElementById('adminName').textContent = 'Halo, ' + namaAdmin;
-      document.getElementById('adminNameSubtitle').textContent = `${namaAdmin} • Panel Kontrol Full CRUD`;
+      document.getElementById('adminNameSubtitle').textContent = `${namaAdmin} • Dashboard Full CRUD`;
       const roleBadge = document.getElementById('adminRoleBadge');
       if (roleBadge) {
         roleBadge.textContent = roleAdmin;
@@ -904,6 +1023,7 @@
       allReservations = [];
       filteredReservations = [];
       allArticles = [];
+      filteredArticles = [];
       allStok = [];
 
       document.getElementById('login-section').classList.remove('hidden');
@@ -913,11 +1033,13 @@
       document.getElementById('pesanLoginBox').classList.add('hidden');
 
       resetLoginButton();
-      showToast('Sesi admin telah berakhir.', 'info');
+      showToast('Anda telah keluar dari sesi admin.', 'info');
     }
 
     /**
+     * =====================================================================
      * 2. NAVIGASI 3 TAB UTAMA
+     * =====================================================================
      */
     function switchTab(tabName) {
       activeTab = tabName;
@@ -948,12 +1070,13 @@
 
     /**
      * =====================================================================
-     * TAB 1: CRUD RESERVASI PASIEN
+     * TAB 1: CRUD RESERVASI PASIEN (SINKRON _rowNumber & HEADER DINAMIS)
      * =====================================================================
      */
     async function fetchDataReservasi(isManual = false) {
       const refreshIcon = document.getElementById('navRefreshIcon');
       if (refreshIcon) refreshIcon.classList.add('animate-spin');
+      if (isManual) showToast('Memuat data reservasi terbaru...', 'info');
 
       try {
         const result = await gasGetRequest('getReservasi');
@@ -974,8 +1097,8 @@
     }
 
     function normalizeReservationRow(row, idx) {
-      const sheetRowNumber = row._row || (idx + 2);
-      const id = String(row.ID_Reservasi || row.id || row.ID || `RESV-${sheetRowNumber}`).trim();
+      const rowNumber = Number(row._rowNumber || row._row) || (idx + 2);
+      const id = String(row.ID_Reservasi || row.ID || row.id || '').trim();
       const timestamp = String(row.Timestamp || row.timestamp || '').trim();
       const nama = String(row.Nama_Kustomer || row.Nama_Customer || row.Nama || row.nama || row.NAMA || '-').trim();
       const rawWa = String(row.No_HP || row.no_hp || row['No WA'] || row.no_wa || row.hp || row.HP || '').trim();
@@ -991,11 +1114,11 @@
       else if (stLower === 'dibatalkan' || stLower === 'batal') status = 'Dibatalkan';
       else status = 'Pending';
 
-      const parsedDate = parseDateFlexible(rawTanggal);
+      const parsedDate = parseDateInfo(rawTanggal);
       const waNormalized = normalizeWhatsAppNumber(rawWa);
 
       return {
-        _row: sheetRowNumber,
+        _rowNumber: rowNumber,
         id,
         timestamp,
         nama,
@@ -1003,7 +1126,7 @@
         waNormalized,
         dateISO: parsedDate.iso,
         dateDisplay: parsedDate.display,
-        dayTag: parsedDate.dayTag, // 'TODAY' | 'TOMORROW' | 'UPCOMING' | 'PAST' | null
+        dayTag: parsedDate.dayTag,
         jam,
         keluhan,
         status
@@ -1100,7 +1223,7 @@
                 <i data-lucide="clock" class="w-3.5 h-3.5"></i>
                 <span>${escapeHtml(item.jam)}</span>
               </div>
-              <span class="text-[10px] text-slate-400 font-semibold">${escapeHtml(item.id)}</span>
+              <span class="text-[10px] text-slate-400 font-semibold">${escapeHtml(item.id || `Baris #${item._rowNumber}`)}</span>
             </td>
 
             <td class="py-4 px-5 whitespace-nowrap">
@@ -1199,7 +1322,7 @@
               <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
                 class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm">
                 <i data-lucide="message-circle" class="w-4 h-4"></i>
-                <span>Konfirmasi WA</span>
+                <span>Chat WA</span>
               </a>
               <button type="button" onclick="openReservasiModal('edit', ${idx})"
                 class="px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold cursor-pointer">
@@ -1229,7 +1352,7 @@
           action: 'updateReservasi',
           token: API_TOKEN,
           id: item.id,
-          _row: item._row,
+          _rowNumber: item._rowNumber,
           nama: item.nama,
           no_wa: item.rawWa,
           tanggal: item.dateISO,
@@ -1239,18 +1362,18 @@
         });
 
         if (result && result.status === 'success') {
-          showToast(`Status ${item.nama} diperbarui menjadi "${newStatus}".`, 'success');
+          showToast(`Status ${item.nama} berhasil disimpan menjadi "${newStatus}".`, 'success');
         } else {
           item.status = oldStatus;
           updateReservasiStats(allReservations);
           applyReservasiFilters();
-          showToast('Gagal mengubah status: ' + (result.message || 'Pastikan Code.gs sudah diperbarui.'), 'error');
+          showToast('Gagal menyimpan status: ' + (result.message || 'Error'), 'error');
         }
       } catch (err) {
         item.status = oldStatus;
         updateReservasiStats(allReservations);
         applyReservasiFilters();
-        showToast('Gagal mengubah status: ' + err.message, 'error');
+        showToast('Gagal menyimpan status: ' + err.message, 'error');
       }
     }
 
@@ -1259,22 +1382,20 @@
       const titleEl = document.getElementById('modalResvTitle');
       const subEl = document.getElementById('modalResvSubtitle');
       const btnText = document.getElementById('btnSubmitReservasiText');
-      const statusWrapper = document.getElementById('resvStatusWrapper');
 
       if (mode === 'edit' && filteredIdx !== null) {
         const item = filteredReservations[filteredIdx];
         if (!item) return;
 
-        subEl.textContent = `Edit Data • ${item.id}`;
+        subEl.textContent = `Edit Data • ${item.id || `Baris #${item._rowNumber}`}`;
         titleEl.textContent = 'Edit Reservasi Pasien';
         btnText.textContent = 'Simpan Perubahan';
-        statusWrapper.classList.remove('hidden');
 
         document.getElementById('resvId').value = item.id;
-        document.getElementById('resvRow').value = item._row;
+        document.getElementById('resvRowNumber').value = item._rowNumber;
         document.getElementById('resvNama').value = item.nama;
         document.getElementById('resvNoWa').value = item.rawWa;
-        document.getElementById('resvTanggal').value = item.dateISO || getTodayISO();
+        document.getElementById('resvTanggal').value = normalizeDateForInput(item.dateISO) || getTodayISO();
         document.getElementById('resvJam').value = item.jam;
         document.getElementById('resvStatus').value = item.status;
         document.getElementById('resvKeluhan').value = item.keluhan;
@@ -1282,11 +1403,10 @@
         subEl.textContent = 'Pendaftaran Manual Admin';
         titleEl.textContent = '+ Tambah Reservasi Baru';
         btnText.textContent = 'Simpan Reservasi';
-        statusWrapper.classList.add('hidden');
 
         document.getElementById('formReservasiCrud').reset();
         document.getElementById('resvId').value = '';
-        document.getElementById('resvRow').value = '';
+        document.getElementById('resvRowNumber').value = '';
         document.getElementById('resvTanggal').value = getTomorrowISO();
         document.getElementById('resvStatus').value = 'Diterima';
       }
@@ -1298,8 +1418,8 @@
       e.preventDefault();
 
       const mode = document.getElementById('resvMode').value;
-      const id = document.getElementById('resvId').value;
-      const rowNum = Number(document.getElementById('resvRow').value) || null;
+      const id = document.getElementById('resvId').value.trim();
+      const _rowNumber = Number(document.getElementById('resvRowNumber').value) || null;
       const nama = document.getElementById('resvNama').value.trim();
       const no_wa = document.getElementById('resvNoWa').value.trim();
       const tanggal = document.getElementById('resvTanggal').value;
@@ -1323,8 +1443,8 @@
           payload = {
             action: 'updateReservasi',
             token: API_TOKEN,
-            id: id,
-            _row: rowNum,
+            id,
+            _rowNumber,
             nama,
             no_wa,
             tanggal,
@@ -1339,14 +1459,15 @@
             no_wa,
             tanggal,
             jam,
-            keluhan
+            keluhan,
+            status
           };
         }
 
         const result = await gasPostRequest(payload);
         if (result && result.status === 'success') {
           closeModal('modalReservasi');
-          showToast(mode === 'edit' ? 'Data reservasi berhasil diperbarui!' : 'Reservasi baru berhasil ditambahkan!', 'success');
+          showToast(mode === 'edit' ? 'Perubahan reservasi berhasil disimpan!' : 'Reservasi baru berhasil ditambahkan!', 'success');
           await fetchDataReservasi(false);
         } else {
           showToast('Gagal menyimpan reservasi: ' + (result.message || 'Error'), 'error');
@@ -1377,7 +1498,7 @@
             action: 'deleteReservasi',
             token: API_TOKEN,
             id: item.id,
-            _row: item._row
+            _rowNumber: item._rowNumber
           });
 
           if (result && result.status === 'success') {
@@ -1403,9 +1524,8 @@
 
       const pesan = [
         `Assalamu'alaikum Mas/Bapak *${item.nama}*,`,
-        `Kami dari *Rumah Bekam Monggang* mengonfirmasi bahwa jadwal terapi bekam Anda telah *DITERIMA / DIJADWALKAN*:`,
+        `Kami dari *Rumah Bekam Monggang* mengonfirmasi jadwal terapi bekam Anda telah *DITERIMA / DIJADWALKAN*:`,
         ``,
-        `• *ID Reservasi:* ${item.id}`,
         `• *Tanggal:* ${item.dateDisplay}`,
         `• *Sesi Jam:* ${item.jam}`,
         `• *Keluhan/Layanan:* ${item.keluhan}`,
@@ -1423,13 +1543,14 @@
 
     /**
      * =====================================================================
-     * TAB 2: CRUD ARTIKEL EDUKASI
+     * TAB 2: CRUD ARTIKEL EDUKASI (SINKRON saveArtikel & deleteArtikel + _rowNumber)
      * =====================================================================
      */
     async function fetchDataArtikel(isManual = false) {
       const container = document.getElementById('artikelContent');
       const refreshIcon = document.getElementById('navRefreshIcon');
       if (refreshIcon) refreshIcon.classList.add('animate-spin');
+      if (isManual) showToast('Memuat artikel edukasi...', 'info');
 
       container.innerHTML = `<p class="text-sm text-slate-500 py-10 text-center">Memuat daftar artikel edukasi...</p>`;
 
@@ -1438,7 +1559,7 @@
         if (result && result.status === 'success' && Array.isArray(result.data)) {
           allArticles = result.data.map((row, idx) => normalizeArtikelRow(row, idx)).reverse();
           updateLastUpdatedTimestamp();
-          renderArtikelList(allArticles);
+          applyArtikelFilter();
           if (isManual) showToast('Daftar artikel berhasil diperbarui.', 'success');
         } else {
           container.innerHTML = `<p class="text-sm text-rose-600 py-8 text-center font-semibold">Gagal memuat artikel: ${escapeHtml(result.message || 'Error')}</p>`;
@@ -1451,17 +1572,17 @@
     }
 
     function normalizeArtikelRow(row, idx) {
-      const sheetRow = row._row || (idx + 2);
-      const id = String(row.ID_Artikel || row.id || row.ID || `ART-${sheetRow}`).trim();
+      const rowNumber = Number(row._rowNumber || row._row) || (idx + 2);
+      const id = String(row.ID_Artikel || row.ID || row.id || '').trim();
       const rawTanggal = row.Tanggal || row.tanggal || '';
-      const parsedDate = parseDateFlexible(rawTanggal);
+      const parsedDate = parseDateInfo(rawTanggal);
       const judul = String(row.Judul || row.judul || row.Title || '-').trim();
       const kategori = String(row.Kategori || row.kategori || 'Info Kesehatan').trim();
-      const ringkasan = String(row.Ringkasan || row.ringkasan || '').trim();
-      const isi = String(row.Isi_Artikel || row.isi_artikel || row.Isi || row.isi || row.Konten || row.konten || '').trim();
+      const ringkasan = String(row.Ringkasan || row.ringkasan || row.Deskripsi || row.deskripsi || '').trim();
+      const isi = String(row.Isi_Artikel || row.Isi || row.isi || row.Konten || row.konten || '').trim();
 
       return {
-        _row: sheetRow,
+        _rowNumber: rowNumber,
         id,
         dateISO: parsedDate.iso,
         dateDisplay: parsedDate.display,
@@ -1472,6 +1593,16 @@
       };
     }
 
+    function applyArtikelFilter() {
+      const keyword = (document.getElementById('searchArtikelInput')?.value || '').toLowerCase().trim();
+      filteredArticles = allArticles.filter(art => {
+        if (!keyword) return true;
+        const hay = `${art.id} ${art.judul} ${art.kategori} ${art.ringkasan} ${art.isi}`.toLowerCase();
+        return hay.includes(keyword);
+      });
+      renderArtikelList(filteredArticles);
+    }
+
     function renderArtikelList(list) {
       const container = document.getElementById('artikelContent');
       if (!container) return;
@@ -1480,7 +1611,7 @@
         container.innerHTML = `
           <div class="py-12 text-center text-slate-500 space-y-2">
             <i data-lucide="file-text" class="w-10 h-10 text-slate-300 mx-auto"></i>
-            <p class="text-sm font-semibold">Belum ada artikel edukasi di Spreadsheet. Klik "+ Tulis Artikel Baru" untuk memulai.</p>
+            <p class="text-sm font-semibold">Tidak ada artikel edukasi yang ditemukan. Klik "Tambah Artikel Baru" untuk menulis.</p>
           </div>`;
         if (window.lucide) lucide.createIcons();
         return;
@@ -1496,7 +1627,7 @@
                     ${escapeHtml(art.kategori)}
                   </span>
                   <span class="text-xs font-semibold text-slate-400">
-                    ${escapeHtml(art.dateDisplay !== '-' ? art.dateDisplay : art.id)}
+                    ${escapeHtml(art.dateDisplay !== '-' ? art.dateDisplay : (art.id || `Baris #${art._rowNumber}`))}
                   </span>
                 </div>
                 <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
@@ -1508,7 +1639,7 @@
               </div>
 
               <div class="flex items-center justify-between pt-3 border-t border-slate-200/70">
-                <span class="text-[11px] font-bold text-slate-400">${escapeHtml(art.id)}</span>
+                <span class="text-[11px] font-bold text-slate-400">${escapeHtml(art.id || `Baris #${art._rowNumber}`)}</span>
                 <div class="flex items-center gap-2">
                   <button type="button" onclick="openArtikelModal('edit', ${idx})"
                     class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold transition-colors cursor-pointer">
@@ -1530,35 +1661,36 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    function openArtikelModal(mode, idx = null) {
+    function openArtikelModal(mode, filteredIdx = null) {
       document.getElementById('artMode').value = mode;
       const titleEl = document.getElementById('modalArtTitle');
       const subEl = document.getElementById('modalArtSubtitle');
       const btnText = document.getElementById('btnSubmitArtikelText');
 
-      if (mode === 'edit' && idx !== null) {
-        const art = allArticles[idx];
+      if (mode === 'edit' && filteredIdx !== null) {
+        const art = filteredArticles[filteredIdx];
         if (!art) return;
 
-        subEl.textContent = `Edit Artikel • ${art.id}`;
+        subEl.textContent = `Edit Artikel • ${art.id || `Baris #${art._rowNumber}`}`;
         titleEl.textContent = 'Edit Artikel Edukasi';
         btnText.textContent = 'Simpan Perubahan';
 
         document.getElementById('artId').value = art.id;
-        document.getElementById('artRow').value = art._row;
+        document.getElementById('artRowNumber').value = art._rowNumber;
         document.getElementById('artJudul').value = art.judul;
         document.getElementById('artKategori').value = art.kategori;
-        document.getElementById('artTanggal').value = art.dateISO || getTodayISO();
+        document.getElementById('artTanggal').value = normalizeDateForInput(art.dateISO) || getTodayISO();
         document.getElementById('artRingkasan').value = art.ringkasan;
         document.getElementById('artIsi').value = art.isi;
       } else {
         subEl.textContent = 'Publikasi Edukasi';
-        titleEl.textContent = '+ Tulis Artikel Baru';
-        btnText.textContent = 'Publikasikan Artikel';
+        titleEl.textContent = 'Tambah Artikel Baru';
+        btnText.textContent = 'Simpan Artikel';
 
         document.getElementById('formArtikelCrud').reset();
         document.getElementById('artId').value = '';
-        document.getElementById('artRow').value = '';
+        document.getElementById('artRowNumber').value = '';
+        document.getElementById('artKategori').value = 'Bekam Sunnah';
         document.getElementById('artTanggal').value = getTodayISO();
       }
 
@@ -1569,15 +1701,15 @@
       e.preventDefault();
 
       const mode = document.getElementById('artMode').value;
-      const id = document.getElementById('artId').value;
-      const rowNum = Number(document.getElementById('artRow').value) || null;
+      const id = document.getElementById('artId').value.trim();
+      const _rowNumber = Number(document.getElementById('artRowNumber').value) || null;
       const judul = document.getElementById('artJudul').value.trim();
-      const kategori = document.getElementById('artKategori').value;
+      const kategori = document.getElementById('artKategori').value.trim();
       const tanggal = document.getElementById('artTanggal').value;
       const ringkasan = document.getElementById('artRingkasan').value.trim();
-      const isi_artikel = document.getElementById('artIsi').value.trim();
+      const isi = document.getElementById('artIsi').value.trim();
 
-      if (!judul || !ringkasan || !isi_artikel) {
+      if (!judul || !ringkasan || !isi) {
         showToast('Judul, ringkasan, dan isi artikel wajib diisi.', 'error');
         return;
       }
@@ -1589,21 +1721,21 @@
 
       try {
         const payload = {
-          action: mode === 'edit' ? 'updateArtikel' : 'addArtikel',
+          action: 'saveArtikel',
           token: API_TOKEN,
-          id: id,
-          _row: rowNum,
+          id,
+          _rowNumber,
+          tanggal,
           judul,
           kategori,
-          tanggal,
           ringkasan,
-          isi_artikel
+          isi
         };
 
         const result = await gasPostRequest(payload);
         if (result && result.status === 'success') {
           closeModal('modalArtikel');
-          showToast(mode === 'edit' ? 'Artikel berhasil diperbarui!' : 'Artikel baru berhasil ditambahkan!', 'success');
+          showToast(mode === 'edit' ? 'Artikel berhasil disimpan!' : 'Artikel baru berhasil ditambahkan!', 'success');
           await fetchDataArtikel(false);
         } else {
           showToast('Gagal menyimpan artikel: ' + (result.message || 'Error'), 'error');
@@ -1612,12 +1744,12 @@
         showToast('Gagal menyimpan artikel: ' + err.message, 'error');
       } finally {
         btn.disabled = false;
-        btnText.textContent = mode === 'edit' ? 'Simpan Perubahan' : 'Publikasikan Artikel';
+        btnText.textContent = mode === 'edit' ? 'Simpan Perubahan' : 'Simpan Artikel';
       }
     }
 
-    function confirmDeleteArtikel(idx) {
-      const art = allArticles[idx];
+    function confirmDeleteArtikel(filteredIdx) {
+      const art = filteredArticles[filteredIdx];
       if (!art) return;
 
       document.getElementById('confirmDeleteTitle').textContent = 'Hapus Artikel Edukasi?';
@@ -1634,7 +1766,7 @@
             action: 'deleteArtikel',
             token: API_TOKEN,
             id: art.id,
-            _row: art._row
+            _rowNumber: art._rowNumber
           });
 
           if (result && result.status === 'success') {
@@ -1657,13 +1789,14 @@
 
     /**
      * =====================================================================
-     * TAB 3: CRUD STOK PERLENGKAPAN
+     * TAB 3: CRUD STOK PERLENGKAPAN (SINKRON saveStok & deleteStok + _rowNumber)
      * =====================================================================
      */
     async function fetchDataStok(isManual = false) {
       const container = document.getElementById('stokContent');
       const refreshIcon = document.getElementById('navRefreshIcon');
       if (refreshIcon) refreshIcon.classList.add('animate-spin');
+      if (isManual) showToast('Memuat data stok perlengkapan...', 'info');
 
       container.innerHTML = `<p class="text-sm text-slate-500 py-10 text-center">Memuat data stok perlengkapan...</p>`;
 
@@ -1685,8 +1818,8 @@
     }
 
     function normalizeStokRow(row, idx) {
-      const sheetRow = row._row || (idx + 2);
-      const id = String(row.ID_Barang || row.ID_Stok || row.id || row.ID || `STK-${sheetRow}`).trim();
+      const rowNumber = Number(row._rowNumber || row._row) || (idx + 2);
+      const id = String(row.ID_Barang || row.ID_Stok || row.ID || row.id || '').trim();
       const nama = String(row.Nama_Barang || row.nama_barang || row.Nama || row.nama || '-').trim();
       const kategori = String(row.Kategori || row.kategori || 'Perlengkapan Medis').trim();
       const jumlahRaw = row.Jumlah ?? row.jumlah ?? row.Stok ?? row.stok ?? row.Qty ?? row.qty ?? 0;
@@ -1695,7 +1828,7 @@
       const keterangan = String(row.Keterangan || row.keterangan || '-').trim();
 
       return {
-        _row: sheetRow,
+        _rowNumber: rowNumber,
         id,
         nama,
         kategori,
@@ -1713,7 +1846,7 @@
         container.innerHTML = `
           <div class="py-12 text-center text-slate-500 space-y-2">
             <i data-lucide="package-open" class="w-10 h-10 text-slate-300 mx-auto"></i>
-            <p class="text-sm font-semibold">Belum ada data barang pada tab Stok_Barang. Klik "+ Tambah Stok Barang".</p>
+            <p class="text-sm font-semibold">Belum ada data barang pada tab Stok_Barang. Klik "+ Tambah Barang".</p>
           </div>`;
         if (window.lucide) lucide.createIcons();
         return;
@@ -1760,7 +1893,7 @@
                   </div>
 
                   <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold text-slate-400">${escapeHtml(item.id)}</span>
+                    <span class="text-[11px] font-bold text-slate-400">${escapeHtml(item.id || `Baris #${item._rowNumber}`)}</span>
                     <div class="flex items-center gap-1.5">
                       <button type="button" onclick="openStokModal('edit', ${idx})"
                         class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold cursor-pointer">
@@ -1797,10 +1930,10 @@
 
       try {
         const result = await gasPostRequest({
-          action: 'updateStok',
+          action: 'saveStok',
           token: API_TOKEN,
           id: item.id,
-          _row: item._row,
+          _rowNumber: item._rowNumber,
           nama_barang: item.nama,
           kategori: item.kategori,
           jumlah: newJumlah,
@@ -1809,7 +1942,7 @@
         });
 
         if (result && result.status === 'success') {
-          showToast(`Stok ${item.nama} diperbarui menjadi ${newJumlah} ${item.satuan}.`, 'success');
+          showToast(`Stok ${item.nama} disimpan (${newJumlah} ${item.satuan}).`, 'success');
         } else {
           item.jumlah = oldJumlah;
           renderStokList(allStok);
@@ -1832,12 +1965,12 @@
         const item = allStok[idx];
         if (!item) return;
 
-        subEl.textContent = `Edit Barang • ${item.id}`;
+        subEl.textContent = `Edit Barang • ${item.id || `Baris #${item._rowNumber}`}`;
         titleEl.textContent = 'Edit Stok Perlengkapan';
         btnText.textContent = 'Simpan Perubahan';
 
         document.getElementById('stokId').value = item.id;
-        document.getElementById('stokRow').value = item._row;
+        document.getElementById('stokRowNumber').value = item._rowNumber;
         document.getElementById('stokNama').value = item.nama;
         document.getElementById('stokKategori').value = item.kategori;
         document.getElementById('stokJumlah').value = item.jumlah;
@@ -1845,12 +1978,12 @@
         document.getElementById('stokKeterangan').value = item.keterangan === '-' ? '' : item.keterangan;
       } else {
         subEl.textContent = 'Inventaris Klinik';
-        titleEl.textContent = '+ Tambah Stok Barang';
+        titleEl.textContent = '+ Tambah Barang Baru';
         btnText.textContent = 'Simpan Stok';
 
         document.getElementById('formStokCrud').reset();
         document.getElementById('stokId').value = '';
-        document.getElementById('stokRow').value = '';
+        document.getElementById('stokRowNumber').value = '';
         document.getElementById('stokJumlah').value = 10;
       }
 
@@ -1861,16 +1994,16 @@
       e.preventDefault();
 
       const mode = document.getElementById('stokMode').value;
-      const id = document.getElementById('stokId').value;
-      const rowNum = Number(document.getElementById('stokRow').value) || null;
+      const id = document.getElementById('stokId').value.trim();
+      const _rowNumber = Number(document.getElementById('stokRowNumber').value) || null;
       const nama_barang = document.getElementById('stokNama').value.trim();
       const kategori = document.getElementById('stokKategori').value.trim();
       const jumlah = Number(document.getElementById('stokJumlah').value) || 0;
-      const satuan = document.getElementById('stokSatuan').value;
+      const satuan = document.getElementById('stokSatuan').value.trim();
       const keterangan = document.getElementById('stokKeterangan').value.trim() || '-';
 
-      if (!nama_barang || !kategori) {
-        showToast('Nama barang dan kategori wajib diisi.', 'error');
+      if (!nama_barang || !kategori || !satuan) {
+        showToast('Nama barang, kategori, dan satuan wajib diisi.', 'error');
         return;
       }
 
@@ -1881,10 +2014,10 @@
 
       try {
         const payload = {
-          action: mode === 'edit' ? 'updateStok' : 'addStok',
+          action: 'saveStok',
           token: API_TOKEN,
-          id: id,
-          _row: rowNum,
+          id,
+          _rowNumber,
           nama_barang,
           kategori,
           jumlah,
@@ -1895,7 +2028,7 @@
         const result = await gasPostRequest(payload);
         if (result && result.status === 'success') {
           closeModal('modalStok');
-          showToast(mode === 'edit' ? 'Data stok berhasil diperbarui!' : 'Stok barang baru berhasil ditambahkan!', 'success');
+          showToast(mode === 'edit' ? 'Data stok berhasil disimpan!' : 'Barang baru berhasil ditambahkan!', 'success');
           await fetchDataStok(false);
         } else {
           showToast('Gagal menyimpan stok: ' + (result.message || 'Error'), 'error');
@@ -1926,7 +2059,7 @@
             action: 'deleteStok',
             token: API_TOKEN,
             id: item.id,
-            _row: item._row
+            _rowNumber: item._rowNumber
           });
 
           if (result && result.status === 'success') {
@@ -1948,7 +2081,9 @@
     }
 
     /**
+     * =====================================================================
      * HELPER MODAL, TANGGAL, NOMOR WA & TOAST
+     * =====================================================================
      */
     function openModal(modalId) {
       const modal = document.getElementById(modalId);
@@ -1963,61 +2098,6 @@
       if (!modal) return;
       modal.classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
-    }
-
-    function parseDateFlexible(rawVal) {
-      if (!rawVal) return { iso: '', display: '-', dayTag: null };
-
-      let year, month, day;
-      const str = String(rawVal).trim();
-
-      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
-        [year, month, day] = str.split('-').map(Number);
-      } else if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
-        const dObj = new Date(str);
-        if (!isNaN(dObj.getTime())) {
-          year = dObj.getFullYear();
-          month = dObj.getMonth() + 1;
-          day = dObj.getDate();
-        }
-      } else if (/^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}$/.test(str)) {
-        const parts = str.split(/[\/\-]/).map(Number);
-        day = parts[0];
-        month = parts[1];
-        year = parts[2];
-      } else {
-        const fallback = new Date(str);
-        if (!isNaN(fallback.getTime())) {
-          year = fallback.getFullYear();
-          month = fallback.getMonth() + 1;
-          day = fallback.getDate();
-        }
-      }
-
-      if (!year || !month || !day) {
-        return { iso: '', display: str, dayTag: null };
-      }
-
-      const localDate = new Date(year, month - 1, day);
-      const iso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-      const display = localDate.toLocaleDateString('id-ID', {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric'
-      });
-
-      const now = new Date();
-      const todayLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const tomorrowLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-
-      let dayTag = null;
-      if (localDate.getTime() === todayLocal.getTime()) dayTag = 'TODAY';
-      else if (localDate.getTime() === tomorrowLocal.getTime()) dayTag = 'TOMORROW';
-      else if (localDate.getTime() > tomorrowLocal.getTime()) dayTag = 'UPCOMING';
-      else dayTag = 'PAST';
-
-      return { iso, display, dayTag };
     }
 
     function getTodayISO() {
