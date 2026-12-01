@@ -30,10 +30,10 @@
           },
           colors: {
             brand: {
-              dark: '#0f766e',    // Hijau Emerald Gelap
-              primary: '#0d9488', // Hijau Emerald Utama
+              dark: '#0f766e',    // Hijau Emerald Gelap (Primary)
+              primary: '#0d9488', // Hijau Emerald Utama (Accent)
               light: '#f0fdfa',   // Emerald Tint Lembut
-              accent: '#d97706',  // Amber Hangat
+              accent: '#d97706',  // Warm Amber Accent
               bg: '#f8fafc',      // Latar Bersih Slate-50
             }
           },
@@ -49,14 +49,14 @@
 <body class="bg-brand-bg text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
   <!-- =====================================================================
-       1. NAVBAR ADMIN (MUNCUL SETELAH LOGIN BERHASIL)
+       1. TOP NAVBAR ADMIN (MUNCUL SETELAH LOGIN BERHASIL)
   ====================================================================== -->
   <header id="navbarAdmin" class="hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
         
-        <!-- Brand & Logo -->
-        <div class="flex items-center gap-3">
+        <!-- Logo & Nama Brand -->
+        <div class="flex items-center gap-3 min-w-0">
           <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
             <img
               src="https://lh3.googleusercontent.com/d/1RJkvv-OsdOchFl2L-oimzZpHAOzoPAZr"
@@ -68,29 +68,36 @@
               <i data-lucide="shield-check" class="w-6 h-6"></i>
             </div>
           </div>
-          <div>
+          <div class="truncate">
             <div class="flex items-center gap-2">
-              <span class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none">
-                Admin <span class="text-brand-dark">Monggang</span>
+              <span class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none truncate">
+                Rumah Bekam <span class="text-brand-dark">Monggang</span>
               </span>
-              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-brand-light text-brand-dark border border-teal-200">
-                Panel Operasional
+              <span id="adminRoleBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200 uppercase">
+                Admin
               </span>
             </div>
-            <span class="block text-[11px] sm:text-xs font-medium text-slate-500 mt-1">
-              Rumah Bekam Monggang &bull; Bantul
+            <span id="adminNameSubtitle" class="block text-[11px] sm:text-xs font-medium text-slate-500 mt-1 truncate">
+              Sewon &bull; Bantul &bull; Yogyakarta
             </span>
           </div>
         </div>
 
-        <!-- Info Admin & Tombol Logout -->
-        <div class="flex items-center gap-2.5 sm:gap-4">
-          <div class="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-light/80 border border-teal-100 text-xs font-bold text-brand-dark">
+        <!-- Info Admin, Tombol Refresh Data & Logout -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div class="hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-light/90 border border-teal-200/80 text-xs font-bold text-brand-dark">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span id="adminName">Halo, Admin</span>
           </div>
+
+          <button type="button" onclick="refreshActiveTabData()" id="navRefreshBtn"
+            class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-brand-light hover:bg-teal-100 text-brand-dark border border-teal-200 text-xs sm:text-sm font-bold transition-all cursor-pointer">
+            <i id="navRefreshIcon" data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Refresh Data</span>
+          </button>
+
           <button type="button" onclick="logout()"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 text-xs sm:text-sm font-bold transition-all cursor-pointer">
+            class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 text-xs sm:text-sm font-bold transition-all cursor-pointer">
             <i data-lucide="log-out" class="w-4 h-4"></i>
             <span>Logout</span>
           </button>
@@ -103,7 +110,7 @@
   <!-- =====================================================================
        2. HALAMAN LOGIN ADMIN
   ====================================================================== -->
-  <main id="login-section" class="flex-1 flex items-center justify-center px-4 py-12 bg-gradient-to-b from-brand-light/80 via-white to-brand-bg">
+  <main id="login-section" class="flex-1 flex items-center justify-center px-4 py-10 bg-gradient-to-b from-brand-light/90 via-white to-brand-bg">
     <div class="w-full max-w-md bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/90 shadow-soft">
       
       <!-- Logo & Judul Login -->
@@ -120,16 +127,16 @@
           </div>
         </div>
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-light text-brand-dark text-xs font-bold mb-2">
-          <i data-lucide="shield" class="w-3.5 h-3.5"></i>
-          Akses Terbatas Admin
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          Rumah Bekam Monggang
         </span>
-        <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Dashboard Admin</h1>
+        <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Login Admin</h1>
         <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
-          Rumah Bekam Monggang &bull; Silakan masuk untuk mengelola jadwal pasien.
+          Masuk untuk mengelola antrean pasien, stok perlengkapan, dan artikel edukasi.
         </p>
       </div>
 
-      <!-- Form Login (Support Enter Submit) -->
+      <!-- Form Login -->
       <form id="login-form" class="space-y-5" novalidate>
         <div>
           <label for="inputEmail" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
@@ -139,7 +146,7 @@
             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
               <i data-lucide="mail" class="w-5 h-5"></i>
             </div>
-            <input type="email" id="inputEmail" required autocomplete="email" placeholder="admin@rumahbekammonggang.com"
+            <input type="email" id="inputEmail" required autocomplete="email" placeholder="Masukkan email admin..."
               class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-slate-50 focus:bg-white border border-slate-300 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-brand-primary transition-all" />
           </div>
         </div>
@@ -162,16 +169,19 @@
           </div>
         </div>
 
-        <!-- Pesan Error Login -->
-        <div id="pesanLoginBox" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-semibold flex items-start gap-2">
+        <!-- Area Status / Error Login -->
+        <div id="pesanLoginBox" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-semibold flex items-start gap-2.5">
           <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
-          <span id="pesanLogin"></span>
+          <div class="space-y-1">
+            <p id="pesanLogin"></p>
+            <p id="pesanLoginHint" class="hidden text-[11px] font-normal text-rose-600/90 leading-relaxed"></p>
+          </div>
         </div>
 
         <button type="submit" id="btnLogin"
           class="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-brand-dark hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-teal-900/15 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
           <i data-lucide="log-in" id="btnLoginIcon" class="w-5 h-5"></i>
-          <span id="btnLoginText">Masuk ke Dashboard</span>
+          <span id="btnLoginText">Masuk</span>
         </button>
       </form>
 
@@ -183,20 +193,20 @@
   ====================================================================== -->
   <main id="dashboard-section" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
-    <!-- Header Kontrol & Navigasi Tab -->
+    <!-- Header & Navigasi Multi-Tab -->
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div>
         <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Kontrol Panel &amp; Operasional Klinik
+          Dashboard Operasional Klinik
         </h1>
         <p class="text-xs sm:text-sm text-slate-500 mt-1 flex items-center gap-1.5">
           <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-primary"></i>
-          <span>Pembaruan terakhir: <strong id="lastUpdatedText" class="text-slate-700">-</strong></span>
+          <span>Sinkronisasi terakhir: <strong id="lastUpdatedText" class="text-slate-700">-</strong></span>
         </p>
       </div>
 
-      <!-- Tab Navigasi Sekunder -->
-      <div class="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-2xl border border-slate-200/90 shadow-sm">
+      <!-- Multi-Tab Navigation -->
+      <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200/90 shadow-sm">
         <button type="button" onclick="switchTab('reservasi')" id="tab-btn-reservasi"
           class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-dark text-white shadow-sm transition-all cursor-pointer">
           <i data-lucide="calendar-check" class="w-4 h-4"></i>
@@ -210,56 +220,44 @@
         <button type="button" onclick="switchTab('artikel')" id="tab-btn-artikel"
           class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
           <i data-lucide="book-open" class="w-4 h-4"></i>
-          <span>Artikel Edukasi</span>
+          <span>Daftar Artikel Edukasi</span>
         </button>
       </div>
     </div>
 
     <!-- ===================================================================
-         TAB 1: ANTREAN RESERVASI (UTAMA)
+         TAB 1: ANTREAN RESERVASI (DEFAULT)
     ==================================================================== -->
     <section id="panel-reservasi" class="space-y-6">
       
-      <!-- 4 Kartu Ringkasan Statistik -->
+      <!-- 4 Kartu Ringkasan KPI -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-        <!-- Kartu 1: Total Reservasi -->
-        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/80 shadow-card relative overflow-hidden">
+        <!-- KPI 1: Total Pasien -->
+        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/80 shadow-card">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Total Reservasi</span>
+            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Total Pasien</span>
             <div class="w-9 h-9 rounded-xl bg-brand-light text-brand-dark flex items-center justify-center">
               <i data-lucide="users" class="w-4 h-4 sm:w-5 sm:h-5"></i>
             </div>
           </div>
           <div id="countTotal" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
-          <p class="text-[11px] text-slate-400 mt-1">Seluruh data tercatat</p>
+          <p class="text-[11px] text-slate-400 mt-1">Total seluruh reservasi</p>
         </div>
 
-        <!-- Kartu 2: Menunggu Konfirmasi (Pending) -->
-        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-amber-200/80 shadow-card relative overflow-hidden">
+        <!-- KPI 2: Menunggu Konfirmasi (Pending) -->
+        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-amber-200/80 shadow-card">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-800">Pending</span>
+            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-800">Menunggu Konfirmasi</span>
             <div class="w-9 h-9 rounded-xl bg-amber-100 text-brand-accent flex items-center justify-center">
               <i data-lucide="hourglass" class="w-4 h-4 sm:w-5 sm:h-5"></i>
             </div>
           </div>
           <div id="countPending" class="text-2xl sm:text-3xl font-extrabold text-brand-accent">0</div>
-          <p class="text-[11px] text-amber-700/80 mt-1">Perlu konfirmasi WA</p>
+          <p class="text-[11px] text-amber-700/80 mt-1">Status Pending</p>
         </div>
 
-        <!-- Kartu 3: Jadwal Hari Ini / Mendatang -->
-        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-teal-200/80 shadow-card relative overflow-hidden">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-brand-dark">Hari Ini &amp; Besok</span>
-            <div class="w-9 h-9 rounded-xl bg-teal-100 text-brand-dark flex items-center justify-center">
-              <i data-lucide="calendar-clock" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-            </div>
-          </div>
-          <div id="countUpcoming" class="text-2xl sm:text-3xl font-extrabold text-brand-dark">0</div>
-          <p class="text-[11px] text-teal-700/80 mt-1">Jadwal terdekat</p>
-        </div>
-
-        <!-- Kartu 4: Selesai -->
-        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-emerald-200/80 shadow-card relative overflow-hidden">
+        <!-- KPI 3: Selesai -->
+        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-emerald-200/80 shadow-card">
           <div class="flex items-center justify-between mb-2">
             <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-700">Selesai</span>
             <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
@@ -269,18 +267,30 @@
           <div id="countSelesai" class="text-2xl sm:text-3xl font-extrabold text-emerald-600">0</div>
           <p class="text-[11px] text-emerald-700/80 mt-1">Terapi terlaksana</p>
         </div>
+
+        <!-- KPI 4: Jadwal Hari Ini -->
+        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-teal-200/80 shadow-card">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-brand-dark">Jadwal Hari Ini</span>
+            <div class="w-9 h-9 rounded-xl bg-teal-100 text-brand-dark flex items-center justify-center">
+              <i data-lucide="calendar-clock" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            </div>
+          </div>
+          <div id="countToday" class="text-2xl sm:text-3xl font-extrabold text-brand-dark">0</div>
+          <p class="text-[11px] text-teal-700/80 mt-1">Pasien terjadwal hari ini</p>
+        </div>
       </div>
 
-      <!-- Bar Pencarian, Filter & Refresh Data -->
-      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-card space-y-3.5">
+      <!-- Bar Pencarian & Filter -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-card">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
           
-          <!-- Input Cari -->
-          <div class="md:col-span-5 relative">
+          <!-- Search Box -->
+          <div class="md:col-span-6 relative">
             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
               <i data-lucide="search" class="w-4 h-4"></i>
             </div>
-            <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Cari nama pasien, no WA, atau keluhan..."
+            <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Cari nama pasien, nomor WA, ID, atau keluhan..."
               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-300 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-primary transition-all" />
           </div>
 
@@ -288,52 +298,43 @@
           <div class="md:col-span-3">
             <select id="filterStatus" onchange="applyFilters()" aria-label="Filter Status"
               class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-primary transition-all">
-              <option value="ALL">Semua Status</option>
-              <option value="PENDING">Pending / Menunggu</option>
-              <option value="DIKONFIRMASI">Dikonfirmasi</option>
-              <option value="SELESAI">Selesai</option>
+              <option value="ALL">Status: Semua</option>
+              <option value="PENDING">Status: Pending</option>
+              <option value="SELESAI">Status: Selesai</option>
             </select>
           </div>
 
           <!-- Filter Waktu -->
-          <div class="md:col-span-2">
+          <div class="md:col-span-3">
             <select id="filterWaktu" onchange="applyFilters()" aria-label="Filter Waktu"
               class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-primary transition-all">
-              <option value="ALL">Semua Tanggal</option>
-              <option value="TODAY">Hari Ini</option>
-              <option value="TOMORROW">Besok</option>
+              <option value="ALL">Waktu: Semua</option>
+              <option value="TODAY">Waktu: Hari Ini</option>
+              <option value="UPCOMING">Waktu: Mendatang</option>
             </select>
-          </div>
-
-          <!-- Tombol Refresh Data -->
-          <div class="md:col-span-2">
-            <button type="button" id="btnRefresh" onclick="fetchDataReservasi(true)"
-              class="w-full h-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-light hover:bg-teal-100 text-brand-dark border border-teal-200 font-bold text-xs sm:text-sm transition-all cursor-pointer">
-              <i id="refreshIcon" data-lucide="refresh-cw" class="w-4 h-4"></i>
-              <span>Refresh</span>
-            </button>
           </div>
 
         </div>
       </div>
 
-      <!-- TAMPILAN DESKTOP: TABEL DATA -->
+      <!-- TAMPILAN DESKTOP: TABEL RESERVASI -->
       <div class="hidden lg:block bg-white rounded-3xl border border-slate-200/90 shadow-card overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-brand-dark text-white text-xs uppercase tracking-wider">
-                <th class="py-4 px-5 font-bold">Jadwal Terapi</th>
-                <th class="py-4 px-5 font-bold">Sesi Jam</th>
-                <th class="py-4 px-5 font-bold">Pasien &amp; Kontak</th>
+                <th class="py-4 px-5 font-bold">ID &amp; Tanggal Terapi</th>
+                <th class="py-4 px-5 font-bold">Jam</th>
+                <th class="py-4 px-5 font-bold">Nama Pasien</th>
+                <th class="py-4 px-5 font-bold">No. WhatsApp</th>
                 <th class="py-4 px-5 font-bold">Keluhan / Layanan</th>
                 <th class="py-4 px-5 font-bold">Status</th>
-                <th class="py-4 px-5 font-bold text-right">Aksi Cepat</th>
+                <th class="py-4 px-5 font-bold text-right">Aksi</th>
               </tr>
             </thead>
             <tbody id="desktopTableBody" class="divide-y divide-slate-100 text-sm">
               <tr>
-                <td colspan="6" class="py-12 text-center text-slate-500 font-medium">
+                <td colspan="7" class="py-12 text-center text-slate-500 font-medium">
                   Memuat data reservasi dari spreadsheet...
                 </td>
               </tr>
@@ -342,7 +343,7 @@
         </div>
       </div>
 
-      <!-- TAMPILAN MOBILE / TABLET: KARTU RAPI -->
+      <!-- TAMPILAN MOBILE / TABLET: KARTU RESERVASI -->
       <div id="mobileCardsContainer" class="lg:hidden space-y-4">
         <div class="bg-white rounded-3xl p-8 border border-slate-200/80 text-center text-sm text-slate-500 font-medium">
           Memuat data reservasi dari spreadsheet...
@@ -359,7 +360,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100">
           <div>
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Stok Perlengkapan Medis &amp; Bekam</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Data langsung dari tab <strong>Stok_Barang</strong> di Google Spreadsheet.</p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Memantau ketersediaan jarum lancet, sarung tangan, alkohol medis, dan perlengkapan dari tab <strong>Stok_Barang</strong>.</p>
           </div>
           <button type="button" onclick="fetchDataStok(true)"
             class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-light hover:bg-teal-100 text-brand-dark border border-teal-200 font-bold text-xs sm:text-sm transition-all cursor-pointer">
@@ -368,21 +369,21 @@
           </button>
         </div>
 
-        <div id="stokContent" class="mt-5 overflow-x-auto">
-          <p class="text-sm text-slate-500 py-8 text-center">Klik tab ini untuk memuat data stok perlengkapan...</p>
+        <div id="stokContent" class="mt-5">
+          <p class="text-sm text-slate-500 py-10 text-center">Memuat data stok perlengkapan...</p>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         TAB 3: ARTIKEL EDUKASI (?action=getArtikel&token=aji)
+         TAB 3: DAFTAR ARTIKEL EDUKASI (?action=getArtikel&token=aji)
     ==================================================================== -->
     <section id="panel-artikel" class="hidden space-y-5">
       <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-card">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100">
           <div>
-            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Daftar Artikel Edukasi Klinik</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Data langsung dari tab <strong>Artikel</strong> yang tampil di website pasien.</p>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Daftar Artikel Edukasi</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Artikel kesehatan yang dipublikasikan dari tab <strong>Artikel</strong> di Google Spreadsheet.</p>
           </div>
           <button type="button" onclick="fetchDataArtikel(true)"
             class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-light hover:bg-teal-100 text-brand-dark border border-teal-200 font-bold text-xs sm:text-sm transition-all cursor-pointer">
@@ -391,8 +392,8 @@
           </button>
         </div>
 
-        <div id="artikelContent" class="mt-5 space-y-4">
-          <p class="text-sm text-slate-500 py-8 text-center">Klik tab ini untuk memuat daftar artikel edukasi...</p>
+        <div id="artikelContent" class="mt-5">
+          <p class="text-sm text-slate-500 py-10 text-center">Memuat daftar artikel edukasi...</p>
         </div>
       </div>
     </section>
@@ -400,7 +401,7 @@
   </main>
 
   <!-- =====================================================================
-       4. MODAL DETAIL PASIEN & UBAH STATUS CEPAT
+       4. MODAL DETAIL PASIEN
   ====================================================================== -->
   <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalPatientName">
     <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
@@ -409,7 +410,7 @@
       <div class="px-6 py-4 border-b border-slate-100 bg-brand-light/70 flex items-center justify-between">
         <div>
           <span id="modalResvId" class="text-[11px] font-extrabold uppercase tracking-wider text-brand-dark">ID: -</span>
-          <h3 id="modalPatientName" class="text-lg sm:text-xl font-extrabold text-slate-900">Detail Reservasi Pasien</h3>
+          <h3 id="modalPatientName" class="text-lg sm:text-xl font-extrabold text-slate-900">Detail Pasien</h3>
         </div>
         <button type="button" onclick="closeDetailModal()" aria-label="Tutup Modal"
           class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors cursor-pointer">
@@ -418,11 +419,10 @@
       </div>
 
       <!-- Body Modal -->
-      <div class="p-6 overflow-y-auto space-y-5 text-sm">
-        
+      <div class="p-6 overflow-y-auto space-y-4 text-sm">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-            <span class="block text-xs text-slate-500 mb-0.5">Waktu Pendaftaran</span>
+            <span class="block text-xs text-slate-500 mb-0.5">Waktu Daftar</span>
             <span id="modalTimestamp" class="font-bold text-slate-800">-</span>
           </div>
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
@@ -440,32 +440,14 @@
         </div>
 
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-          <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Keluhan Kesehatan / Pilihan Layanan</span>
+          <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Keluhan / Layanan</span>
           <p id="modalKeluhan" class="text-slate-800 font-medium leading-relaxed whitespace-pre-line">-</p>
         </div>
 
-        <!-- Kontrol Ubah Status Cepat -->
-        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Ubah Status Reservasi</span>
-            <span id="modalCurrentStatusBadge"></span>
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" onclick="updateReservationStatus('Pending')"
-              class="px-3 py-2.5 rounded-xl bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold transition-all cursor-pointer">
-              Pending
-            </button>
-            <button type="button" onclick="updateReservationStatus('Dikonfirmasi')"
-              class="px-3 py-2.5 rounded-xl bg-white hover:bg-teal-100 text-brand-dark border border-teal-300 text-xs font-bold transition-all cursor-pointer">
-              Dikonfirmasi
-            </button>
-            <button type="button" onclick="updateReservationStatus('Selesai')"
-              class="px-3 py-2.5 rounded-xl bg-white hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-bold transition-all cursor-pointer">
-              Selesai
-            </button>
-          </div>
+        <div class="flex items-center justify-between p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Status Saat Ini</span>
+          <span id="modalStatusBadge"></span>
         </div>
-
       </div>
 
       <!-- Footer Modal -->
@@ -493,11 +475,11 @@
   </div>
 
   <!-- =====================================================================
-       JAVASCRIPT LOGIC (TERHUBUNG 100% KE GOOGLE APPS SCRIPT)
+       JAVASCRIPT: ANTI-CORS FETCH KE GOOGLE APPS SCRIPT & LOGIKA DASHBOARD
   ====================================================================== -->
   <script>
     /**
-     * KONFIGURASI API BACKEND & LOKASI
+     * KONFIGURASI API BACKEND & KONTAK
      */
     const BASE_URL = 'https://script.google.com/macros/s/AKfycbz0UPb8fuwA8PqaqFgpjOjgsyDbCsFO_TGci1pILKwYcndfxRZLIIOyqu4HqnHdSVqe7w/exec';
     const API_TOKEN = 'aji';
@@ -505,9 +487,9 @@
     const SESSION_KEY = 'rbm_admin_session_v1';
 
     // State Global
+    let activeTab = 'reservasi';
     let allReservations = [];
     let filteredReservations = [];
-    let activeDetailRecord = null;
     let stokLoaded = false;
     let artikelLoaded = false;
 
@@ -516,7 +498,6 @@
         lucide.createIcons();
       }
 
-      // Pasang listener form login
       const loginForm = document.getElementById('login-form');
       if (loginForm) {
         loginForm.addEventListener('submit', (e) => {
@@ -525,12 +506,48 @@
         });
       }
 
-      // Cek sesi login tersimpan di sessionStorage agar tahan refresh
       restoreAdminSession();
     });
 
     /**
-     * 1. AUTENTIKASI & MANAJEMEN SESI (SESSIONSTORAGE)
+     * HELPER FETCH ANTI-CORS UNTUK GOOGLE APPS SCRIPT
+     * Menggunakan text/plain;charset=utf-8 & redirect: 'follow' agar tidak memicu OPTIONS preflight
+     */
+    async function gasPostRequest(payload) {
+      const response = await fetch(BASE_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        redirect: 'follow',
+        body: JSON.stringify(payload)
+      });
+
+      const rawText = await response.text();
+      try {
+        return JSON.parse(rawText);
+      } catch (parseErr) {
+        throw new Error('Respons server bukan JSON valid. Pastikan Web App GAS di-deploy dengan akses "Anyone (Siapa saja)".');
+      }
+    }
+
+    async function gasGetRequest(actionName) {
+      const url = `${BASE_URL}?action=${encodeURIComponent(actionName)}&token=${encodeURIComponent(API_TOKEN)}`;
+      const response = await fetch(url, {
+        method: 'GET',
+        redirect: 'follow'
+      });
+
+      const rawText = await response.text();
+      try {
+        return JSON.parse(rawText);
+      } catch (parseErr) {
+        throw new Error('Respons server bukan JSON valid.');
+      }
+    }
+
+    /**
+     * 1. AUTENTIKASI & SESI (SESSIONSTORAGE)
      */
     function restoreAdminSession() {
       try {
@@ -568,7 +585,7 @@
       const btn = document.getElementById('btnLogin');
       const btnText = document.getElementById('btnLoginText');
       if (btn) btn.disabled = false;
-      if (btnText) btnText.textContent = 'Masuk ke Dashboard';
+      if (btnText) btnText.textContent = 'Masuk';
     }
 
     async function prosesLogin() {
@@ -576,10 +593,12 @@
       const password = document.getElementById('inputPassword').value;
       const pesanBox = document.getElementById('pesanLoginBox');
       const pesanLogin = document.getElementById('pesanLogin');
+      const pesanHint = document.getElementById('pesanLoginHint');
       const btn = document.getElementById('btnLogin');
       const btnText = document.getElementById('btnLoginText');
 
       pesanBox.classList.add('hidden');
+      pesanHint.classList.add('hidden');
 
       if (!email || !password) {
         pesanLogin.textContent = 'Email dan Password tidak boleh kosong!';
@@ -590,33 +609,28 @@
       btnText.textContent = 'Memverifikasi...';
       btn.disabled = true;
 
-      const payload = {
-        action: 'login',
-        email: email,
-        password: password
-      };
-
       try {
-        const response = await fetch(BASE_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+        const result = await gasPostRequest({
+          action: 'login',
+          email: email,
+          password: password
         });
-        const result = await response.json();
 
         if (result && result.status === 'success') {
-          const userData = result.data || { nama: 'Admin Monggang', email: email };
+          const userData = result.data || { nama: 'Admin Monggang', role: 'Admin', email: email };
           sessionStorage.setItem(SESSION_KEY, JSON.stringify(userData));
           resetLoginButtonState();
           enterDashboard(userData);
-          showToast('Selamat datang kembali, ' + userData.nama + '!', 'success');
+          showToast('Selamat datang, ' + userData.nama + '!', 'success');
         } else {
           pesanLogin.textContent = (result && result.message) ? result.message : 'Email atau password salah.';
           pesanBox.classList.remove('hidden');
           resetLoginButtonState();
         }
       } catch (error) {
-        pesanLogin.textContent = 'Gagal terhubung ke server Google Apps Script. Periksa koneksi internet Anda.';
+        pesanLogin.textContent = 'Gagal terhubung ke server Google Apps Script.';
+        pesanHint.textContent = 'Pastikan koneksi internet aktif dan deployment Web App GAS diatur ke "Yang memiliki akses: Siapa saja (Anyone)".';
+        pesanHint.classList.remove('hidden');
         pesanBox.classList.remove('hidden');
         resetLoginButtonState();
       }
@@ -626,7 +640,17 @@
       document.getElementById('login-section').classList.add('hidden');
       document.getElementById('navbarAdmin').classList.remove('hidden');
       document.getElementById('dashboard-section').classList.remove('hidden');
-      document.getElementById('adminName').textContent = 'Halo, ' + (userData.nama || 'Admin');
+
+      const namaAdmin = userData.nama || 'Admin';
+      const roleAdmin = userData.role || 'Admin';
+
+      document.getElementById('adminName').textContent = 'Halo, ' + namaAdmin;
+      document.getElementById('adminNameSubtitle').textContent = `${namaAdmin} • Sewon, Bantul, Yogyakarta`;
+      const roleBadge = document.getElementById('adminRoleBadge');
+      if (roleBadge) {
+        roleBadge.textContent = roleAdmin;
+        roleBadge.classList.remove('hidden');
+      }
 
       if (window.lucide) {
         lucide.createIcons();
@@ -648,16 +672,17 @@
       document.getElementById('inputPassword').value = '';
       document.getElementById('pesanLoginBox').classList.add('hidden');
 
-      // Pastikan tombol login selalu siap dipakai kembali
       resetLoginButtonState();
       showToast('Anda telah keluar dari sesi admin.', 'info');
     }
 
     /**
-     * 2. NAVIGASI TAB SEKUNDER (RESERVASI, STOK, ARTIKEL)
+     * 2. MULTI-TAB NAVIGATION & REFRESH
      */
     function switchTab(tabName) {
+      activeTab = tabName;
       const tabs = ['reservasi', 'stok', 'artikel'];
+
       tabs.forEach(t => {
         const panel = document.getElementById('panel-' + t);
         const btn = document.getElementById('tab-btn-' + t);
@@ -678,33 +703,40 @@
       }
     }
 
+    function refreshActiveTabData() {
+      if (activeTab === 'reservasi') {
+        fetchDataReservasi(true);
+      } else if (activeTab === 'stok') {
+        fetchDataStok(true);
+      } else if (activeTab === 'artikel') {
+        fetchDataArtikel(true);
+      }
+    }
+
     /**
-     * 3. PENGAMBILAN & PEMETAAN DATA RESERVASI (BEBAS BUG HEADER & ZONA WAKTU)
+     * 3. TAB 1: AMBIL & KELOLA DATA RESERVASI
      */
     async function fetchDataReservasi(isManualRefresh = false) {
-      const refreshIcon = document.getElementById('refreshIcon');
+      const refreshIcon = document.getElementById('navRefreshIcon');
       if (refreshIcon) refreshIcon.classList.add('animate-spin');
 
       try {
-        const url = `${BASE_URL}?action=getReservasi&token=${encodeURIComponent(API_TOKEN)}`;
-        const response = await fetch(url);
-        const result = await response.json();
+        const result = await gasGetRequest('getReservasi');
 
         if (result && result.status === 'success' && Array.isArray(result.data)) {
-          // Normalisasi setiap baris agar tahan berbagai variasi header sheet
           allReservations = result.data.map((row, idx) => normalizeReservationRow(row, idx)).reverse();
           updateLastUpdatedTimestamp();
           updateStatisticsCards(allReservations);
           applyFilters();
 
           if (isManualRefresh) {
-            showToast('Data reservasi berhasil diperbarui.', 'success');
+            showToast('Data antrean reservasi berhasil diperbarui.', 'success');
           }
         } else {
           showToast('Gagal memuat data: ' + (result.message || 'Respons tidak valid'), 'error');
         }
       } catch (err) {
-        showToast('Terjadi kesalahan jaringan saat memuat antrean pasien.', 'error');
+        showToast('Gagal memuat antrean pasien: ' + err.message, 'error');
       } finally {
         if (refreshIcon) refreshIcon.classList.remove('animate-spin');
       }
@@ -730,18 +762,15 @@
         rawWa,
         waNormalized,
         rawTanggal,
-        dateISO: parsedDate.iso,         // YYYY-MM-DD lokal tanpa geser timezone
-        dateDisplay: parsedDate.display, // Format Indonesia: Senin, 2 Desember 2026
-        dayTag: parsedDate.dayTag,       // 'TODAY' | 'TOMORROW' | null
+        dateISO: parsedDate.iso,
+        dateDisplay: parsedDate.display,
+        dayTag: parsedDate.dayTag, // 'TODAY' | 'UPCOMING' | 'PAST' | null
         jam,
         keluhan,
         status
       };
     }
 
-    /**
-     * PARSING TANGGAL ANTI-GESER ZONA WAKTU (MENDUKUNG ISO & DD/MM/YYYY)
-     */
     function parseSheetDateSafe(rawVal) {
       if (!rawVal) {
         return { iso: '', display: '-', dayTag: null };
@@ -751,10 +780,8 @@
       const str = String(rawVal).trim();
 
       if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
-        // Format YYYY-MM-DD murni
         [year, month, day] = str.split('-').map(Number);
       } else if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
-        // Format ISO Timestamp dari Google Sheets (misal 2026-12-01T17:00:00.000Z)
         const dObj = new Date(str);
         if (!isNaN(dObj.getTime())) {
           year = dObj.getFullYear();
@@ -762,7 +789,6 @@
           day = dObj.getDate();
         }
       } else if (/^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}$/.test(str)) {
-        // Format DD/MM/YYYY atau DD-MM-YYYY
         const parts = str.split(/[\/\-]/).map(Number);
         day = parts[0];
         month = parts[1];
@@ -789,24 +815,21 @@
         year: 'numeric'
       });
 
-      // Cek apakah Hari Ini atau Besok
       const now = new Date();
       const todayLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const tomorrowLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
 
       let dayTag = null;
       if (localDate.getTime() === todayLocal.getTime()) {
         dayTag = 'TODAY';
-      } else if (localDate.getTime() === tomorrowLocal.getTime()) {
-        dayTag = 'TOMORROW';
+      } else if (localDate.getTime() > todayLocal.getTime()) {
+        dayTag = 'UPCOMING';
+      } else {
+        dayTag = 'PAST';
       }
 
       return { iso, display, dayTag };
     }
 
-    /**
-     * NORMALISASI NOMOR WHATSAPP & TEMPLATE PESAN KONFIRMASI RAMAH
-     */
     function normalizeWhatsAppNumber(rawPhone) {
       if (!rawPhone) return '';
       let digits = String(rawPhone).replace(/\D/g, '');
@@ -826,14 +849,15 @@
         `Assalamu'alaikum Mas/Bapak *${item.nama}*,`,
         `Kami dari *Rumah Bekam Monggang* mengonfirmasi reservasi terapi bekam Anda:`,
         ``,
+        `• *ID Reservasi:* ${item.id}`,
         `• *Tanggal:* ${item.dateDisplay}`,
         `• *Sesi Jam:* ${item.jam}`,
-        `• *Layanan/Keluhan:* ${item.keluhan}`,
+        `• *Keluhan/Layanan:* ${item.keluhan}`,
         ``,
         `Mohon pastikan sudah *makan ringan 1–2 jam sebelum terapi* agar kondisi tubuh tetap nyaman.`,
         ``,
-        `Lokasi Praktik (Monggang RT 37, Pendowoharjo, Sewon, Bantul):`,
-        `${GMAPS_URL}`,
+        `Alamat Praktik: Monggang RT 37, Pendowoharjo, Sewon, Bantul`,
+        `Google Maps: ${GMAPS_URL}`,
         ``,
         `Matursuwon, ditunggu kehadirannya tepat waktu nggih.`
       ].join('\n');
@@ -841,14 +865,11 @@
       return `https://wa.me/${item.waNormalized}?text=${encodeURIComponent(pesan)}`;
     }
 
-    /**
-     * 4. STATISTIK, FILTER & RENDER TABEL DESKTOP + KARTU MOBILE
-     */
     function updateStatisticsCards(list) {
       let total = list.length;
       let pending = 0;
-      let upcoming = 0;
       let selesai = 0;
+      let todayCount = 0;
 
       list.forEach(item => {
         const st = item.status.toLowerCase();
@@ -858,15 +879,15 @@
           pending++;
         }
 
-        if (item.dayTag === 'TODAY' || item.dayTag === 'TOMORROW') {
-          upcoming++;
+        if (item.dayTag === 'TODAY') {
+          todayCount++;
         }
       });
 
       document.getElementById('countTotal').textContent = total;
       document.getElementById('countPending').textContent = pending;
-      document.getElementById('countUpcoming').textContent = upcoming;
       document.getElementById('countSelesai').textContent = selesai;
+      document.getElementById('countToday').textContent = todayCount;
     }
 
     function applyFilters() {
@@ -875,21 +896,17 @@
       const waktuFilter = document.getElementById('filterWaktu')?.value || 'ALL';
 
       filteredReservations = allReservations.filter(item => {
-        // Filter keyword
         if (keyword) {
-          const hay = `${item.nama} ${item.rawWa} ${item.keluhan} ${item.id}`.toLowerCase();
+          const hay = `${item.id} ${item.nama} ${item.rawWa} ${item.keluhan}`.toLowerCase();
           if (!hay.includes(keyword)) return false;
         }
 
-        // Filter status
         const st = item.status.toLowerCase();
         if (statusFilter === 'PENDING' && !(st === 'pending' || st === 'menunggu konfirmasi')) return false;
-        if (statusFilter === 'DIKONFIRMASI' && st !== 'dikonfirmasi') return false;
         if (statusFilter === 'SELESAI' && st !== 'selesai') return false;
 
-        // Filter waktu
         if (waktuFilter === 'TODAY' && item.dayTag !== 'TODAY') return false;
-        if (waktuFilter === 'TOMORROW' && item.dayTag !== 'TOMORROW') return false;
+        if (waktuFilter === 'UPCOMING' && item.dayTag !== 'UPCOMING') return false;
 
         return true;
       });
@@ -917,8 +934,8 @@
       if (dayTag === 'TODAY') {
         return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-rose-100 text-rose-700 border border-rose-200 ml-1.5">Hari Ini</span>`;
       }
-      if (dayTag === 'TOMORROW') {
-        return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 border border-amber-200 ml-1.5">Besok</span>`;
+      if (dayTag === 'UPCOMING') {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-teal-100 text-brand-dark border border-teal-200 ml-1.5">Mendatang</span>`;
       }
       return '';
     }
@@ -930,7 +947,7 @@
       if (list.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="6" class="py-12 text-center text-slate-500">
+            <td colspan="7" class="py-12 text-center text-slate-500">
               <div class="flex flex-col items-center gap-2">
                 <i data-lucide="inbox" class="w-8 h-8 text-slate-300"></i>
                 <span class="font-semibold">Tidak ada data reservasi yang sesuai filter.</span>
@@ -949,7 +966,7 @@
                 <span>${escapeHtml(item.dateDisplay)}</span>
                 ${getDayTagBadgeHtml(item.dayTag)}
               </div>
-              <span class="text-[11px] text-slate-400 font-medium">${escapeHtml(item.id)}</span>
+              <span class="text-[11px] text-slate-400 font-semibold">${escapeHtml(item.id)}</span>
             </td>
             <td class="py-4 px-5 whitespace-nowrap">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">
@@ -957,14 +974,20 @@
                 ${escapeHtml(item.jam)}
               </span>
             </td>
-            <td class="py-4 px-5">
-              <div class="font-bold text-slate-900">${escapeHtml(item.nama)}</div>
-              <div class="text-xs text-slate-500 font-medium mt-0.5">${escapeHtml(item.rawWa || '-')}</div>
+            <td class="py-4 px-5 font-bold text-slate-900 whitespace-nowrap">
+              ${escapeHtml(item.nama)}
+            </td>
+            <td class="py-4 px-5 whitespace-nowrap">
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span>${escapeHtml(item.rawWa || 'Chat WA')}</span>
+              </a>
             </td>
             <td class="py-4 px-5 max-w-xs">
               <button type="button" onclick="openDetailModal(${idx})"
                 class="text-left text-xs sm:text-sm text-slate-700 hover:text-brand-dark line-clamp-2 font-medium cursor-pointer"
-                title="Klik untuk baca rincian lengkap">
+                title="Klik untuk melihat rincian lengkap">
                 ${escapeHtml(item.keluhan)}
               </button>
             </td>
@@ -972,18 +995,11 @@
               ${getStatusBadgeHtml(item.status)}
             </td>
             <td class="py-4 px-5 whitespace-nowrap text-right">
-              <div class="inline-flex items-center gap-2">
-                <button type="button" onclick="openDetailModal(${idx})"
-                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer">
-                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                  <span>Detail</span>
-                </button>
-                <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors">
-                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-                  <span>Konfirmasi WA</span>
-                </a>
-              </div>
+              <button type="button" onclick="openDetailModal(${idx})"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                <span>Detail</span>
+              </button>
             </td>
           </tr>
         `;
@@ -1007,10 +1023,10 @@
         const waUrl = buildWhatsAppConfirmUrl(item);
         return `
           <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-card space-y-3.5">
-            <!-- Top Row: Tanggal + Tag + Status -->
             <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
-                <div class="text-xs font-extrabold text-brand-dark flex items-center flex-wrap gap-y-1">
+                <span class="text-[11px] font-bold text-slate-400 block">${escapeHtml(item.id)}</span>
+                <div class="text-xs font-extrabold text-brand-dark flex items-center flex-wrap gap-y-1 mt-0.5">
                   <span>${escapeHtml(item.dateDisplay)}</span>
                   ${getDayTagBadgeHtml(item.dayTag)}
                 </div>
@@ -1024,7 +1040,6 @@
               </div>
             </div>
 
-            <!-- Middle: Nama, WA & Keluhan -->
             <div class="space-y-2">
               <div class="flex items-center justify-between">
                 <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(item.nama)}</h3>
@@ -1036,12 +1051,11 @@
               </div>
             </div>
 
-            <!-- Bottom Actions -->
             <div class="grid grid-cols-2 gap-2.5 pt-1">
               <button type="button" onclick="openDetailModal(${idx})"
                 class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors cursor-pointer">
                 <i data-lucide="eye" class="w-4 h-4"></i>
-                <span>Detail &amp; Status</span>
+                <span>Detail Pasien</span>
               </button>
               <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors">
@@ -1055,13 +1069,11 @@
     }
 
     /**
-     * 5. MODAL DETAIL PASIEN & UPDATE STATUS
+     * 4. MODAL DETAIL PASIEN
      */
     function openDetailModal(filteredIdx) {
       const item = filteredReservations[filteredIdx];
       if (!item) return;
-
-      activeDetailRecord = item;
 
       document.getElementById('modalResvId').textContent = `ID: ${item.id}`;
       document.getElementById('modalPatientName').textContent = item.nama;
@@ -1070,7 +1082,7 @@
       document.getElementById('modalTanggal').textContent = item.dateDisplay;
       document.getElementById('modalJam').textContent = item.jam;
       document.getElementById('modalKeluhan').textContent = item.keluhan;
-      document.getElementById('modalCurrentStatusBadge').innerHTML = getStatusBadgeHtml(item.status);
+      document.getElementById('modalStatusBadge').innerHTML = getStatusBadgeHtml(item.status);
       document.getElementById('modalBtnWa').setAttribute('href', buildWhatsAppConfirmUrl(item));
 
       const modal = document.getElementById('detailModal');
@@ -1086,7 +1098,6 @@
       const modal = document.getElementById('detailModal');
       modal.classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
-      activeDetailRecord = null;
     }
 
     document.getElementById('detailModal')?.addEventListener('click', (e) => {
@@ -1096,126 +1107,145 @@
       if (e.key === 'Escape') closeDetailModal();
     });
 
-    async function updateReservationStatus(statusBaru) {
-      if (!activeDetailRecord) return;
-
-      const targetId = activeDetailRecord.id;
-      showToast(`Menyimpan perubahan status ke "${statusBaru}"...`, 'info');
-
-      try {
-        const response = await fetch(BASE_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'updateStatus',
-            id: targetId,
-            status: statusBaru
-          })
-        });
-
-        const result = await response.json();
-
-        if (result && result.status === 'success') {
-          // Perbarui state lokal langsung
-          activeDetailRecord.status = statusBaru;
-          document.getElementById('modalCurrentStatusBadge').innerHTML = getStatusBadgeHtml(statusBaru);
-          updateStatisticsCards(allReservations);
-          applyFilters();
-          showToast(`Status pasien berhasil diubah menjadi "${statusBaru}".`, 'success');
-        } else {
-          const msg = (result && result.message) ? result.message : '';
-          if (msg.toLowerCase().includes('action post tidak dikenali')) {
-            showToast('Info: Backend Code.gs belum memiliki handler action "updateStatus". Silakan tambahkan blok updateStatus di Code.gs agar tersimpan permanen ke Sheet.', 'warning');
-          } else {
-            showToast('Gagal mengubah status: ' + (msg || 'Respons tidak dikenal'), 'error');
-          }
-        }
-      } catch (err) {
-        showToast('Gagal terhubung ke server saat mengubah status.', 'error');
-      }
-    }
-
     /**
-     * 6. TAB SEKUNDER: DATA STOK & ARTIKEL EDUKASI
+     * 5. TAB 2: STOK PERLENGKAPAN (?action=getStok&token=aji)
      */
     async function fetchDataStok(isManual = false) {
       const container = document.getElementById('stokContent');
-      container.innerHTML = `<p class="text-sm text-slate-500 py-8 text-center">Memuat data stok perlengkapan...</p>`;
+      const refreshIcon = document.getElementById('navRefreshIcon');
+      if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+      container.innerHTML = `<p class="text-sm text-slate-500 py-10 text-center">Memuat data stok perlengkapan...</p>`;
 
       try {
-        const res = await fetch(`${BASE_URL}?action=getStok&token=${encodeURIComponent(API_TOKEN)}`);
-        const result = await res.json();
+        const result = await gasGetRequest('getStok');
 
         if (result && result.status === 'success' && Array.isArray(result.data)) {
           stokLoaded = true;
+          updateLastUpdatedTimestamp();
+
           if (result.data.length === 0) {
-            container.innerHTML = `<p class="text-sm text-slate-500 py-8 text-center">Belum ada data pada sheet Stok_Barang.</p>`;
+            container.innerHTML = `
+              <div class="py-12 text-center text-slate-500 space-y-2">
+                <i data-lucide="package-open" class="w-10 h-10 text-slate-300 mx-auto"></i>
+                <p class="text-sm font-semibold">Belum ada data pada tab Stok_Barang di Google Spreadsheet.</p>
+              </div>`;
+            if (window.lucide) lucide.createIcons();
             return;
           }
 
           const headers = Object.keys(result.data[0]);
           container.innerHTML = `
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
-                  ${headers.map(h => `<th class="py-3 px-4 font-bold border-b border-slate-200">${escapeHtml(h)}</th>`).join('')}
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${result.data.map(row => `
-                  <tr class="hover:bg-slate-50">
-                    ${headers.map(h => `<td class="py-3 px-4 text-slate-700 font-medium">${escapeHtml(row[h] ?? '-')}</td>`).join('')}
+            <div class="overflow-x-auto rounded-2xl border border-slate-200/80">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-brand-dark text-white text-xs uppercase tracking-wider">
+                    ${headers.map(h => `<th class="py-3.5 px-4 font-bold">${escapeHtml(h)}</th>`).join('')}
+                    <th class="py-3.5 px-4 font-bold">Kondisi</th>
                   </tr>
-                `).join('')}
-              </tbody>
-            </table>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${result.data.map(row => {
+                    const isLowStock = detectLowStock(row);
+                    return `
+                      <tr class="${isLowStock ? 'bg-amber-50/80 hover:bg-amber-100/70' : 'hover:bg-slate-50'} transition-colors">
+                        ${headers.map(h => `<td class="py-3.5 px-4 text-slate-800 font-medium">${escapeHtml(row[h] ?? '-')}</td>`).join('')}
+                        <td class="py-3.5 px-4 whitespace-nowrap">
+                          ${isLowStock
+                            ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200"><i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>Stok Menipis</span>`
+                            : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Aman</span>`
+                          }
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
           `;
-          if (isManual) showToast('Data stok berhasil diperbarui.', 'success');
+
+          if (window.lucide) lucide.createIcons();
+          if (isManual) showToast('Data stok perlengkapan berhasil diperbarui.', 'success');
         } else {
-          container.innerHTML = `<p class="text-sm text-rose-600 py-6 text-center">Gagal memuat stok: ${escapeHtml(result.message || 'Error')}</p>`;
+          container.innerHTML = `<p class="text-sm text-rose-600 py-8 text-center font-semibold">Gagal memuat stok: ${escapeHtml(result.message || 'Tab Stok_Barang belum tersedia')}</p>`;
         }
       } catch (e) {
-        container.innerHTML = `<p class="text-sm text-rose-600 py-6 text-center">Koneksi gagal saat mengambil data stok.</p>`;
+        container.innerHTML = `<p class="text-sm text-rose-600 py-8 text-center font-semibold">Gagal terhubung ke server saat memuat stok.</p>`;
+      } finally {
+        if (refreshIcon) refreshIcon.classList.remove('animate-spin');
       }
     }
 
+    function detectLowStock(row) {
+      const jumlahRaw = row.Stok ?? row.stok ?? row.Jumlah ?? row.jumlah ?? row.Qty ?? row.qty ?? row.Sisa ?? row.sisa;
+      const minRaw = row.Minimal ?? row.minimal ?? row.Min_Stok ?? row.min_stok ?? 5;
+      if (jumlahRaw !== undefined && jumlahRaw !== '') {
+        const num = Number(jumlahRaw);
+        const minNum = Number(minRaw) || 5;
+        if (!isNaN(num) && num <= minNum) return true;
+      }
+      return false;
+    }
+
+    /**
+     * 6. TAB 3: DAFTAR ARTIKEL EDUKASI (?action=getArtikel&token=aji)
+     */
     async function fetchDataArtikel(isManual = false) {
       const container = document.getElementById('artikelContent');
-      container.innerHTML = `<p class="text-sm text-slate-500 py-8 text-center">Memuat daftar artikel edukasi...</p>`;
+      const refreshIcon = document.getElementById('navRefreshIcon');
+      if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+      container.innerHTML = `<p class="text-sm text-slate-500 py-10 text-center">Memuat daftar artikel edukasi...</p>`;
 
       try {
-        const res = await fetch(`${BASE_URL}?action=getArtikel&token=${encodeURIComponent(API_TOKEN)}`);
-        const result = await res.json();
+        const result = await gasGetRequest('getArtikel');
 
         if (result && result.status === 'success' && Array.isArray(result.data)) {
           artikelLoaded = true;
+          updateLastUpdatedTimestamp();
+
           if (result.data.length === 0) {
-            container.innerHTML = `<p class="text-sm text-slate-500 py-8 text-center">Belum ada artikel pada sheet Artikel.</p>`;
+            container.innerHTML = `
+              <div class="py-12 text-center text-slate-500 space-y-2">
+                <i data-lucide="file-text" class="w-10 h-10 text-slate-300 mx-auto"></i>
+                <p class="text-sm font-semibold">Belum ada artikel pada tab Artikel di Google Spreadsheet.</p>
+              </div>`;
+            if (window.lucide) lucide.createIcons();
             return;
           }
 
-          container.innerHTML = result.data.map((row, i) => {
-            const judul = row.Judul || row.judul || row.Title || `Artikel #${i + 1}`;
-            const kategori = row.Kategori || row.kategori || 'Edukasi';
-            const ringkasan = row.Ringkasan || row.ringkasan || row.Isi_Artikel || row.Isi || '-';
-            return `
-              <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-brand-light text-brand-dark text-xs font-bold border border-teal-200">${escapeHtml(kategori)}</span>
-                  <span class="text-xs text-slate-400 font-medium">${escapeHtml(row.ID_Artikel || '')}</span>
-                </div>
-                <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(judul)}</h3>
-                <p class="text-xs sm:text-sm text-slate-600 line-clamp-2">${escapeHtml(ringkasan)}</p>
-              </div>
-            `;
-          }).join('');
+          container.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${result.data.map((row, i) => {
+                const judul = row.Judul || row.judul || row.Title || `Artikel #${i + 1}`;
+                const kategori = row.Kategori || row.kategori || 'Edukasi Kesehatan';
+                const ringkasan = row.Ringkasan || row.ringkasan || row.Isi_Artikel || row.Isi || row.Konten || '-';
+                const idArt = row.ID_Artikel || row.ID || `#${i + 1}`;
+                return `
+                  <article class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-brand-primary/40 transition-all space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full bg-brand-light text-brand-dark text-xs font-bold border border-teal-200">
+                        ${escapeHtml(kategori)}
+                      </span>
+                      <span class="text-xs text-slate-400 font-semibold">${escapeHtml(idArt)}</span>
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900 leading-snug">${escapeHtml(judul)}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">${escapeHtml(ringkasan)}</p>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `;
 
-          if (isManual) showToast('Daftar artikel berhasil diperbarui.', 'success');
+          if (window.lucide) lucide.createIcons();
+          if (isManual) showToast('Daftar artikel edukasi berhasil diperbarui.', 'success');
         } else {
-          container.innerHTML = `<p class="text-sm text-rose-600 py-6 text-center">Gagal memuat artikel: ${escapeHtml(result.message || 'Error')}</p>`;
+          container.innerHTML = `<p class="text-sm text-rose-600 py-8 text-center font-semibold">Gagal memuat artikel: ${escapeHtml(result.message || 'Tab Artikel belum tersedia')}</p>`;
         }
       } catch (e) {
-        container.innerHTML = `<p class="text-sm text-rose-600 py-6 text-center">Koneksi gagal saat mengambil artikel.</p>`;
+        container.innerHTML = `<p class="text-sm text-rose-600 py-8 text-center font-semibold">Gagal terhubung ke server saat memuat artikel.</p>`;
+      } finally {
+        if (refreshIcon) refreshIcon.classList.remove('animate-spin');
       }
     }
 
@@ -1258,7 +1288,7 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         box.classList.add('hidden');
-      }, 5000);
+      }, 4500);
     }
   </script>
 </body>
