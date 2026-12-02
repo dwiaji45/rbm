@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rumahbekammonggang.my.id/sitemap.xml
+bisa tidak? kan sudah saya custom
