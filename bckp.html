@@ -768,11 +768,22 @@
             </div>
             <p id="hc-status" class="text-xs font-semibold text-slate-500 min-h-[1.25rem]" aria-live="polite"></p>
 
-            <div>
-              <label for="hc-km" class="block text-sm font-bold text-slate-800 mb-2">Jarak dari Monggang (km, sekali jalan)</label>
-              <input type="number" id="hc-km" min="0" max="60" step="0.5" inputmode="decimal" placeholder="Contoh: 7.5"
-                class="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-300 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-primary" />
-              <p class="text-[11px] text-slate-500 mt-1.5">Terisi otomatis setelah memilih kelurahan (jarak lewat jalan dari titik tengah wilayah, toleransi sekitar 1–2 km). Anda bisa mengubahnya manual.</p>
+            <div class="rounded-2xl bg-white border border-slate-200 p-4">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">Perkiraan jarak dari Monggang</span>
+                  <span id="hc-km-display" class="block text-2xl font-extrabold text-brand-dark mt-0.5">-</span>
+                </div>
+                <button type="button" id="hc-retry" class="hidden px-3.5 py-2 rounded-xl bg-brand-light hover:bg-teal-100 text-brand-dark text-xs font-bold cursor-pointer">Hitung ulang</button>
+              </div>
+              <details class="mt-3">
+                <summary class="cursor-pointer text-xs font-semibold text-slate-500 hover:text-brand-dark">Jarak kurang pas? Koreksi (opsional)</summary>
+                <div class="mt-2">
+                  <label for="hc-km" class="block text-xs font-bold text-slate-700 mb-1.5">Jarak sekali jalan (km)</label>
+                  <input type="number" id="hc-km" min="0" max="60" step="0.5" inputmode="decimal" placeholder="Contoh: 7.5"
+                    class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-300 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-primary" />
+                </div>
+              </details>
             </div>
 
             <div>
@@ -1243,9 +1254,21 @@
       minFee: 10000,                   // ongkos minimum (Rp)
       roundTo: 1000,                   // pembulatan ke atas (Rp)
       roadFactor: 1.3,                 // cadangan: garis lurus x 1,3 jika rute jalan gagal
-      maxKmAuto: 25,                   // di atas ini tampilkan catatan konfirmasi admin
-      apiWilayah: "https://emsifa.github.io/api-wilayah-indonesia/api"
+      maxKmAuto: 25                    // di atas ini tampilkan catatan konfirmasi admin
     };
+
+    // Titik tengah kab/kota (cadangan terakhir bila pencarian lokasi gagal), sumber: cahyadsn/wilayah
+    const KAB_CENTER = {
+      "3401": [-7.857809, 110.159161],
+      "3402": [-7.886190, 110.327838],
+      "3403": [-7.964080, 110.601538],
+      "3404": [-7.716547, 110.355773],
+      "3471": [-7.799905, 110.391371]
+    };
+
+    // Data wilayah DI Yogyakarta (sumber: BPS via edwardsamuel/Wilayah-Administratif-Indonesia)
+    // Format: { kodeKab: { n: nama, k: { kodeKec: { n: nama, v: [[kodeKel, nama], ...] } } } }
+    const WILAYAH_DIY = {"3401":{"n":"KABUPATEN KULON PROGO","k":{"3401010":{"n":"TEMON","v":[["3401010001","JANGKARAN"],["3401010002","SINDUTAN"],["3401010003","PALIHAN"],["3401010004","GLAGAH"],["3401010005","KALI DENGEN"],["3401010006","PLUMBON"],["3401010007","KEDUNDANG"],["3401010010","KALIGINTUNG"],["3401010011","TEMON WETAN"],["3401010012","TEMON KULON"],["3401010013","KEBONREJO"],["3401010014","JANTEN"],["3401010015","KARANG WULUH"]]},"3401020":{"n":"WATES","v":[["3401020001","KARANG WUNI"],["3401020002","SOGAN"],["3401020003","KULWARU"],["3401020004","NGESTIHARJO"],["3401020005","TRIHARJO"],["3401020006","BENDUNGAN"],["3401020007","GIRI PENI"],["3401020008","WATES"]]},"3401030":{"n":"PANJATAN","v":[["3401030001","GARONGAN"],["3401030004","KANOMAN"],["3401030005","DEPOK"],["3401030006","BOJONG"],["3401030007","TAYUBAN"],["3401030008","GOTAKAN"],["3401030009","PANJATAN"],["3401030011","KREMBANGAN"]]},"3401040":{"n":"GALUR","v":[["3401040001","KARANG SEWU"],["3401040002","BANARAN"],["3401040003","KRANGGAN"],["3401040004","NOMPOREJO"],["3401040005","BROSOT"],["3401040006","PANDOWAN"],["3401040007","TIRTA RAHAYU"]]},"3401050":{"n":"LENDAH","v":[["3401050001","WAHYUHARJO"],["3401050002","BUMIREJO"],["3401050003","JATIREJO"],["3401050004","SIDOREJO"],["3401050005","GULUREJO"],["3401050006","NGENTAKREJO"]]},"3401060":{"n":"SENTOLO","v":[["3401060001","DEMANGREJO"],["3401060002","SRIKAYANGAN"],["3401060003","TUKSONO"],["3401060004","SALAMREJO"],["3401060005","SUKORENO"],["3401060006","KALIAGUNG"],["3401060007","SENTOLO"],["3401060008","BANGUNCIPTO"]]},"3401070":{"n":"PENGASIH","v":[["3401070001","TAWANGSARI"],["3401070002","KARANGSARI"],["3401070003","KEDUNGSARI"],["3401070004","MARGOSARI"],["3401070005","PENGASIH"],["3401070006","SENDANGSARI"],["3401070007","SIDOMULYO"]]},"3401080":{"n":"KOKAP","v":[["3401080001","HARGOMULYO"],["3401080002","HARGOREJO"],["3401080003","HARGOWILIS"],["3401080004","KALIREJO"],["3401080005","HARGOTIRTO"]]},"3401090":{"n":"GIRIMULYO","v":[["3401090001","JATIMULYO"],["3401090002","GIRIPURWO"],["3401090003","PENDOWOREJO"],["3401090004","PURWOSARI"]]},"3401100":{"n":"NANGGULAN","v":[["3401100001","BANYUROTO"],["3401100002","DONOMULYO"],["3401100003","WIJIMULYO"],["3401100004","TANJUNGHARJO"],["3401100005","JATI SARONO"],["3401100006","KEMBANG"]]},"3401110":{"n":"KALIBAWANG","v":[["3401110001","BANJARARUM"],["3401110002","BANJARASRI"],["3401110003","BANJARHARJO"],["3401110004","BANJAROYO"]]},"3401120":{"n":"SAMIGALUH","v":[["3401120001","KEBON HARJO"],["3401120002","BANJARSARI"],["3401120003","PURWOHARJO"],["3401120004","SIDOHARJO"],["3401120005","GERBOSARI"],["3401120006","NGARGOSARI"],["3401120007","PAGERHARJO"]]}}},"3402":{"n":"KABUPATEN BANTUL","k":{"3402010":{"n":"SRANDAKAN","v":[["3402010001","PONCOSARI"],["3402010002","TRIMURTI"]]},"3402020":{"n":"SANDEN","v":[["3402020001","GADINGSARI"],["3402020002","GADINGHARJO"],["3402020003","SRIGADING"],["3402020004","MURTIGADING"]]},"3402030":{"n":"KRETEK","v":[["3402030001","TIRTOHARGO"],["3402030002","PARANGTRITIS"],["3402030003","DONOTIRTO"],["3402030004","TIRTOSARI"],["3402030005","TIRTOMULYO"]]},"3402040":{"n":"PUNDONG","v":[["3402040001","SELOHARJO"],["3402040002","PANJANGREJO"],["3402040003","SRIHARDONO"]]},"3402050":{"n":"BAMBANG LIPURO","v":[["3402050001","SIDOMULYO"],["3402050002","MULYODADI"],["3402050003","SUMBERMULYO"]]},"3402060":{"n":"PANDAK","v":[["3402060001","CATURHARJO"],["3402060002","TRIHARJO"],["3402060003","GILANGHARJO"],["3402060004","WIJIREJO"]]},"3402070":{"n":"BANTUL","v":[["3402070001","PALBAPANG"],["3402070002","RINGIN HARJO"],["3402070003","BANTUL"],["3402070004","TRIRENGGO"],["3402070005","SABDODADI"]]},"3402080":{"n":"JETIS","v":[["3402080001","PATALAN"],["3402080002","CANDEN"],["3402080003","SUMBER AGUNG"],["3402080004","TRIMULYO"]]},"3402090":{"n":"IMOGIRI","v":[["3402090001","SELOPAMIORO"],["3402090002","SRIHARJO"],["3402090003","KEBON AGUNG"],["3402090004","KARANG TENGAH"],["3402090005","GIRIREJO"],["3402090006","KARANGTALUN"],["3402090007","IMOGIRI"],["3402090008","WUKIRSARI"]]},"3402100":{"n":"DLINGO","v":[["3402100001","MANGUNAN"],["3402100003","DLINGO"],["3402100005","JATIMULYO"],["3402100006","TERONG"]]},"3402110":{"n":"PLERET","v":[["3402110001","WONOKROMO"],["3402110003","SEGOROYOSO"],["3402110004","BAWURAN"],["3402110005","WONOLELO"]]},"3402120":{"n":"PIYUNGAN","v":[["3402120001","SITIMULYO"],["3402120002","SRIMULYO"],["3402120003","SRIMARTANI"]]},"3402130":{"n":"BANGUNTAPAN","v":[["3402130001","TAMANAN"],["3402130002","JAGALAN"],["3402130003","SINGOSAREN"],["3402130004","WIROKERTEN"],["3402130005","JAMBIDAN"],["3402130006","POTORONO"],["3402130007","BATURETNO"],["3402130008","BANGUNTAPAN"]]},"3402140":{"n":"SEWON","v":[["3402140001","PENDOWOHARJO"],["3402140002","TIMBULHARJO"],["3402140003","BANGUNHARJO"],["3402140004","PANGGUNGHARJO"]]},"3402150":{"n":"KASIHAN","v":[["3402150001","BANGUNJIWO"],["3402150002","TIRTONIRMOLO"],["3402150003","TAMANTIRTO"],["3402150004","NGESTIHARJO"]]},"3402160":{"n":"PAJANGAN","v":[["3402160001","TRIWIDADI"],["3402160002","SENDANGSARI"],["3402160003","GUWOSARI"]]},"3402170":{"n":"SEDAYU","v":[["3402170001","ARGODADI"],["3402170002","ARGOREJO"],["3402170003","ARGOSARI"],["3402170004","ARGOMULYO"]]}}},"3403":{"n":"KABUPATEN GUNUNG KIDUL","k":{"3403010":{"n":"PANGGANG","v":[["3403010006","GIRIHARJO"],["3403010007","GIRIWUNGU"],["3403010008","GIRIMULYO"],["3403010009","GIRIKARTO"],["3403010010","GIRISEKAR"],["3403010011","GIRISUKO"]]},"3403011":{"n":"PURWOSARI","v":[["3403011001","GIRIJATI"],["3403011002","GIRIASIH"],["3403011003","GIRICAHYO"],["3403011004","GIRIPURWO"],["3403011005","GIRITIRTO"]]},"3403020":{"n":"PALIYAN","v":[["3403020001","KARANG DUWET"],["3403020002","KARANG ASEM"],["3403020003","MULUSAN"],["3403020004","GIRING"],["3403020005","SODO"],["3403020006","PAMPANG"],["3403020007","GROGOL"]]},"3403030":{"n":"SAPTO SARI","v":[["3403030001","KRAMBIL SAWIT"],["3403030002","KANIGORO"],["3403030003","PLANJAN"],["3403030004","MONGGOL"],["3403030006","NGLORA"],["3403030007","JETIS"]]},"3403040":{"n":"TEPUS","v":[["3403040005","SIDOHARJO"],["3403040007","PURWODADI"],["3403040008","GIRIPANGGUNG"]]},"3403041":{"n":"TANJUNGSARI","v":[["3403041001","KEMADANG"],["3403041002","KEMIRI"],["3403041003","BANJAREJO"],["3403041004","NGESTIREJO"],["3403041005","HARGOSARI"]]},"3403050":{"n":"RONGKOP","v":[["3403050007","MELIKAN"],["3403050010","BOHOL"],["3403050011","PRINGOMBO"],["3403050012","BOTODAYAKAN"],["3403050013","PETIR"],["3403050014","SEMUGIH"],["3403050015","KARANGWUNI"],["3403050016","PUCANGANOM"]]},"3403051":{"n":"GIRISUBO","v":[["3403051001","BALONG"],["3403051002","JEPITU"],["3403051003","KARANGAWEN"],["3403051004","TILENG"],["3403051005","NGLINDUR"],["3403051008","SONGBANYU"]]},"3403060":{"n":"SEMANU","v":[["3403060001","PACAREJO"],["3403060002","CANDIREJO"],["3403060003","DADAPAYU"],["3403060004","NGEPOSARI"],["3403060005","SEMANU"]]},"3403070":{"n":"PONJONG","v":[["3403070001","GOMBANG"],["3403070002","SIDOREJO"],["3403070003","BEDOYO"],["3403070004","KARANG ASEM"],["3403070005","PONJONG"],["3403070006","GENJAHAN"],["3403070007","SUMBER GIRI"],["3403070009","TAMBAKROMO"],["3403070010","SAWAHAN"],["3403070011","UMBUL REJO"]]},"3403080":{"n":"KARANGMOJO","v":[["3403080001","BENDUNGAN"],["3403080002","BEJIHARJO"],["3403080003","WILADEG"],["3403080004","KELOR"],["3403080005","NGIPAK"],["3403080006","KARANGMOJO"],["3403080007","GEDANG REJO"],["3403080008","NGAWIS"],["3403080009","JATI AYU"]]},"3403090":{"n":"WONOSARI","v":[["3403090002","MULO"],["3403090004","WARENG"],["3403090005","PULUTAN"],["3403090006","SIRAMAN"],["3403090007","KARANG REJEK"],["3403090008","BALEHARJO"],["3403090009","SELANG"],["3403090010","WONOSARI"],["3403090012","PIYAMAN"],["3403090013","KARANG TENGAH"],["3403090014","GARI"]]},"3403100":{"n":"PLAYEN","v":[["3403100001","BANYUSOCO"],["3403100002","PLEMBUTAN"],["3403100003","BLEBERAN"],["3403100004","GETAS"],["3403100005","DENGOK"],["3403100007","PLAYEN"],["3403100008","NGAWU"],["3403100009","BANDUNG"],["3403100010","LOGANDENG"],["3403100011","GADING"],["3403100012","BANARAN"],["3403100013","NGLERI"]]},"3403110":{"n":"PATUK","v":[["3403110001","SEMOYO"],["3403110002","PENGKOK"],["3403110003","BEJI"],["3403110005","NGLEGI"],["3403110006","PUTAT"],["3403110007","SALAM"],["3403110008","PATUK"],["3403110009","NGORO ORO"],["3403110010","NGLANGGERAN"],["3403110011","TERBAH"]]},"3403120":{"n":"GEDANG SARI","v":[["3403120001","NGALANG"],["3403120002","HARGO MULYO"],["3403120004","TEGALREJO"],["3403120005","WATU GAJAH"],["3403120006","SAMPANG"]]},"3403130":{"n":"NGLIPAR","v":[["3403130001","KEDUNG KERIS"],["3403130002","NGLIPAR"],["3403130003","PENGKOL"],["3403130004","KEDUNGPOH"],["3403130005","KATONGAN"],["3403130006","PILANG REJO"],["3403130007","NATAH"]]},"3403140":{"n":"NGAWEN","v":[["3403140001","WATU SIGAR"],["3403140002","BEJI"],["3403140003","KAMPUNG"],["3403140004","JURANG JERO"],["3403140005","SAMBIREJO"],["3403140006","TANCEP"]]},"3403150":{"n":"SEMIN","v":[["3403150001","KALITEKUK"],["3403150002","KEMEJING"],["3403150003","SEMIN"],["3403150004","PUNDUNG SARI"],["3403150005","KARANG SARI"],["3403150006","REJOSARI"],["3403150007","BULUREJO"],["3403150009","SUMBERREJO"],["3403150010","CANDI REJO"]]}}},"3404":{"n":"KABUPATEN SLEMAN","k":{"3404010":{"n":"MOYUDAN","v":[["3404010001","SUMBERRAHAYU"],["3404010002","SUMBERSARI"],["3404010003","SUMBER AGUNG"],["3404010004","SUMBERARUM"]]},"3404020":{"n":"MINGGIR","v":[["3404020001","SENDANG MULYO"],["3404020002","SENDANG ARUM"],["3404020003","SENDANG REJO"],["3404020004","SENDANGSARI"],["3404020005","SENDANGAGUNG"]]},"3404030":{"n":"SEYEGAN","v":[["3404030001","MARGOLUWIH"],["3404030002","MARGODADI"],["3404030003","MARGOMULYO"],["3404030004","MARGOAGUNG"],["3404030005","MARGOKATON"]]},"3404040":{"n":"GODEAN","v":[["3404040001","SIDOREJO"],["3404040002","SIDOLUHUR"],["3404040003","SIDOMULYO"],["3404040004","SIDOAGUNG"],["3404040005","SIDOKARTO"],["3404040006","SIDOARUM"],["3404040007","SIDOMOYO"]]},"3404050":{"n":"GAMPING","v":[["3404050001","BALECATUR"],["3404050002","AMBARKETAWANG"],["3404050003","BANYURADEN"],["3404050004","NOGOTIRTO"],["3404050005","TRIHANGGO"]]},"3404060":{"n":"MLATI","v":[["3404060001","TIRTOADI"],["3404060002","SUMBERADI"],["3404060003","TLOGOADI"],["3404060004","SENDANGADI"],["3404060005","SINDUADI"]]},"3404070":{"n":"DEPOK","v":[["3404070001","CATUR TUNGGAL"],["3404070002","MAGUWOHARJO"],["3404070003","CONDONG CATUR"]]},"3404080":{"n":"BERBAH","v":[["3404080001","SENDANG TIRTO"],["3404080002","TEGAL TIRTO"],["3404080003","JOGO TIRTO"],["3404080004","KALI TIRTO"]]},"3404090":{"n":"PRAMBANAN","v":[["3404090001","SUMBER HARJO"],["3404090002","WUKIR HARJO"],["3404090003","GAYAM HARJO"],["3404090004","SAMBI REJO"],["3404090005","MADU REJO"],["3404090006","BOKO HARJO"]]},"3404100":{"n":"KALASAN","v":[["3404100001","PURWO MARTANI"],["3404100002","TIRTO MARTANI"],["3404100003","TAMAN MARTANI"],["3404100004","SELO MARTANI"]]},"3404110":{"n":"NGEMPLAK","v":[["3404110001","WEDOMARTANI"],["3404110002","UMBULMARTANI"],["3404110003","WIDODO MARTANI"],["3404110004","BIMO MARTANI"],["3404110005","SINDUMARTANI"]]},"3404120":{"n":"NGAGLIK","v":[["3404120001","SARI HARJO"],["3404120002","SINDUHARJO"],["3404120003","MINOMARTANI"],["3404120004","SUKO HARJO"],["3404120005","SARDONOHARJO"],["3404120006","DONOHARJO"]]},"3404130":{"n":"SLEMAN","v":[["3404130001","CATUR HARJO"],["3404130002","TRIHARJO"],["3404130003","TRIDADI"],["3404130004","PANDOWO HARJO"],["3404130005","TRI MULYO"]]},"3404140":{"n":"TEMPEL","v":[["3404140001","BANYU REJO"],["3404140002","TAMBAK REJO"],["3404140003","SUMBER REJO"],["3404140004","PONDOK REJO"],["3404140005","MORO REJO"],["3404140006","MARGO REJO"],["3404140007","LUMBUNG REJO"],["3404140008","MERDIKO REJO"]]},"3404150":{"n":"TURI","v":[["3404150001","BANGUN KERTO"],["3404150002","DONOKERTO"],["3404150003","GIRI KERTO"],["3404150004","WONO KERTO"]]},"3404160":{"n":"PAKEM","v":[["3404160001","PURWO BINANGUN"],["3404160002","CANDI BINANGUN"],["3404160003","HARJO BINANGUN"],["3404160004","PAKEM BINANGUN"],["3404160005","HARGO BINANGUN"]]},"3404170":{"n":"CANGKRINGAN","v":[["3404170001","WUKIR SARI"],["3404170002","ARGO MULYO"],["3404170003","GLAGAH HARJO"],["3404170004","KEPUH HARJO"],["3404170005","UMBUL HARJO"]]}}},"3471":{"n":"KOTA YOGYAKARTA","k":{"3471010":{"n":"MANTRIJERON","v":[["3471010001","GEDONGKIWO"],["3471010002","SURYODININGRATAN"],["3471010003","MANTRIJERON"]]},"3471020":{"n":"KRATON","v":[["3471020001","PATEHAN"],["3471020002","PANEMBAHAN"],["3471020003","KADIPATEN"]]},"3471030":{"n":"MERGANGSAN","v":[["3471030001","BRONTOKUSUMAN"],["3471030002","KEPARAKAN"],["3471030003","WIROGUNAN"]]},"3471040":{"n":"UMBULHARJO","v":[["3471040001","GIWANGAN"],["3471040002","SOROSUTAN"],["3471040003","PANDEYAN"],["3471040004","WARUNGBOTO"],["3471040005","TAHUNAN"],["3471040006","MUJA MUJU"],["3471040007","SEMAKI"]]},"3471050":{"n":"KOTAGEDE","v":[["3471050001","PRENGGAN"],["3471050002","PURBAYAN"],["3471050003","REJOWINANGUN"]]},"3471060":{"n":"GONDOKUSUMAN","v":[["3471060001","BACIRO"],["3471060002","DEMANGAN"],["3471060003","KLITREN"],["3471060004","KOTABARU"],["3471060005","TERBAN"]]},"3471070":{"n":"DANUREJAN","v":[["3471070001","SURYATMAJAN"],["3471070002","TEGAL PANGGUNG"],["3471070003","BAUSASRAN"]]},"3471080":{"n":"PAKUALAMAN","v":[["3471080001","PURWO KINANTI"]]},"3471090":{"n":"GONDOMANAN","v":[["3471090001","PRAWIRODIRJAN"],["3471090002","NGUPASAN"]]},"3471100":{"n":"NGAMPILAN","v":[["3471100001","NOTOPRAJAN"],["3471100002","NGAMPILAN"]]},"3471110":{"n":"WIROBRAJAN","v":[["3471110001","PATANGPULUHAN"],["3471110002","WIROBRAJAN"],["3471110003","PAKUNCEN"]]},"3471120":{"n":"GEDONG TENGEN","v":[["3471120001","PRINGGOKUSUMAN"],["3471120002","SOSROMENDURAN"]]},"3471130":{"n":"JETIS","v":[["3471130001","BUMIJO"],["3471130002","GOWONGAN"],["3471130003","COKRODININGRATAN"]]},"3471140":{"n":"TEGALREJO","v":[["3471140001","TEGALREJO"],["3471140003","KRICAK"],["3471140004","KARANGWARU"]]}}}};
 
     const EDUKASI_ARTICLES = [
       {
@@ -1757,13 +1780,10 @@
         el.disabled = items.length === 0 && !extra;
       }
 
-      async function loadList(path, cacheKey) {
-        const cached = cacheGet(cacheKey);
-        if (cached) return cached;
-        const data = await fetchJson(`${C.apiWilayah}/${path}.json`);
-        if (Array.isArray(data) && data.length) cacheSet(cacheKey, data);
-        return data;
-      }
+      const byName = (x, y) => x.name.localeCompare(y.name, "id");
+      const listKab = () => Object.entries(WILAYAH_DIY).map(([id, o]) => ({ id, name: o.n }));
+      const listKec = (kab) => Object.entries(WILAYAH_DIY[kab].k).map(([id, o]) => ({ id, name: o.n })).sort(byName);
+      const listKel = (kab, kec) => WILAYAH_DIY[kab].k[kec].v.map(([id, name]) => ({ id, name })).sort(byName);
 
       // ---- geocoding & rute ----
       const inDIY = (lat, lng) => lat > -8.3 && lat < -7.5 && lng > 109.9 && lng < 110.9;
@@ -1808,6 +1828,7 @@
         }
 
         $("hc-r-km").textContent = valid ? (Math.round(km * 10) / 10) + " km" : "-";
+        $("hc-km-display").textContent = valid ? "± " + (Math.round(km * 10) / 10) + " km" : "-";
         $("hc-r-free").textContent = rp(C.minFee);
         $("hc-r-bill").textContent = valid ? (Math.round(km * 10) / 10) + " km" : "-";
         $("hc-r-rate").textContent = rp(C.ratePerKm);
@@ -1815,7 +1836,7 @@
         let note;
         if (!valid) {
           $("hc-total").textContent = "Rp 0";
-          note = "Pilih kelurahan atau isi jarak untuk melihat estimasi.";
+          note = "Pilih kab/kota, kecamatan, dan kelurahan untuk melihat estimasi.";
         } else if (km > C.maxKmAuto) {
           $("hc-total").textContent = "≈ " + rp(fee);
           note = "Jarak cukup jauh. Silakan konfirmasi ketersediaan dan ongkos final ke admin.";
@@ -1858,36 +1879,57 @@
         const kel = kelEl.value && kelEl.value !== "__skip" ? kelOpt.textContent : "";
         if (!kab || !kec) return;
 
-        setStatus("Menghitung jarak...", "info");
+        setStatus("Menghitung jarak otomatis...", "info");
+        $("hc-retry").classList.add("hidden");
         kmEl.value = "";
         calc();
 
-        try {
-          const queries = [];
-          if (kel) queries.push(`${kel}, Kecamatan ${kec}, ${kab}, Daerah Istimewa Yogyakarta, Indonesia`);
-          queries.push(`Kecamatan ${kec}, ${kab}, Daerah Istimewa Yogyakarta, Indonesia`);
-
-          let point = null, usedLevel = "";
-          for (let i = 0; i < queries.length && !point; i++) {
-            if (i > 0) await sleep(1100); // etika Nominatim: maks 1 permintaan/detik
-            point = await geocode(queries[i]);
-            if (my !== token) return;
-            if (point) usedLevel = (kel && i === 0) ? "kelurahan" : "kecamatan";
-          }
-          if (!point) throw new Error("lokasi tidak ditemukan");
-
-          const r = await roadKm(point.lat, point.lng);
-          if (my !== token) return;
-
-          kmEl.value = (Math.round(r.km * 10) / 10);
-          setStatus(`Jarak otomatis dari titik tengah ${usedLevel} (${r.method}), toleransi ±1–2 km. Anda bisa mengubahnya manual.`, "ok");
-          calc();
-        } catch (err) {
-          if (my !== token) return;
-          console.warn("Estimasi jarak gagal:", err);
-          setStatus("Jarak otomatis belum berhasil. Silakan isi jarak manual (km) atau tanyakan ke admin.", "error");
-          calc();
+        const kabClean = kab.replace(/^Kabupaten\s+/i, "");
+        const queries = [];
+        if (kel) {
+          queries.push({ q: `${kel}, ${kec}, ${kabClean}, Daerah Istimewa Yogyakarta`, level: "kelurahan" });
+          queries.push({ q: `${kel}, ${kabClean}, Daerah Istimewa Yogyakarta`, level: "kelurahan" });
         }
+        queries.push({ q: `${kec}, ${kabClean}, Daerah Istimewa Yogyakarta`, level: "kecamatan" });
+
+        let point = null, level = "", rough = false;
+        for (let i = 0; i < queries.length && !point; i++) {
+          if (i > 0) await sleep(1100); // etika Nominatim: maks 1 permintaan/detik
+          for (let attempt = 0; attempt < 2 && !point; attempt++) {
+            try {
+              point = await geocode(queries[i].q);
+              if (point) level = queries[i].level;
+              break; // permintaan berhasil (hasil kosong = coba query berikutnya)
+            } catch (e) {
+              console.warn("Geocoding gagal:", e);
+              if (attempt === 0) await sleep(1200);
+            }
+          }
+          if (my !== token) return;
+        }
+
+        if (!point && KAB_CENTER[kabEl.value]) {
+          point = { lat: KAB_CENTER[kabEl.value][0], lng: KAB_CENTER[kabEl.value][1] };
+          level = "kabupaten/kota"; rough = true;
+        }
+        if (!point) {
+          setStatus("Belum bisa menghitung jarak. Klik \"Hitung ulang\" atau tanyakan ke admin.", "error");
+          $("hc-retry").classList.remove("hidden");
+          calc();
+          return;
+        }
+
+        const r = await roadKm(point.lat, point.lng);
+        if (my !== token) return;
+
+        kmEl.value = (Math.round(r.km * 10) / 10);
+        if (rough) {
+          setStatus("Perkiraan kasar (titik tengah kabupaten/kota). Mohon konfirmasi ongkos ke admin.", "info");
+          $("hc-retry").classList.remove("hidden");
+        } else {
+          setStatus(`Dihitung otomatis dari titik tengah ${level} (${r.method}). Toleransi sekitar ±1–2 km.`, "ok");
+        }
+        calc();
       }
 
       // ---- event dropdown berjenjang ----
@@ -1898,11 +1940,11 @@
         calc();
         if (!kabEl.value) { fillSelect(kecEl, "Pilih kab/kota dulu", []); return; }
         try {
-          const list = await loadList("districts/" + kabEl.value, "kec_" + kabEl.value);
+          const list = listKec(kabEl.value);
           fillSelect(kecEl, "Pilih kecamatan", list);
         } catch (e) {
           fillSelect(kecEl, "Gagal memuat", []);
-          setStatus("Daftar wilayah gagal dimuat. Silakan isi jarak manual (km).", "error");
+          setStatus("Daftar wilayah gagal dimuat. Muat ulang halaman ini.", "error");
         }
       });
 
@@ -1913,7 +1955,7 @@
         calc();
         if (!kecEl.value) { fillSelect(kelEl, "Pilih kecamatan dulu", []); return; }
         try {
-          const list = await loadList("villages/" + kecEl.value, "kel_" + kecEl.value);
+          const list = listKel(kabEl.value, kecEl.value);
           fillSelect(kelEl, "Pilih kelurahan / desa", list,
             '<option value="__skip">(Tidak tahu / lewati, pakai kecamatan)</option>');
           kelEl.disabled = false;
@@ -1925,12 +1967,13 @@
       });
 
       kelEl.addEventListener("change", () => { if (kelEl.value) estimateFromRegion(); });
-      kmEl.addEventListener("input", () => { token++; if (kmEl.value) setStatus("Jarak diisi manual.", "info"); calc(); });
+      $("hc-retry").addEventListener("click", () => { if (kecEl.value) estimateFromRegion(); });
+      kmEl.addEventListener("input", () => { token++; if (kmEl.value) setStatus("Jarak dikoreksi manual.", "info"); calc(); });
       alamatEl.addEventListener("input", calc);
 
       $("hc-to-form").addEventListener("click", () => {
         const r = calc();
-        if (!r.valid) { showToast("Pilih kelurahan atau isi jarak dulu."); return; }
+        if (!r.valid) { showToast("Pilih wilayah Anda dulu."); return; }
         selectItemToForm(`Layanan: Homecare - ${r.dest} (±${Math.round(r.km * 10) / 10} km, estimasi ongkos transport ${rp(r.fee)})`);
       });
 
@@ -1940,12 +1983,12 @@
         fillSelect(kelEl, "Pilih kecamatan dulu", []);
         fillSelect(kabEl, "Memuat...", []);
         try {
-          const list = await loadList("regencies/" + C.provinceId, "kab_" + C.provinceId);
+          const list = listKab();
           fillSelect(kabEl, "Pilih kab/kota", list);
           kabEl.disabled = false;
         } catch (e) {
           fillSelect(kabEl, "Gagal memuat", []);
-          setStatus("Daftar wilayah gagal dimuat. Silakan isi jarak manual (km).", "error");
+          setStatus("Daftar wilayah gagal dimuat. Muat ulang halaman ini.", "error");
         }
         calc();
       })();
